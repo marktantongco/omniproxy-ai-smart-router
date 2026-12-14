@@ -1,0 +1,605 @@
+{
+  "/home/z/my-project/llm-wiki-agent/wiki/overview.md": {
+    "hash": "1eaddbf87792eef72d1682e812b913bbaab3325a305aec0fa2dc162a5e6f1922",
+    "edges": [
+      {
+        "to": "entities/LayerW",
+        "relationship": "implements the Layer W components for search and scraping",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "provides the infrastructure for the off-box deployment",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "describes the implementation of the off-box architecture",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "details the API contract and deployment strategy",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "sources/layer-p-oracle-coolify-runbook",
+        "relationship": "is the primary source synthesizing information from the runbook",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "utilizes Oracle Cloud Always Free tier infrastructure",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/concepts/off-box-loop.md": {
+    "hash": "d6b1247ec811a167bbdb67f42a6e5961e0cec0b1dbd3ccb5a6565783e5ede9cf",
+    "edges": [
+      {
+        "to": "entities/LayerW",
+        "relationship": "depends on for search and browser functionality",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "is implemented on",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Coolify",
+        "relationship": "is deployed using",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "is a specific implementation of",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/three-provider-rotation",
+        "relationship": "is an alternative to for resilience",
+        "confidence": 0.7,
+        "type": "AMBIGUOUS"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/concepts/three-provider-rotation.md": {
+    "hash": "7050d18fdc85aaf4a016d465c12200b67b720707a1aacc899d113a39756ce191",
+    "edges": [
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "implements the deployment strategy for three-provider rotation",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "complements the three-provider rotation with an off-box backup mechanism",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "is one of the three cloud providers in the rotation strategy",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/LayerW",
+        "relationship": "is the service being deployed across multiple providers",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/concepts/api-deployment.md": {
+    "hash": "ed831c53e37ba7d69632130b58b9e5b87a94acc94a0e8d7aae48122721f7f666",
+    "edges": [
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "API deployment is used to deploy oc-proxy on Oracle Cloud VMs",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Coolify",
+        "relationship": "API deployment is a feature of Coolify that enables programmatic control",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "API deployment likely supports or is part of the off-box loop strategy for managing deployments",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/LayerW",
+        "relationship": "API deployment may be used to manage or deploy applications within the LayerW entity",
+        "confidence": 0.7,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/sources/layer-p-oracle-coolify-runbook.md": {
+    "hash": "9b012696011d41813de4105b2ee01059d7a9761efbd4dc312dca59b170ebd97a",
+    "edges": [
+      {
+        "to": "entities/LayerW",
+        "relationship": "hosts LayerW components (SearXNG, Camofox, CloakBrowser) on the same VM",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "utilizes Oracle Cloud Always Free tier for VM provisioning",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "implements a three-provider off-box loop with Northflank and Render",
+        "confidence": 0.95,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "requires manual VM provisioning via OCI console",
+        "confidence": 0.85,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "uses API-based deployment for oc-proxy configuration",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/entities/LayerW.md": {
+    "hash": "8f0733c1d71584a71b6baa8830f34da5a1e688ccfc615634510d795f19a64016",
+    "edges": [
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "Layer W is a key component in the off-box loop architecture, enabling local browser automation for scraping.",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "Layer W's deployment on Coolify is an example of an API deployment strategy using custom Docker images.",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "Layer W is deployed on Oracle Cloud infrastructure, making it dependent on Oracle Cloud services.",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "Layer W's deployment on Oracle Cloud makes it a dependent service in the overall Oracle Cloud ecosystem.",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/entities/Oracle_Cloud.md": {
+    "hash": "137f6247ba48296114dfdeb414b8e9c534cf49b4039205f6cdf701f4bc641162",
+    "edges": [
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "is a deployment environment for the oc-proxy project",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "is part of a three-provider rotation strategy with Northflank and Render",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "hosts the full Layer W component stack",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "is managed through Coolify for deployment",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "is maintained with an identical upstream pin and API contract as other providers",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "is a failover solution alongside Northflank and Render",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/LayerW",
+        "relationship": "is hosted on Oracle Cloud infrastructure",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Northflank",
+        "relationship": "is part of a three-provider rotation strategy with Oracle Cloud and Render",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Render",
+        "relationship": "is part of a three-provider rotation strategy with Oracle Cloud and Northflank",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/three-provider-rotation",
+        "relationship": "is the strategy that includes Oracle Cloud, Northflank, and Render",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "is the deployment model used for the Oracle Cloud environment",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "is a concept related to the off-box deployment environment provided by Oracle Cloud",
+        "confidence": 0.7,
+        "type": "INFERRED"
+      },
+      {
+        "to": "overview",
+        "relationship": "is a synthesis that includes information about Oracle Cloud",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/entities/Northflank.md": {
+    "hash": "23e2dde0ae393fb57e7de627871bcdb927b22e5e70a6d0bcfcaabde4c9e66b9a",
+    "edges": [
+      {
+        "to": "entities/Render",
+        "relationship": "functions as a secondary deployment provider in a three-provider rotation strategy with Northflank",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "is part of an off-box provider combination with Coolify to form a third deployment provider in the rotation strategy",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Coolify",
+        "relationship": "is part of an off-box provider combination with Oracle Cloud to form a third deployment provider in the rotation strategy",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/three-provider-rotation",
+        "relationship": "is a core implementation of the three-provider rotation resilience concept",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "is an instance of a cloud service platform used for API deployment",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/LayerW",
+        "relationship": "is part of a resilient architecture designed to mitigate risks associated with changes in other platforms' free-tier offerings",
+        "confidence": 0.7,
+        "type": "AMBIGUOUS"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/entities/Render.md": {
+    "hash": "ee1eabd5b68005ac460874b4bb75ec9e7ae0acaaace4514373b15d45b6510e6c",
+    "edges": [
+      {
+        "to": "entities/Northflank",
+        "relationship": "Render serves as a failover deployment platform for the same oc-proxy project that Northflank hosts as the primary provider.",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Coolify",
+        "relationship": "Render is part of the same three-provider rotation strategy that includes Coolify as part of the Oracle Cloud off-box deployment.",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/LayerW",
+        "relationship": "Render is configured with an identical upstream code pin and API contract as the other providers, which is managed by LayerW.",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/three-provider-rotation",
+        "relationship": "Render is a core component of the three-provider rotation strategy concept, which ensures high availability for the oc-proxy service.",
+        "confidence": 0.95,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "Render's deployment as a cloud service provider is an implementation of the api-deployment concept for the oc-proxy project.",
+        "confidence": 0.85,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/entities/Coolify.md": {
+    "hash": "fd4d4ff05699d40ec08191fefe506aad848c10e84173ebaf32ec4f3c668a3f20",
+    "edges": [
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "Coolify is a primary implementation of the API deployment concept, using its REST API for programmatic deployment",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/LayerW",
+        "relationship": "Coolify is used for deploying oc-proxy, which is a core component of the LayerW entity",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "Coolify is specifically used as a deployment platform on Oracle Cloud infrastructure",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "The automated deployment and management capabilities of Coolify support the off-box loop concept for infrastructure management",
+        "confidence": 0.7,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/entities/OracleCloud.md": {
+    "hash": "1b29435fa7f50ac4861d7a39be5b14a377e871ef6ccf0768ce2e39ebdd8c3438",
+    "edges": [
+      {
+        "to": "entities/LayerW",
+        "relationship": "Oracle Cloud can host Layer W components",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "Oracle Cloud is used as an off-box provider in the oc-proxy stack",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "Oracle Cloud is used with Coolify for API-style deployment",
+        "confidence": 0.7,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Northflank",
+        "relationship": "Oracle Cloud is an alternative infrastructure provider similar to Northflank",
+        "confidence": 0.6,
+        "type": "AMBIGUOUS"
+      },
+      {
+        "to": "entities/Render",
+        "relationship": "Oracle Cloud is an alternative infrastructure provider similar to Render",
+        "confidence": 0.6,
+        "type": "AMBIGUOUS"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/concepts/keep-warm.md": {
+    "hash": "e93fe836d4927a36651111ea70e697323bedef731696ca66809409c37003c1ec",
+    "edges": [
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "Alternative solution to prevent sleep penalties on cloud free tiers",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "Operational practice supporting the deployment strategy",
+        "confidence": 0.75,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/oc-proxy",
+        "relationship": "Provides the implementation script for the keep-warm practice",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "Provider where keep-warm is not required due to always-on infrastructure",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/three-provider-rotation",
+        "relationship": "A deployment strategy that would benefit from this operational practice",
+        "confidence": 0.7,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/concepts/PluginArchitecture.md": {
+    "hash": "4c30b722d01faf7e7b631974202e28250e563aa9113ca0c0578d6a09c37769b7",
+    "edges": [
+      {
+        "to": "concepts/AISDKIntegration",
+        "relationship": "Plugin architecture likely integrates with AI SDKs for extensible AI functionality",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/off-box-loop",
+        "relationship": "Plugin architecture may support or integrate with off-box loop mechanisms",
+        "confidence": 0.75,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "Plugin architecture is fundamental to the deployment and management of APIs",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OpenCode",
+        "relationship": "Plugin architecture is a core component of the OpenCode system",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/oc-proxy",
+        "relationship": "Plugin architecture may be used to extend or configure the oc-proxy component",
+        "confidence": 0.7,
+        "type": "AMBIGUOUS"
+      },
+      {
+        "to": "entities/OracleCloud",
+        "relationship": "Plugin architecture likely supports integration with Oracle Cloud services",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/LayerW",
+        "relationship": "Plugin architecture may be involved in the LayerW entity's functionality",
+        "confidence": 0.7,
+        "type": "AMBIGUOUS"
+      },
+      {
+        "to": "sources/layer-p-oracle-coolify-runbook",
+        "relationship": "Plugin architecture is a key concept referenced in the Oracle-Coolify runbook",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "sources/layer-p-render-runbook",
+        "relationship": "Plugin architecture is a key concept referenced in the Render runbook",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "sources/opencode-v1-v2-migration-analysis",
+        "relationship": "Plugin architecture is the primary subject of the migration analysis source",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/concepts/AISDKIntegration.md": {
+    "hash": "a3e29295e1916ff8effa36aaf8dd23113c475bc6089adb38590d8f5fb01e13ac",
+    "edges": [
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "relates to the deployment of AI SDK providers and their configuration",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "sources/opencode-v1-v2-migration-analysis",
+        "relationship": "is a source document detailing the migration analysis for AI SDK integration",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/OpenCode",
+        "relationship": "describes integration with the OpenCode platform's AI SDK",
+        "confidence": 1.0,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/oc-proxy",
+        "relationship": "involves the oc-proxy entity for AI SDK provider configurations",
+        "confidence": 0.7,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/keep-warm",
+        "relationship": "may involve keep-warm mechanisms for AI SDK provider instances",
+        "confidence": 0.6,
+        "type": "AMBIGUOUS"
+      },
+      {
+        "to": "concepts/three-provider-rotation",
+        "relationship": "may be related to rotating AI SDK providers in a multi-provider setup",
+        "confidence": 0.6,
+        "type": "AMBIGUOUS"
+      },
+      {
+        "to": "concepts/PluginArchitecture",
+        "relationship": "could be part of a plugin architecture for AI SDK integrations",
+        "confidence": 0.5,
+        "type": "AMBIGUOUS"
+      }
+    ]
+  },
+  "/home/z/my-project/llm-wiki-agent/wiki/sources/layer-p-render-runbook.md": {
+    "hash": "c7e6730824357a41c4940390c8a4870b8b2abe8df493f79a99933e5db0301cb7",
+    "edges": [
+      {
+        "to": "concepts/three-provider-rotation",
+        "relationship": "describes the deployment of a secondary fallback provider within the three-provider rotation strategy",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Oracle_Cloud",
+        "relationship": "implicitly references as the primary provider in the three-provider rotation strategy",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/Northflank",
+        "relationship": "implicitly references as the primary provider in the three-provider rotation strategy",
+        "confidence": 0.8,
+        "type": "INFERRED"
+      },
+      {
+        "to": "concepts/api-deployment",
+        "relationship": "details a specific implementation of API deployment, including contract testing and discovery",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      },
+      {
+        "to": "entities/oc-proxy",
+        "relationship": "provides operational context for the deployed service, including keep-warm and quota constraints",
+        "confidence": 0.9,
+        "type": "INFERRED"
+      }
+    ]
+  }
+}

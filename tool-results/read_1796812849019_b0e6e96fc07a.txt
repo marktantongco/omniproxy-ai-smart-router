@@ -1,0 +1,527 @@
+     1→# opencode-unlimited-models
+     2→
+     3→[![Release](https://img.shields.io/badge/release-v15.2.0-blue)](https://github.com/marktantongco/opencode-unlimited-models/releases/latest)
+     4→[![Layer W](https://img.shields.io/badge/Layer%20W-browser--search%20v3.2.1-blue)](./browser-search/README-STACK.md)
+     5→[![Layer P](https://img.shields.io/badge/Layer%20P-oc--proxy%20%C3%97%20three--provider-orange)](./oc-proxy/README-STACK.md)
+     6→[![Layers](https://img.shields.io/badge/Layers-10%20(A%20%E2%86%92%20P)-success)](#architecture--layers)
+     7→[![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+     8→
+     9→> **Source:** https://github.com/marktantongco/opencode-unlimited-models
+    10→> **Latest version:** v15.2.0 (2026-12-01 — knowledge wiki integration, OCI Stage A automation, OR11-OR14 rulings, copy-ready beginner guide + AI installer). v15.1.0 proved the v2 runtime against the LIVE gateways (18/18 PASS); v14.x shipped the Render fallback (live 2026-11-22); v15.0.0 migrates to the opencode V2 contract — see [`CHANGELOG.md`](./CHANGELOG.md).
+    11→
+    12→---
+    13→
+    14→## What this is
+    15→
+    16→A 10-layer stack that gives you **single-key access to 52+ models** through opencode v2's Console inference gateway, plus a deterministic web-research loop that lets the cheapest free model answer factual questions reliably. Built around a single design principle: **make the cheapest model (glm-5.3-flash-free, $0) reliable enough to be your default agent.**
+    17→
+    18→The stack spans four planes:
+    19→
+    20→1. **Discovery & gateway** — opencode Console's 52-model catalog (Layer A) + the free-tier Zen bypass that opens up 22 additional `*-free` models (Layer D / Layer P).
+    21→2. **Local routing** — opencode-egress-router on `:8318` (Layer D) for CLI use; zen-unlimited on `:20128` (Layer G) for higher throughput; proxy-hunter + vps-proxy (Layer F) for outbound IP rotation.
+    22→3. **Web research (anti-hallucination)** — browser-search v3.2.1 (Layer W): SearXNG :8080 → Camofox :9377 → CloakBrowser ^0.6.3 (Chromium 146) — fetches real web content so the model grounds answers in live data instead of guessing.
+    23→4. **Hosted off-box loop** — oc-proxy (Layer P): packages the Zen bypass as a portable HTTP service, deployed to one of three free providers (Northflank primary / Render fallback / Oracle+Coolify off-box) so a hosted agent + Layer W can run end-to-end without any local daemon.
+    24→
+    25→---
+    26→
+    27→## TL;DR — what works at $0 today
+    28→
+    29→```
+    30→                       opencode CLI (your machine)
+    31→                              │
+    32→                              ▼
+    33→       ┌──────────────── Layer B (config/opencode.json) ──────────────────┐
+    34→       │  providers: opencode (52 paid)  ·  opencode-zen (22 free)        │
+    35→       │             oc-proxy-northflank (PRIMARY, always-on)             │
+    36→       │             oc-proxy-render      (FALLBACK, 15-min sleep)        │
+    37→       │             oc-proxy-oracle      (OFF-BOX, Oracle+Coolify)       │
+    38→       └────────────────────────────┬─────────────────────────────────────┘
+    39→                                    │
+    40→                ┌───────────────────┼───────────────────┐
+    41→                ▼                   ▼                   ▼
+    42→       opencode-zen (Layer D)   oc-proxy (Layer P)    Layer W (browser-search)
+    43→       :8318 localhost          https://<nf>.code.run  SearXNG :8080
+    44→       relay failover           hosted, public URL     Camofox :9377
+    45→                                auth-gated            CloakBrowser ^0.6.3
+    46→                                    │                     │
+    47→                                    └──────────┬──────────┘
+    48→                                               ▼
+    49→                                  free model: glm-5.3-flash-free
+    50→                                  grounded by live web research
+    51→                                  total cost: $0
+    52→```
+    53→
+    54→**Validated 2026-11-17:** 9/9 model contract + 6/6 Layer W contract + 8/8 oc-proxy contract PASS, plus live SearXNG → CloakBrowser → glm-5.3-flash-free answered *"opencode v2.3.0 released Nov 13, 2026"* at $0 total cost.
+    55→
+    56→---
+    57→
+    58→## Quick start (60 seconds)
+    59→
+    60→```bash
+    61→git clone https://github.com/marktantongco/opencode-unlimited-models.git
+    62→cd opencode-unlimited-models
+    63→bun install                            # ~10s
+    64→bash setup.sh --no-sphinx              # 5-step setup, ~30s, ends with 9/9 PASS
+    65→bun run test:e2e --quick               # 6-layer E2E test, ~15s
+    66→bun run example:layer-w                # live: search → render → answer at $0
+    67→```
+    68→
+    69→Required: `bun` ≥ 1.0, `node` ≥ 18, `python3` ≥ 3.10, `go` ≥ 1.21 (only if rebuilding `opencode-egress-router`).
+    70→
+    71→For the full reference (architecture, troubleshooting, staged rollout) see [INSTALL.md](./INSTALL.md). For version-by-version changes see [CHANGELOG.md](./CHANGELOG.md).
+    72→
+    73→### Downloads — prepackaged archives
+    74→
+    75→Both archives contain the full bundle (every installer, deploy script, runbook,
+    76→the beginner guide and the AI installer guide) with all private keys excluded:
+    77→
+    78→| Asset | Link |
+    79→|---|---|
+    80→| tar.gz | https://github.com/marktantongco/opencode-unlimited-models/releases/latest/download/opencode-unlimited-models-v15.2.0.tar.gz |
+    81→| zip | https://github.com/marktantongco/opencode-unlimited-models/releases/latest/download/opencode-unlimited-models-v15.2.0.zip |
+    82→
+    83→```bash
+    84→# verify and unpack
+    85→sha256sum -c opencode-unlimited-models-v15.2.0.tar.gz.sha256   # if included in the release
+    86→tar xzf opencode-unlimited-models-v15.2.0.tar.gz
+    87→```
+    88→
+    89→### Two install guides, two audiences
+    90→
+    91→| Guide | Audience | Path |
+    92→|---|---|---|
+    93→| [docs/beginners-guide-end-to-end.md](./docs/beginners-guide-end-to-end.md) | **Humans, first time** — every OCI console click, the API-key/PEM step, copy-ready commands, gateway-source URLs, the 401/429 rule | zero → three-provider rotation |
+    94→| [INSTALL-AI.md](./INSTALL-AI.md) | **AI coding agents** — assertion-based runbook with preflight gates, expected outputs, abort conditions, mandatory report format, human-only delegation list | same pipeline, machine-actionable |
+    95→
+    96→### Knowledge wiki (built in)
+    97→
+    98→The bundle ships an ingested knowledge wiki (`llm-wiki-agent/`): the Oracle
+    99→runbook, Render runbook and the v1→v2 migration analysis are already compiled
+   100→into 19 interlinked wiki pages (graph: `graph/graph.html`, 19 nodes / 92
+   101→edges). Query it:
+   102→
+   103→```bash
+   104→cd llm-wiki-agent
+   105→node ../mini-services/oc-llm-bridge/oc-llm-bridge.js &   # local LLM fallback bridge (:8756)
+   106→bash run-wiki.sh query "How do I redeploy the Oracle VM?"
+   107→bash run-wiki.sh build-graph                             # refresh graph after new ingests
+   108→```
+   109→
+   110→Details and triggers: root [`AGENTS.md`](./AGENTS.md) · source:
+   111→https://github.com/SamurAIGPT/llm-wiki-agent
+   112→
+   113→---
+   114→
+   115→## Layer P rotation status (2026-12-01)
+   116→
+   117→| Slot | Provider | URL | Status |
+   118→|---|---|---|---|
+   119→| P1 PRIMARY | Northflank | `https://web--oc-proxy--kn9sfsrmdk4x.code.run` | LIVE |
+   120→| P2 FALLBACK | Render | `https://oc-proxy.onrender.com` | LIVE (4/4 verification PASS) |
+   121→| P3 OFF-BOX | Oracle + Coolify | `https://<VM_PUBLIC_IP>.sslip.io` | Stage A scripted (`oc-proxy/deploy-oc-proxy-oci-stage-a.sh`, `--check` 7/8); blocked only on the OCI private API key (`keys/admin_key.pem`, ruling OR12) |
+   122→
+   123→Pin across all slots (byte-exact): `2a41370e4ee121796bdbf65a2efeae99e80b58d1`.
+   124→Contract rule: with key, `200`/`429 FreeUsageLimitError` = PASS · `401` = key
+   125→rejected · `403 FreeTierError` = fingerprint drift (FAIL).
+   126→
+   127→---
+   128→
+   129→## Architecture — 10 layers
+   130→
+   131→| Layer | Role | Component | Port | Status |
+   132→|---|---|---|---|---|
+   133→| **A** | Discovery | opencode Console (52-model catalog) | (remote) | ✅ 52 models, live |
+   134→| **B** | Config | `config/opencode.json` | (config) | ✅ 6 providers wired |
+   135→| **C** | Local source | sphinx-lite (local sphinx fork) | — | ✅ optional |
+   136→| **D** | Egress router | opencode-egress-router (Go) | `:8318` | ✅ relay failover |
+   137→| **D_thin** | Reconcile | `plugins/reconcile/` (Layer B invariants) | — | ✅ disableMissing, 5-min interval |
+   138→| **F** | Outbound IP rotation | proxy-hunter (2259 SOCKS5) + vps-proxy | (proxy pool) | ✅ bs-bridge → Layer W |
+   139→| **G** | High-throughput | zen-unlimited-linux | `:20128` | ✅ alternate Layer D |
+   140→| **CF** | Edge proxy | Cloudflare Workers | (edge) | ✅ optional |
+   141→| **W** | Web research | browser-search v3.2.1 | `:8080` `:9377` | ✅ SearXNG → Camofox → CloakBrowser ^0.6.3 |
+   142→| **P** | Hosted gateway | oc-proxy (Zen bypass as a service) | (hosted URL) | ✅ three-provider rotation |
+   143→
+   144→### Layer B (config) — the central registry
+   145→
+   146→`config/opencode.json` declares every provider the stack can route to. As of v13.0.0, six providers are wired:
+   147→
+   148→| Provider key | Purpose | baseURL | Status |
+   149→|---|---|---|---|
+   150→| `opencode` | OpenCode Go (paid 52-model catalog) | `https://opencode.ai/inference/v1` | live |
+   151→| `opencode-zen` | Free Zen bypass (Layer D local) | `http://127.0.0.1:8318` | live |
+   152→| `oc` | Local Layer G gateway | `http://localhost:20128/v1` | live |
+   153→| `oc-proxy-northflank` | Layer P PRIMARY (always-on) | `https://oc-proxy-northflank.invalid/v1` | rotation slot — flips to live URL at RUNNING gate |
+   154→| `oc-proxy-render` | Layer P FALLBACK (15-min sleep) | `https://oc-proxy-render.invalid/v1` | rotation slot |
+   155→| `oc-proxy-oracle` | Layer P OFF-BOX (Oracle+Coolify) | `https://oc-proxy-oracle.invalid/v1` | rotation slot |
+   156→
+   157→**Why `.invalid` placeholders?** RFC 2606 reserves `.invalid` so the slot exists in the file but no model resolves until a deploy script flips it to a live URL + sets `_layerP.live=true` at the RUNNING gate. This preserves the invariant *"no ghost models for D_thin reconcile."*
+   158→
+   159→### Layer W (browser-search) — anti-hallucination engine
+   160→
+   161→Three sub-layers:
+   162→
+   163→1. **SearXNG :8080** — metasearch engine, queries 20+ engines (Google, Bing, DuckDuckGo, Brave, Wikipedia, GitHub...), returns ranked results.
+   164→2. **Camofox :9377** — headless Firefox renderer, fetches result pages and extracts main content (12,560-char avg per query, validated).
+   165→3. **CloakBrowser ^0.6.3** — pinned to Chromium 146, evades Cloudflare/bot detection. Locked to `^0.6.3` because 0.7.x requires a license key that breaks headless/CI.
+   166→
+   167→**End-to-end latency (validated):**
+   168→- SearXNG cold: 3073 ms · warm: 997 ms
+   169→- CloakBrowser fetch: 5347 ms
+   170→- smart-extract (rendering): 6422 ms
+   171→- bridge proxy overhead: 9860 ms (P90)
+   172→
+   173→### Layer P (oc-proxy) — three-provider rotation
+   174→
+   175→After auditing top-5 free hosting alternatives to HF Spaces and Vercel (see [`docs/free-hf-vercel-alternatives-top5.md`](./docs/free-hf-vercel-alternatives-top5.md)), the stack ships a three-provider rotation:
+   176→
+   177→| Priority | Provider | Why | Deploy script |
+   178→|---|---|---|---|
+   179→| 1 (PRIMARY) | Northflank Sandbox | Always-on + no card + Docker — only platform with all three | [`oc-proxy/deploy-oc-proxy-northflank.sh`](./oc-proxy/deploy-oc-proxy-northflank.sh) |
+   180→| 2 (FALLBACK) | Render free tier | 750 h/month, 15-min sleep, Docker+WS supported, no card | [`oc-proxy/deploy-oc-proxy-render.sh`](./oc-proxy/deploy-oc-proxy-render.sh) |
+   181→| 3 (OFF-BOX) | Oracle Cloud Always Free + Coolify | True always-on VM, hosts Layer W too, card required | [`oc-proxy/deploy-oc-proxy-oracle.sh`](./oc-proxy/deploy-oc-proxy-oracle.sh) |
+   182→
+   183→All three scripts share an 8-step pipeline (pin SHA → assemble dist → validate Layer B snippet → API auth → create service → set secrets → poll healthy → live-validate + write Layer B). Pre-execution runbooks: [`docs/layer-p-northflank-runbook.md`](./docs/layer-p-northflank-runbook.md), [`docs/layer-p-render-runbook.md`](./docs/layer-p-render-runbook.md), [`docs/layer-p-oracle-coolify-runbook.md`](./docs/layer-p-oracle-coolify-runbook.md).
+   184→
+   185→All three pin `OC_PROXY_REF=2a41370e4ee121796bdbf65a2efeae99e80b58d1` — the exact upstream SHA, byte-exact at deploy time, so upstream drift can't surprise you. The pin is asserted by step 1 of every deploy script.
+   186→
+   187→See [`oc-proxy/README-STACK.md`](./oc-proxy/README-STACK.md) for the Layer P deep dive.
+   188→
+   189→---
+   190→
+   191→## Setup & installation
+   192→
+   193→### Prerequisites
+   194→
+   195→- `bun` ≥ 1.0 (or `npm` ≥ 9 + `node` ≥ 18)
+   196→- `python3` ≥ 3.10
+   197→- `go` ≥ 1.21 (only if rebuilding `opencode-egress-router` — a prebuilt binary is NOT shipped in this repo; rebuild with `cd opencode-proxy && go build -o opencode-egress-router .`)
+   198→- `docker` + `docker compose` (only if running Layer W via `docker-compose --profile search`)
+   199→- Outbound HTTPS to `opencode.ai`, `huggingface.co`, your Layer P provider
+   200→
+   201→### 5-step setup (default path)
+   202→
+   203→```bash
+   204→git clone https://github.com/marktantongco/opencode-unlimited-models.git
+   205→cd opencode-unlimited-models
+   206→bun install
+   207→bash setup.sh --no-sphinx      # ~30 seconds, ends with 9/9 contract PASS
+   208→bun run test:e2e --quick       # 6-layer E2E
+   209→```
+   210→
+   211→What `setup.sh` does:
+   212→1. Verifies `bun`/`node`/`python3` are installed
+   213→2. Builds `opencode-egress-router` (Go) if missing
+   214→3. Generates the `opencode-zen` provider's local config
+   215→4. Boots the Layer D egress router on `:8318`
+   216→5. Runs `verify-a-contract.sh` — expects 9/9 PASS
+   217→
+   218→If sphinx-lite (Layer C) is needed, drop the `--no-sphinx` flag and `setup.sh` will bootstrap it.
+   219→
+   220→### 60-second minimal path
+   221→
+   222→See [QUICKSTART.md](./QUICKSTART.md).
+   223→
+   224→### Full reference
+   225→
+   226→See [INSTALL.md](./INSTALL.md) for:
+   227→- Layer-by-layer installation
+   228→- `opencode.json` configuration reference
+   229→- Troubleshooting (Zen free-tier quirks, CloakBrowser version pin, SearXNG env vars, etc.)
+   230→- Staged rollout (install A → A+D → A+D+D_thin → A+D+D_thin+W → A+D+D_thin+W+P)
+   231→
+   232→### Deploying Layer P (oc-proxy)
+   233→
+   234→For the PRIMARY (Northflank) path, follow the step-by-step guide at [`docs/northflank-deploy-guide.md`](./docs/northflank-deploy-guide.md), or run:
+   235→
+   236→```bash
+   237→# Build the assembled Dockerfile once
+   238→bash oc-proxy/make-hf-space.sh --check
+   239→
+   240→# Local validation only (no provider writes)
+   241→bash oc-proxy/deploy-oc-proxy-northflank.sh --check
+   242→
+   243→# Full deploy (pick one of two paths)
+   244→NORTHFLANK_API_TOKEN=nfk_xxx \
+   245→  NORTHFLANK_IMAGE_PATH=ghcr.io/<you>/oc-proxy:2a41370e4ee1 \
+   246→  bash oc-proxy/deploy-oc-proxy-northflank.sh
+   247→```
+   248→
+   249→The script auto-applies the live URL to Layer B at the HEALTHY gate — no manual `opencode.json` edit needed.
+   250→
+   251→---
+   252→
+   253→## Validation — what's tested
+   254→
+   255→| Suite | Command | Assertions | Status (2026-11-17) |
+   256→|---|---|---|---|
+   257→| Layer A contract (catalog merge) | `bash verify-a-contract.sh` | 9 (C1-C9: "only adds, never overwrites" + "disable, never delete") | 9/9 PASS |
+   258→| Layer P contract (oc-proxy) | `bash verify-oc-proxy.sh` | 8 (P0 install · P1 boot · P2 live models · P3 fingerprint · P4 auth · P5 dashboard · P6 packaging · P7 chat) | 8/8 PASS |
+   259→| Layer W contract (browser-search) | `bash verify-browser-search.sh` | 6 (W1-W6) | 6/6 PASS |
+   260→| Layer W benchmark | `bash benchmark-layer-w.sh` | 5 (median + P90 per stage) | PASS, baselines recorded |
+   261→| End-to-end | `bash test-e2e.sh` | 8 paths | 8/8 PASS |
+   262→| CI (`.github/workflows/test.yml`) | runs on push + PR + 03:30 UTC daily | bash syntax + selftest + A contract + A+D_thin contract + reconcile unit tests | 4 jobs, all PASS |
+   263→| Audit | (manual, run on demand) | 24 invariants | 9 PASS / 2 WARN / 0 FAIL / 0 CVE |
+   264→
+   265→---
+   266→
+   267→## Historical timeline — v1 → v13
+   268→
+   269→| Version | Date | Theme | Key additions |
+   270→|---|---|---|---|
+   271→| **v1.0.0** | 2026-09-12 | "single-key Console" | opencode Console as Layer A; `opencode.json` as Layer B; 12 paid models reachable |
+   272→| **v2.0.0** | 2026-09-19 | "free-tier Zen bypass" | Layer D (`opencode-egress-router`) on `:8318` — opens up 8 `*-free` models; relay failover (direct → ovh → oracle → tor) |
+   273→| **v3.0.0** | 2026-09-26 | "sphinx-lite" | Layer C — local sphinx fork for offline docs |
+   274→| **v4.0.0** | 2026-10-03 | "Cloudflare edge" | Layer CF — Workers proxy, optional edge gateway |
+   275→| **v5.0.0** | 2026-10-10 | "high-throughput" | Layer G (`zen-unlimited-linux`) on `:20128` — alternate Layer D with higher concurrency |
+   276→| **v6.0.0** | 2026-10-17 | "proxy-hunter" | Layer F — 2259 SOCKS5 pool + vps-proxy for outbound IP rotation |
+   277→| **v7.0.0** | 2026-10-24 | "D_thin reconcile" | `plugins/reconcile/` — Layer B invariants enforced every 5 min; "disable, never delete" |
+   278→| **v8.0.0** | 2026-10-31 | "verify-a-contract" | 9-assertion contract test for Layer A + D_thin merge behavior |
+   279→| **v9.0.0** | 2026-11-07 | "browser-search" | Layer W introduced — SearXNG + Camofox + CloakBrowser; `bs-bridge.sh` ties to Layer F |
+   280→| **v10.0.0** | 2026-11-10 | "tarball + CI" | First unified tarball; `.github/workflows/test.yml` with 4 jobs + daily 03:30 UTC schedule |
+   281→| **v10.1.0** | 2026-11-11 | "bs-bridge fix" | nested-quote bug in bs-bridge.sh; STACK_ROOT=$BRIDGE_DIR |
+   282→| **v11.0.0** | 2026-11-13 | "CloakBrowser pin" | locked to `^0.6.3` after 0.7.x license-key breakage; Chromium 146 |
+   283→| **v12.0.0** | 2026-11-15 | "Layer W integration" | browser-search v3.2.1 vendored; 5-dimension compatibility audit (PASS/HIGH/STRONG); 8/8 E2E PASS at $0 cost |
+   284→| **v13.0.0** | 2026-11-17 | "Layer P (oc-proxy) + three-provider rotation" | Layer P added; HF vs Vercel critique (PRO-gated, 402 measured); top-5 alternatives research → Northflank/Render/Oracle rotation; `OC_PROXY_REF` pinned to `2a41370e4ee1…`; 24/24 total assertions PASS |
+   285→| **v14.2.0** | 2026-11-22 | "Render fallback LIVE" | oc-proxy deployed live on Render free tier (`oc-proxy.onrender.com`); RR11-RR17 live API rulings patched into the deploy script; V8-V11 validation PASS (22 ids, 429 contract PASS) |
+   286→| **v15.0.0** | 2026-11-25 | "opencode V1→V2 migration" | Plugin directory layout (`plugins/reconcile/`) per V2 path rule; transform-leak fix (single persistent transform + `ctx.model.reload()`); 18 `aisdk:` package normalizations; core/test split (tests import real logic); 9/9 plugin tests PASS; migration analysis in `docs/` |
+   287→| **v15.1.0** | 2026-11-25 | "LIVE-gateway verification + keep-warm" | v2 runtime verified against the REAL P1/P2 gateways (18/18 PASS: fingerprint 429 PASS, LIVE ghost-disable, session-flow completions, stats receipts); rulings F11-F15 + RR18; `oc-proxy/keep-warm.sh` shipped; `docs/opencode-v2-migration-analysis.md` §10 |
+   288→
+   289→### Recurring patterns across versions
+   290→
+   291→- **Pinning discipline** — every external dependency gets an exact SHA/ref. CloakBrowser `^0.6.3`, SearXNG source commit, Camofox `1.18.1`, oc-proxy `2a41370e4ee1…`. "Upstream drift can't surprise you" became a stack-level invariant at v11.
+   292→- **No-ghost-models** — Layer B's `D_thin` reconcile never sees a model that doesn't actually resolve. Introduced v7 (D_thin), reinforced v13 (the `.invalid` TLD trick for Layer P slots).
+   293→- **Free-first** — every layer has a $0 path. Layer D's `glm-5.3-flash-free`, Layer W's MIT-licensed browser-search, Layer P's three free-tier providers. The stack has spent $0 on model inference to date.
+   294→- **Anti-hallucination** — Layer W is the engine. The cheapest model becomes reliable when it can ground answers in live web content instead of guessing. The contract test P3 distinguishes 200 (accepted), 429 (accepted but rate-limited), and 403 (rejected) — only the last is FAIL.
+   295→- **Composability** — each layer is independent and replaceable. Layer D vs Layer G (both Zen bypass, different throughput). Layer D vs Layer P (same contract, local vs hosted). Layer W via Docker Compose vs Layer W via shell bootstrap.
+   296→
+   297→See [CHANGELOG.md](./CHANGELOG.md) for the full per-version diff log.
+   298→
+   299→---
+   300→
+   301→## Documentation site
+   302→
+   303→The full docs site (this README + INSTALL + QUICKSTART + CHANGELOG + Layer W/P reports + deploy guides) is published at:
+   304→
+   305→**https://imarkytanky.github.io/opencode-unlimited-models/**
+   306→
+   307→It's built from the markdown in this repo using GitHub Pages with Jekyll (default GitHub Pages theme — minimal config, zero build pipeline).
+   308→
+   309→---
+   310→
+   311→## Copy-ready prompt — reproduces the full pipeline
+   312→
+   313→Below is a self-contained prompt that, when given to an AI assistant (Claude, GPT, Gemini, GLM, etc.) with a clean sandbox, will reproduce the v13 stack end-to-end. Copy and paste verbatim.
+   314→
+   315→```
+   316→Build the "opencode v2 unlimited models" stack v13.0.0 — a 10-layer architecture
+   317→for single-key access to 52+ models through opencode Console, plus deterministic
+   318→web research, plus a hosted off-box loop, at $0 model cost.
+   319→
+   320→LAYER MAP (build in this order):
+   321→  Layer A  — opencode Console discovery (52-model catalog; just sign up at
+   322→             opencode.ai and grab the API key)
+   323→  Layer B  — config/opencode.json declaring 6 providers:
+   324→               opencode           (paid 52-model catalog)
+   325→               opencode-zen       (free Zen bypass, http://127.0.0.1:8318)
+   326→               oc                 (Layer G, http://localhost:20128/v1)
+   327→               oc-proxy-northflank (Layer P PRIMARY, .invalid placeholder URL)
+   328→               oc-proxy-render    (Layer P FALLBACK, .invalid placeholder URL)
+   329→               oc-proxy-oracle    (Layer P OFF-BOX, .invalid placeholder URL)
+   330→  Layer C  — sphinx-lite (local sphinx fork, optional)
+   331→  Layer D  — opencode-egress-router on :8318 (Go binary, relay failover
+   332→             direct → ovh → oracle → tor, opens up 22 *-free Zen models)
+   333→  Layer D_thin — plugins/reconcile/ plugin (every 5 min, "disable, never delete")
+   334→  Layer F  — proxy-hunter (2259 SOCKS5 pool) + vps-proxy for IP rotation
+   335→  Layer G  — zen-unlimited-linux on :20128 (higher-throughput alternate Layer D)
+   336→  Layer CF — Cloudflare Workers edge proxy (optional)
+   337→  Layer W  — browser-search v3.2.1:
+   338→               SearXNG :8080 (metasearch, SEARXNG_CONTACT_URL env required)
+   339→               Camofox :9377 (headless Firefox, pinned 1.18.1)
+   340→               CloakBrowser ^0.6.3 (Chromium 146 — DO NOT use 0.7.x, needs license)
+   341→             bs-bridge.sh ties Layer F → Layer W (proxy fallback chain)
+   342→  Layer P  — oc-proxy (Zen bypass packaged as portable HTTP service)
+   343→             Three-provider rotation:
+   344→               1. Northflank Sandbox (PRIMARY, always-on, no card, Docker)
+   345→               2. Render free tier   (FALLBACK, 15-min sleep, Docker+WS)
+   346→               3. Oracle+Coolify     (OFF-BOX, hosts Layer W too, card required)
+   347→             All three pin OC_PROXY_REF=2a41370e4ee121796bdbf65a2efeae99e80b58d1
+   348→             Each provider's baseURL starts as <name>.invalid/v1 (RFC 2606) so
+   349→             D_thin reconcile sees the slot but no model resolves. The deploy
+   350→             script's step 8 flips baseURL to live URL + sets _layerP.live=true
+   351→             ONLY at the HEALTHY/RUNNING gate (no ghost models).
+   352→
+   353→INVARIANTS (must hold):
+   354→  I1. "only adds, never overwrites" — Layer A catalog merge (verify-a-contract.sh C1-C7)
+   355→  I2. "disable, never deletes"      — Layer D_thin reconcile    (verify-a-contract.sh C8-C9)
+   356→  I3. "no ghost models"             — Layer B never contains a provider whose
+   357→                                      baseURL doesn't resolve
+   358→  I4. "exact upstream pin"          — every external dep has an exact SHA/ref:
+   359→                                      CloakBrowser ^0.6.3, Camofox 1.18.1,
+   360→                                      oc-proxy 2a41370e4ee1…
+   361→  I5. "anti-hallucination gate"     — Layer W fetches real web content before
+   362→                                      the model answers factual questions;
+   363→                                      cheapest model (glm-5.3-flash-free) is the default
+   364→
+   365→VALIDATION (must pass before declaring "v13 done"):
+   366→  bash verify-a-contract.sh        # 9/9 PASS (Layer A + D_thin contract)
+   367→  bash verify-oc-proxy.sh          # 8/8 PASS (P0-P7, incl. live fingerprint proof:
+   368→                                   #   200 OK = accepted
+   369→                                   #   429 FreeUsageLimitError = accepted, quota hit
+   370→                                   #   403 FreeTierError = REJECTED, FAIL)
+   371→  bash verify-browser-search.sh    # 6/6 PASS (W1-W6)
+   372→  bash benchmark-layer-w.sh        # 5 baselines recorded (SearXNG cold/warm,
+   373→                                   #   cloak fetch, smart-extract, bridge proxy)
+   374→  bash test-e2e.sh                 # 8/8 PASS end-to-end at $0 model cost
+   375→  (audit)                         # 24/24 invariants: 9 PASS / 2 WARN / 0 FAIL / 0 CVE
+   376→
+   377→DELIVERABLES (must ship):
+   378→  - source: 10 layers in repo root (browser-search/, oc-proxy/, opencode-proxy/,
+   379→            sphinx-lite/, zen-unlimited-linux/, plugins/, proxy-hunter/,
+   380→            vps-proxy/, cf-worker-proxy/, config/)
+   381→  - setup.sh — 5-step bootstrap, ~30 seconds, ends with 9/9 contract PASS
+   382→  - verify-*.sh + test-e2e.sh + benchmark-layer-w.sh
+   383→  - .github/workflows/test.yml — 4 jobs + daily 03:30 UTC schedule
+   384→  - Dockerfile + docker-compose.yml — `search` profile (searxng + camofox)
+   385→  - examples/ — index.layer-w.ts, index.layer-w-compare.ts,
+   386→               index.layer-w-multilingual.ts, index.oc-proxy-agent.ts
+   387→  - README.md, INSTALL.md, QUICKSTART.md, CHANGELOG.md, NOTICE, LICENSE
+   388→  - oc-proxy/deploy-oc-proxy-hf.sh          (HF Space path, PRO-gated today)
+   389→  - oc-proxy/deploy-oc-proxy-northflank.sh  (PRIMARY: Northflank Sandbox)
+   390→  - oc-proxy/make-hf-space.sh               (assembles portable Dockerfile)
+   391→  - oc-proxy/install-oc-proxy.sh            (pins upstream to exact SHA)
+   392→  - docs/free-hf-vercel-alternatives-top5.md  (top-5 research)
+   393→  - docs/northflank-deploy-guide.md     (step-by-step PRIMARY deploy guide)
+   394→  - docs/layer-p-northflank-runbook.md   (POST-EXECUTION record, R1-R10)
+   395→  - docs/layer-p-render-runbook.md       (FALLBACK, RR1-RR10, pre-execution)
+   396→  - docs/layer-p-oracle-coolify-runbook.md (OFF-BOX, OR1-OR10, pre-execution)
+   397→
+   398→DESIGN PRINCIPLES:
+   399→  1. Pin every external dep to an exact SHA/ref. Drift can't surprise you.
+   400→  2. Free-first. Every layer has a $0 path. No model inference cost to date.
+   401→  3. No ghost models. Layer B never contains a provider whose baseURL doesn't resolve.
+   402→  4. Anti-hallucination gate. Layer W grounds answers in live web content.
+   403→  5. Composability. Each layer is independent and replaceable.
+   404→
+   405→REPRODUCES: opencode-unlimited-models v13.0.0
+   406→SOURCE:     https://github.com/marktantongco/opencode-unlimited-models
+   407→DOCS:       https://imarkytanky.github.io/opencode-unlimited-models/
+   408→LAST VALIDATED: 2026-11-17, 24/24 assertions PASS, $0 model cost
+   409→```
+   410→
+   411→---
+   412→
+   413→## File layout
+   414→
+   415→```
+   416→opencode-unlimited-models/
+   417→├── README.md                          ← you are here
+   418→├── INSTALL.md                         ← full reference
+   419→├── QUICKSTART.md                      ← 60-second path
+   420→├── CHANGELOG.md                       ← v1 → v13 diff log
+   421→├── CONTRIBUTING.md
+   422→├── LICENSE                            ← MIT
+   423→├── NOTICE                             ← 7 upstream project attributions
+   424→├── package.json                       ← 33 npm scripts (test:w, bench:w, bs:*, example:*)
+   425→├── setup.sh                           ← 5-step bootstrap
+   426→├── Dockerfile                         ← stack-wide image (Layer W included)
+   427→├── docker-compose.yml                 ← `search` profile (searxng + camofox)
+   428→│
+   429→├── config/
+   430→│   └── opencode.json                  ← Layer B (6 providers + providerRotation block)
+   431→│
+   432→├── oc-proxy/                          ← Layer P
+   433→│   ├── README-STACK.md                ← deep dive
+   434→│   ├── install-oc-proxy.sh            ← pins upstream to exact SHA
+   435→│   ├── make-hf-space.sh               ← assembles portable Dockerfile
+   436→│   ├── deploy-oc-proxy-hf.sh          ← HF Space path (PRO-gated today)
+   437→│   ├── deploy-oc-proxy-northflank.sh  ← PRIMARY: Northflank Sandbox
+   438→│   ├── server.js                      ← adapter (CommonJS shim for upstream)
+   439→│   └── package.json
+   440→│
+   441→├── browser-search/                    ← Layer W (vendored v3.2.1)
+   442→│   ├── README-STACK.md
+   443→│   ├── data/                          ← i18n
+   444→│   ├── docker/                        ← searxng-settings.yml, camofox configs
+   445→│   ├── scripts/                       ← camofox launcher, Readability.js
+   446→│   └── i18n/                          ← README.{hi,ru,ar,ja,...}.md
+   447→│
+   448→├── opencode-proxy/                    ← Layer D source (Go)
+   449→│   ├── main.go, gate.go, envgate.go
+   450→│   ├── musespark.go
+   451→│   ├── go.mod, go.sum
+   452→│   └── README-upstream.md
+   453→│   (opencode-egress-router binary is .gitignored — rebuild with `go build`)
+   454→│
+   455→├── zen-unlimited-linux/               ← Layer G
+   456→├── sphinx-lite/                       ← Layer C
+   457→├── cf-worker-proxy/                   ← Layer CF
+   458→├── proxy-hunter/                      ← Layer F (2259 SOCKS5 pool)
+   459→├── vps-proxy/                         ← Layer F (VPS proxy list)
+   460→├── plugins/
+   461→│   └── reconcile/                     ← Layer D_thin
+   462→│
+   463→├── examples/                          ← TypeScript examples
+   464→│   ├── index.layer-w.ts               ← Layer W E2E (uses instructions:, not system msg)
+   465→│   ├── index.layer-w-compare.ts       ← free vs paid model comparison
+   466→│   ├── index.layer-w-multilingual.ts  ← --lang ja/zh support
+   467→│   └── index.oc-proxy-agent.ts        ← Layer W → Layer P off-box loop
+   468→│
+   469→├── verify-a-contract/                 ← Layer A contract verifier
+   470→│   └── verify-a-contract.sh           ← 9 assertions (C1-C9)
+   471→│
+   472→├── kiri/                              ← opencode plugin: kiri (skill registry)
+   473→│
+   474→├── .github/workflows/
+   475→│   └── test.yml                       ← 4 CI jobs + daily 03:30 UTC
+   476→│
+   477→├── verify-*.sh                         ← contract tests
+   478→│   ├── verify-a-contract.sh           ← Layer A + D_thin (9 assertions)
+   479→│   ├── verify-oc-proxy.sh             ← Layer P (8 assertions)
+   480→│   └── verify-browser-search.sh       ← Layer W (6 assertions)
+   481→│
+   482→├── benchmark-layer-w.sh               ← Layer W perf baselines
+   483→├── test-e2e.sh                        ← 8-path E2E
+   484→└── bs-bridge.sh                       ← Layer F → Layer W bridge
+   485→```
+   486→
+   487→---
+   488→
+   489→## License
+   490→
+   491→MIT — see [LICENSE](./LICENSE).
+   492→
+   493→Third-party attributions (SearXNG, Camofox, CloakBrowser, browser-search, opencode, oc-proxy) in [NOTICE](./NOTICE). The upstream `oc-proxy` repo has no LICENSE file (all rights reserved); this stack therefore does not redistribute its code — it is cloned at install time into `oc-proxy/upstream/` (gitignored), pinned to a known-good SHA.
+   494→
+   495→---
+   496→
+   497→## Security notes
+   498→
+   499→- **Tokens in chat are exposed.** If you shared a GitHub PAT, HF token, or `oc_sk_` key in a chat, rotate it after the deploy completes. Same protocol for any secret that touched plaintext in transit.
+   500→- **GATEWAY_API_KEY on oc-proxy is mandatory** if the service is public. Without it, anyone can use your gateway. The contract test P4 verifies this (no key → 401).
+   501→- **Layer F proxies are unauthenticated.** They're intended for outbound rotation only; never expose `proxy-hunter` or `vps-proxy` ports publicly.
+   502→- **Layer W's Camofox runs an unpatched Firefox.** Run it in a Docker container (the default `docker-compose --profile search` does this) to limit blast radius.
+   503→
+   504→---
+   505→
+   506→## Acknowledgements
+   507→
+   508→This stack integrates work from many upstream projects. See [NOTICE](./NOTICE) for the full list. Key contributors:
+   509→
+   510→- **opencode.ai** — the Console inference gateway (Layer A) and the Zen free-tier bypass target (Layers D/G/P)
+   511→- **SearXNG team** — the metasearch engine (Layer W sub-layer 1)
+   512→- **Camofox project** — headless Firefox renderer (Layer W sub-layer 2)
+   513→- **CloakBrowser** — bot-detection-evading Chromium (Layer W sub-layer 3, pinned `^0.6.3`)
+   514→- **MarkDev11/oc-proxy** — the portable Zen bypass (Layer P upstream, pinned `2a41370e4ee1…`)
+   515→- **Johell1NS/browser-search** — the Layer W integration (v3.2.1, MIT)
+   516→
+   517→---
+   518→
+   519→## Citation
+   520→
+   521→If you use this stack in a project, please cite:
+   522→
+   523→```
+   524→opencode-unlimited-models v15.1.0 (2026-11-25).
+   525→https://github.com/marktantongco/opencode-unlimited-models
+   526→```
+   527→

@@ -1,0 +1,252 @@
+/home/z/my-project/download/opencode-unlimited-models-final/bun.lock:266:    "@opentelemetry/api-logs": ["@opentelemetry/api-logs@0.219.0", "", { "dependencies": { "@opentelemetry/api": "^1.3.0" } }, "sha512-FFx7YnaYJlIjqWW/AG/yAZ0L/NEY724PipXXXQLdtZPbLwBGbUMTGL1i/esI56TWfTUXxhLfpgrnWJCG8aUJyg=="],
+/home/z/my-project/download/opencode-unlimited-models-final/bun.lock:616:    "safer-buffer": ["safer-buffer@2.1.2", "", {}, "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg=="],
+/home/z/my-project/download/opencode-unlimited-models-final/bun.lock:632:    "socks": ["socks@2.8.10", "", { "dependencies": { "ip-address": "^10.1.1", "smart-buffer": "^4.2.0" } }, "sha512-e0VyvkVTwVYViNovRkZ9aodhxVlyoMn7eJhVUPxZ+eK9P/7CBkxvvsBOHqFPEH416726W8tLXXXjKwqgTErrCQ=="],
+/home/z/my-project/download/opencode-unlimited-models-final/plugins/reconcile.ts:109:  mode?: string  // "embedding" | "chat" | undefined
+/home/z/my-project/download/opencode-unlimited-models-final/plugins/reconcile.ts:127:    const providerFilter = opts.providers // undefined = all
+/home/z/my-project/download/opencode-unlimited-models-final/plugins/reconcile.ts:169:    function resolveApiKey(provider: any): string | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/plugins/reconcile.ts:173:        undefined
+/home/z/my-project/download/opencode-unlimited-models-final/plugins/reconcile.ts:198:          const baseURL: string | undefined = provider.settings?.baseURL
+/home/z/my-project/download/opencode-unlimited-models-final/plugins/reconcile.test.ts:74:    const baseURL: string | undefined = provider.settings?.baseURL
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/bun.lock:51:    "socks": ["socks@2.8.10", "", { "dependencies": { "ip-address": "^10.1.1", "smart-buffer": "^4.2.0" } }, "sha512-e0VyvkVTwVYViNovRkZ9aodhxVlyoMn7eJhVUPxZ+eK9P/7CBkxvvsBOHqFPEH416726W8tLXXXjKwqgTErrCQ=="],
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/bun.lock:59:    "undici-types": ["undici-types@8.3.0", "", {}, "sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ=="],
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/cache.ts:79:          if (onUpdate !== undefined) onUpdate(models);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:16:function readStringField(record: Record<string, unknown>, keys: readonly string[]): string | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:24:  return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:27:/** Parse-don't-validate: unknown entry -> NormalizedModel or undefined. */
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:28:export function normalizeModel(raw: unknown): NormalizedModel | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:29:  if (typeof raw !== "object" || raw === null) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:31:  const id: string | undefined = readStringField(record, ["id", "modelId", "model_id"]);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:32:  if (id === undefined) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:39:  let items: unknown[] | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:47:  if (items === undefined) return [];
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:50:    const model: NormalizedModel | undefined = normalizeModel(item);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/fetcher.ts:51:    if (model !== undefined) out.push(model);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/index.ts:67:  let stop: (() => void) | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/index.ts:87:      if (stop === undefined) stop = cache.startBackgroundRefresh(intervalMs);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/autoparser/index.ts:90:        stop = undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vmess.ts:41:    alterId: json.aid !== undefined && json.aid !== "" ? Number(json.aid) : 0,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vmess.ts:42:    network: json.net && json.net !== "" ? json.net : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vmess.ts:43:    tls: tlsOn ? { enabled: true, server_name: json.sni && json.sni !== "" ? json.sni : host } : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vmess.ts:44:    rawTag: json.ps && json.ps !== "" ? json.ps : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/sphinx-lite/scripts/zen-lane.sh:41:TD=$(mktemp -d /tmp/ouc-lane.XXXXXX 2>/dev/null || { mkdir -p /tmp/opencode-unlimited; mktemp -d /tmp/opencode-unlimited/lane.XXXXXX; })
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/trojan.ts:24:      insecure: insecure ? true : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/trojan.ts:26:    rawTag: decodeURIComponent(url.hash.replace(/^#/, "")) || undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/hysteria2.ts:25:      insecure: q.get("insecure") === "1" || q.get("skip-cert-verify") === "1" ? true : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/hysteria2.ts:28:    rawTag: decodeURIComponent(url.hash.replace(/^#/, "")) || undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/verify-a-contract/verify-a-contract.sh:409:  ST="$(mktemp -d "${TMPDIR:-/tmp}/vac-selftest.XXXXXX")"
+/home/z/my-project/download/opencode-unlimited-models-final/verify-a-contract/verify-a-contract.sh:440:WORK="$(mktemp -d "${TMPDIR:-/tmp}/verify-a-contract.XXXXXX")"
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/ss.ts:21:  const tag = hashIdx >= 0 ? decodeURIComponent(withoutScheme.slice(hashIdx + 1)) : undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/ss.ts:42:    return { proto: "ss", server: host, server_port: port, method, password, rawTag: tag || undefined };
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/ss.ts:60:  return { proto: "ss", server: host, server_port: port, method, password, rawTag: tag || undefined };
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:12:function tlsFrom(security: string | null, sni: string | null, host: string): TlsConfig | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:17:  return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:31:  if (tls !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:32:    const fp = q.get("fp") ?? q.get("fingerprint") ?? undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:34:    const reality = realityFrom(q.get("pbk") ?? undefined, q.get("sid") ?? undefined);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:35:    if (reality !== undefined) tls.reality = reality;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:37:  const network = q.get("type") ?? q.get("network") ?? undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:43:    flow: q.get("flow") ?? undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:45:    transport: transportFrom(network, q.get("path") ?? undefined, q.get("mode") ?? undefined),
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:46:    packetEncoding: q.get("packetEncoding") ?? undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/parsers/vless.ts:48:    rawTag: decodeURIComponent(url.hash.replace(/^#/, "")) || undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:100:  const sni = p["sni"] ?? p["servername"] ?? undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:106:      const network = p["network"] || undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:112:        flow: p["flow"] || undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:114:        transport: transportFrom(network, p["path"] || undefined, p["mode"] || undefined),
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:115:        packetEncoding: p["packet-encoding"] || undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:120:              insecure: insecure || undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:121:              fingerprint: p["client-fingerprint"] || undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:124:          : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:137:        alterId: p["alterId"] !== undefined ? Number(p["alterId"]) : 0,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:139:          ? { enabled: true, server_name: sni ?? server, insecure: insecure || undefined, fingerprint: p["client-fingerprint"] || undefined }
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:140:          : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:151:        tls: { enabled: true, server_name: sni ?? server, insecure: insecure || undefined, fingerprint: p["client-fingerprint"] || undefined },
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:168:        tls: { enabled: true, server_name: sni ?? server, insecure: insecure || undefined, alpn: ["h3"], fingerprint: p["client-fingerprint"] || undefined },
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:206:    const tlsRaw = e["tls"] as { server_name?: unknown; insecure?: unknown; alpn?: unknown } | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:211:      uuid: e["uuid"] !== undefined ? String(e["uuid"]) : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:212:      password: e["password"] !== undefined ? String(e["password"]) : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:213:      method: e["method"] !== undefined ? String(e["method"]) : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:214:      security: e["security"] !== undefined ? String(e["security"]) : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:216:        tlsRaw !== undefined
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:219:              server_name: tlsRaw.server_name !== undefined ? String(tlsRaw.server_name) : server,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:220:              insecure: tlsRaw.insecure === true ? true : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:221:              alpn: Array.isArray(tlsRaw.alpn) ? tlsRaw.alpn.map(String) : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:223:          : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/index.ts:224:      rawTag: e["tag"] !== undefined ? String(e["tag"]) : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/emit.ts:11:    ...(reality !== undefined ? { reality: { enabled: true, ...reality } } : {}),
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/emit.ts:12:    ...(fingerprint !== undefined ? { utls: { enabled: true, fingerprint } } : {}),
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/emit.ts:41:        ...(node.alterId !== undefined ? { alter_id: node.alterId } : {}),
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/emit.ts:103:    if (ob[key] === undefined || ob[key] === "") {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/normalize.ts:3:/** Build a Reality config; undefined unless both key and id are present. */
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/normalize.ts:4:export function realityFrom(publicKey?: string, shortId?: string): RealityConfig | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/normalize.ts:5:  if (!publicKey || !shortId) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/normalize.ts:9:/** Build a transport config; undefined for tcp/none/missing networks. */
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/normalize.ts:14:): TransportConfig | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/sub-converter/normalize.ts:16:  if (type === "" || type === "tcp" || type === "none") return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/cf-worker-proxy/src/index.ts:87:          body: request.method !== 'GET' && request.method !== 'HEAD' ? request.body : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/process/notify.ts:58:function loadNodeNotifier(): NodeNotifierLike | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/process/notify.ts:62:    if (typeof mod !== "object" || mod === null) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/process/notify.ts:63:    if (!("notify" in mod)) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/process/notify.ts:65:    if (typeof candidate !== "function") return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/process/notify.ts:69:    return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/process/notify.ts:76:  if (nn === undefined) return;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/process/spawn.ts:33:  if (pid === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:40:/** Parse-don't-validate: unknown input -> TargetFormat or undefined. */
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:41:export function parseTargetFormat(value: unknown): TargetFormat | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:42:  if (typeof value !== "string") return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:45:  return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:48:/** Parse-don't-validate: unknown input -> InboundShape or undefined. */
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:49:export function parseInboundShape(value: unknown): InboundShape | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:50:  if (typeof value !== "string") return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:54:  return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:87:  if (input.targetFormat !== undefined) return input.targetFormat;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:88:  if (input.override !== undefined) return input.override;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/registry/types.ts:89:  if (input.inboundShape !== undefined) return inboundShapeToFormat(input.inboundShape);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/doctor.ts:56:    readonly env?: Record<string, string | undefined>;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-proxy.ts:73:function readEnvValue(envText: string, key: string): string | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/status.ts:318:      if (lastLines[name] === undefined) lastLines[name] = readLast(name);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:49:  readonly readFile?: (path: string) => string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:98:  readonly readFile: (path: string) => string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:123:          return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:136:function parseTriplet(text: string): readonly [number, number, number] | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:138:  if (m === null) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:142:  if (Number.isNaN(major) || Number.isNaN(minor) || Number.isNaN(patch)) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:177:  readonly version: readonly [number, number, number] | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:191:    return { found: false, where: "", version: undefined, versionText: "" };
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:254:    } else if (probe.version === undefined || !gte(probe.version, SINGBOX_MIN)) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:255:      const detail = probe.version === undefined ? "unreadable version" : `version ${formatTriplet(probe.version)} below minimum ${formatTriplet(SINGBOX_MIN)}`;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:270:      if (skeleton === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/setup.ts:284:      if (example === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/logs.ts:29:  let tailRaw: string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/logs.ts:38:        tail: { type: "string", default: undefined },
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/logs.ts:61:  if (tailRaw !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:40:  readonly name: string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:44:  let url: string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:45:  let name: string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:50:      if (value === undefined || value === "") {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:57:    } else if (url === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:63:  if (url === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:250:  let best: ConvertResult | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:262:      if (best === undefined || converted.outbounds.length > best.outbounds.length) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:269:  if (best === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/commands/add-sub.ts:281:  if (name !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:26:  readonly readEnvFile?: () => string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:29:  readonly env?: Record<string, string | undefined>;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:48:function parseTriplet(text: string): readonly [number, number, number] | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:50:  if (m === null) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:55:  if (Number.isNaN(major) || Number.isNaN(minor) || Number.isNaN(patch)) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:95:  readonly readEnvFile: () => string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:98:  readonly processEnv: Record<string, string | undefined>;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:110:          return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:123:function mergedEnv(resolved: Resolved): Record<string, string | undefined> {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:125:  const file = raw === undefined ? {} : parseDotEnv(raw);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:137:  if (!probe.ok || version === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:185:      if (!probe.ok || version === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:203:      if (raw === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-checks.ts:277:      if (raw === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-framework.ts:130:      lines.push(`  ${symbol} ${item.id}${item.detail !== undefined ? ` — ${redactSecrets(item.detail)}` : ""}`);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-framework.ts:131:      if (item.fixHint !== undefined && item.fixHint.length > 0) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-framework.ts:155:      ...(r.detail !== undefined ? { detail: redactSecrets(r.detail) } : {}),
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-framework.ts:156:      ...(r.fixHint !== undefined ? { fixHint: redactSecrets(r.fixHint) } : {}),
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-framework.ts:164:export function useColor(env: NodeJS.ProcessEnv | Record<string, string | undefined>): boolean {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/doctor-framework.ts:166:  return value === undefined || value.length === 0 ? true : false;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/dispatch.ts:49:  if (parsed.help || parsed.subcommand === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/parser.ts:10:  readonly subcommand: Subcommand | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/parser.ts:122:    return { ok: true, subcommand: undefined, help: true, rest: [] };
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/parser.ts:125:  let firstPositional: string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/parser.ts:133:  if (firstPositional === undefined || !isSubcommand(firstPositional)) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/parser.ts:151:          tail: { type: "string", default: undefined },
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/parser.ts:222:          name: { type: "string", default: undefined },
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/cli/help.ts:9:  if (subcommand !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/relay/helpers.ts:39:    if (up === undefined) throw new Error(`upstream index ${idx} out of range`);
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/cloak/lib/sandbox.mjs:74:        return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/cloak/lib/session.mjs:130:  return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/cloak/lib/session.mjs:169:    const updatedAt = owner?.updatedAt ? Date.parse(owner.updatedAt) : undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/forward.ts:57:  models: readonly RegistryModel[] | undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/forward.ts:58:): TargetFormat | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/forward.ts:59:  if (models === undefined) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/forward.ts:64:  return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/forward.ts:174:      void reader.cancel(reason).catch(() => undefined);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/dispatcher.ts:42:  env: Record<string, string | undefined> = process.env,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/dispatcher.ts:60:  const cached: EgressAgent | undefined = agents.get(target);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/dispatcher.ts:61:  if (cached !== undefined) return cached;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/dispatcher.ts:78: * - No `EGRESS_UPSTREAMS` configured -> `undefined` (direct connection
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/dispatcher.ts:84:  env: Record<string, string | undefined> = process.env,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/dispatcher.ts:85:): EgressAgent | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/dispatcher.ts:87:  const first: string | undefined = upstreams[0];
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/dispatcher.ts:88:  if (first === undefined) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/searxng/searxng.mjs:48:  if (details !== undefined) out.details = details;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/searxng/searxng.mjs:195:    content: b.content ? String(b.content).slice(0, 500) : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/searxng/searxng.mjs:214:    engines: r.engines?.length > 1 ? r.engines : undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/searxng/searxng.mjs:224:    if (v !== undefined && v !== null && v !== "") out[k] = v;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/searxng/searxng.mjs:343:    case undefined:
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/smart-extract.mjs:153:  if (t === '{}' || t === '[]' || t === 'null' || t === 'undefined') return true;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/smart-extract.mjs:198:    return isNaN(v) ? def : v;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/serve-boot.ts:24:  env: Record<string, string | undefined>,
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:86:      if (typeof console !== "undefined") {
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:96:      } else if (typeof dump !== "undefined") {
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:1218:          typeof elementToScore.parentNode.tagName === "undefined"
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:1251:            typeof ancestor.parentNode.tagName === "undefined"
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:1256:          if (typeof ancestor.readability === "undefined") {
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:1822:        : undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:2060:      typeof normalizeSpaces === "undefined" ? true : normalizeSpaces;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:2083:   * TODO: Test if getElementsByTagName(*) is faster.
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:2125:    // XXX implement _reduceNodeList?
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/Readability.js:2443:    // TODO: Consider taking into account original contentScore here.
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/camofox.mjs:61:    const days = process.env.CAMOFOX_STORAGE_MAX_AGE_DAYS === undefined ? 7 : Number(process.env.CAMOFOX_STORAGE_MAX_AGE_DAYS);
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/camofox.mjs:112:  if (details !== undefined) out.details = details;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/camofox.mjs:268:  if (tab?.httpStatus !== undefined) out.httpStatus = tab.httpStatus;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/camofox.mjs:269:  if (tab?.navigationOk !== undefined) out.navigationOk = tab.navigationOk;
+/home/z/my-project/download/opencode-unlimited-models-final/browser-search/scripts/camofox/camofox.mjs:512:      const res = await client.scroll(tabId, direction, amount ? parseInt(amount) : undefined);
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:48: * Accepts delay-seconds or an http-date; returns `undefined` when the
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:53:  value: string | null | undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:55:): number | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:56:  if (value === null || value === undefined) return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:58:  if (trimmed === "") return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:64:  if (!Number.isNaN(dateMs)) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:67:  return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:76:  retryAfter: string | null | undefined,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:87:  /** Next un-benched egress from the sticky pin; `undefined` when all benched. */
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:88:  pick(): string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:114:    pick(): string | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:117:        const candidate: string | undefined = list[idx];
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:118:        if (candidate !== undefined && !isBenched(candidate)) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:123:      return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:147:  readonly dispatcherFor?: (egressUrl: string) => EgressAgent | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:159:  readonly egressUrl: string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:233:  const clientSignal: AbortSignal | null | undefined = options.clientSignal;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:234:  if (clientSignal !== null && clientSignal !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:255:    return { res, attempts: 1, egressUrl: undefined, provenance: "provider" };
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:259:  let lastEgress: string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:260:  let lastRes: Response | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:263:    const egress: string | undefined = pool.pick();
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:264:    if (egress === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:275:    const dispatcher: EgressAgent | undefined =
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:332:  const finalRes: Response | undefined = lastRes;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/rotation.ts:333:  if (finalRes === undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/http-proxy-agent.ts:42:function proxyAuthHeader(proxy: URL): string | undefined {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/http-proxy-agent.ts:43:  if (proxy.username === "" && proxy.password === "") return undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/http-proxy-agent.ts:112:  private readonly authHeader: string | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/http-proxy-agent.ts:164:      if (this.authHeader !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/http-proxy-agent.ts:174:    if (this.authHeader !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/http-proxy-agent.ts:198:    const sni: string | undefined =
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/http-proxy-agent.ts:202:          ? undefined
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/sse.ts:45:  const clientSignal: AbortSignal | null | undefined = options.clientSignal;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/sse.ts:46:  if (clientSignal !== null && clientSignal !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:42:  env: Record<string, string | undefined> = process.env,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:44:  const raw: string | undefined = env["HEADERS_TIMEOUT_MS"];
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:45:  if (raw === undefined) return HEADERS_TIMEOUT_MS;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:57:  env: Record<string, string | undefined> = process.env,
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:59:  const raw: string | undefined = env["STALL_TIMEOUT_MS"];
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:60:  if (raw === undefined) return STALL_TIMEOUT_MS;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:86:  if (headers === undefined) return out;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:103:  let timer: ReturnType<typeof setTimeout> | undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:108:    if (timer !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:110:      timer = undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:128:    if (timer !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:130:      timer = undefined;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:162:    const clientSignal: AbortSignal | null | undefined = init.signal;
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:167:    if (clientSignal !== null && clientSignal !== undefined) {
+/home/z/my-project/download/opencode-unlimited-models-final/zen-unlimited-linux/src/gateway/transport.ts:174:    let timer: ReturnType<typeof setTimeout> | undefined;
+
+[Showing results with pagination = limit: 250]

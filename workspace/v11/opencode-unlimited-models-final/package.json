@@ -1,0 +1,53 @@
+{
+  "name": "opencode-unlimited-models",
+  "version": "11.0.0",
+  "private": true,
+  "description": "Unlimited-models + unlimited-research stack for opencode v2 — single-key access to 53+ models (paid and free) via the opencode Console inference gateway, Zen free-tier gate bypass, ghost reconciliation, VPS proxy fleet, Cloudflare Workers edge proxy, and the browser-search skill (SearXNG + Camofox + CloakBrowser) for self-hosted web research.",
+  "type": "module",
+  "scripts": {
+    "example:zen-free": "bun run examples/index.zen-free.ts",
+    "example:opencode": "bun run examples/index.opencode.ts",
+    "example:gateway": "bun run examples/index.ts",
+    "example:workaround": "bun run examples/index.workaround.ts",
+    "test:e2e": "bash test-e2e.sh",
+    "test:contract": "bash verify-a-contract/verify-a-contract.sh --simulate --mock --rich-metadata --simulate-d-thin --schema v2",
+    "test:contract-real": "bash verify-a-contract/verify-a-contract.sh --simulate --simulate-d-thin --gateway-url https://opencode.ai/inference/v1 --rich-metadata --schema v2",
+    "test:plugin": "cd plugins && bun test reconcile.test.ts",
+    "test:selftest": "bash verify-a-contract/verify-a-contract.sh --selftest",
+    "test:smoke": "bash verify-a-contract/verify-a-contract.sh --smoke-gateway",
+    "test:all": "bun run test:selftest && bun run test:smoke && bun run test:contract && bun run test:plugin",
+    "update:deps": "bun update && cd plugins && bun update && cd ../cf-worker-proxy && bun update && cd ..",
+    "cf:dev": "cd cf-worker-proxy && npx wrangler dev --port 8787",
+    "cf:deploy": "cd cf-worker-proxy && npx wrangler deploy",
+    "launch:unified": "bash sphinx-lite/launch-unified.sh",
+    "launch:proxy": "bash opencode-proxy/launch-oc-proxy.sh",
+    "install:sphinx-lite": "bash sphinx-lite/install-sphinx-lite.sh",
+    "uninstall:sphinx-lite": "bash sphinx-lite/install-sphinx-lite.sh --uninstall",
+    "vps:list": "bash vps-proxy/rotate-egress.sh list",
+    "vps:add": "bash vps-proxy/rotate-egress.sh add",
+    "vps:test": "bash vps-proxy/rotate-egress.sh test",
+    "vps:generate": "bash vps-proxy/rotate-egress.sh generate",
+    "bs:setup": "cd skills/browser-search && npm install && node -e \"import('cloakbrowser').then(c=>c.ensureBinary())\"",
+    "bs:check": "bash skills/browser-search/scripts/check.sh",
+    "bs:bridge": "bash skills/bs-bridge.sh status",
+    "bs:compose:up": "docker compose --profile search up -d",
+    "bs:compose:down": "docker compose --profile search down",
+    "test:bs": "bash test-e2e.sh --layer s"
+  },
+  "dependencies": {
+    "ai": "^7.0.173",
+    "@ai-sdk/openai-compatible": "^3.0.92",
+    "@opencode/plugin": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "wrangler": "^4.163.0"
+  },
+  "trustedDependencies": [
+    "@opencode/plugin"
+  ],
+  "engines": {
+    "bun": ">=1.3.0",
+    "node": ">=20.19.0"
+  }
+}

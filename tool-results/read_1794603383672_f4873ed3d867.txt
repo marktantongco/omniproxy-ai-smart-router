@@ -1,0 +1,554 @@
+     1→     1→export * as Provider from "./provider.js"
+     2→     2→
+     3→     3→import { Context, Effect, Layer, Option, Schema, Stream, Struct } from "effect"
+     4→     4→import { Provider } from "@opencode/schema/provider"
+     5→     5→import { Model } from "@opencode/schema/model"
+     6→     6→import { makeLocationNode } from "@opencode/util/effect/app-node"
+     7→     7→import { HttpTimeout, type ProviderPackage } from "@opencode/ai/effect"
+     8→     8→import { Npm } from "@opencode/util/npm"
+     9→     9→import type { DeepMutable } from "./schema.js"
+    10→    10→import { importModule, resolveModule } from "@opencode/util/runtime-import"
+    11→    11→import { Bus } from "./bus.js"
+    12→    12→import { Integration } from "./integration.js"
+    13→    13→import { State } from "./state.js"
+    14→    14→import { IntegrationConnection } from "./integration/connection.js"
+    15→    15→import { Credential } from "@opencode/schema/credential"
+    16→    16→import { Location } from "./location.js"
+    17→    17→import { freeze } from "immer"
+    18→    18→import { AISDKNative } from "./aisdk-native.js"
+    19→    19→
+    20→    20→export { AISDK_PREFIX, aisdk, isAISDK, mergeHeaders, mergeOverlay, packageName } from "./aisdk-native.js"
+    21→    21→
+    22→    22→export const ID = Provider.ID
+    23→    23→export type ID = typeof ID.Type
+    24→    24→
+    25→    25→export class LoadError extends Schema.TaggedError<LoadError>()("Provider.LoadError", {
+    26→    26→  package: Schema.String,
+    27→    27→  cause: Schema.Defect(),
+    28→    28→}) {}
+    29→    29→
+    30→    30→const packages = new Map<string, Promise<unknown>>()
+    31→    31→const builtins = new Map<string, () => Promise<unknown>>([
+    32→    32→  ["@opencode/ai/providers/alibaba", () => import("@opencode/ai/providers/alibaba")],
+    33→    33→  ["@opencode/ai/providers/alibaba/chat", () => import("@opencode/ai/providers/alibaba/chat")],
+    34→    34→  ["@opencode/ai/providers/alibaba/messages", () => import("@opencode/ai/providers/alibaba/messages")],
+    35→    35→  ["@opencode/ai/providers/alibaba/responses", () => import("@opencode/ai/providers/alibaba/responses")],
+    36→    36→  ["@opencode/ai/providers/alibaba/images", () => import("@opencode/ai/providers/alibaba/images")],
+    37→    37→  ["@opencode/ai/providers/alibaba/embeddings", () => import("@opencode/ai/providers/alibaba/embeddings")],
+    38→    38→  ["@opencode/ai/providers/amazon-bedrock", () => import("@opencode/ai/providers/amazon-bedrock")],
+    39→    39→  ["@opencode/ai/providers/amazon-bedrock/mantle", () => import("@opencode/ai/providers/amazon-bedrock/mantle")],
+    40→    40→  [
+    41→    41→    "@opencode/ai/providers/amazon-bedrock/mantle/chat",
+    42→    42→    () => import("@opencode/ai/providers/amazon-bedrock/mantle/chat"),
+    43→    43→  ],
+    44→    44→  [
+    45→    45→    "@opencode/ai/providers/amazon-bedrock/mantle/messages",
+    46→    46→    () => import("@opencode/ai/providers/amazon-bedrock/mantle/messages"),
+    47→    47→  ],
+    48→    48→  [
+    49→    49→    "@opencode/ai/providers/amazon-bedrock/mantle/responses",
+    50→    50→    () => import("@opencode/ai/providers/amazon-bedrock/mantle/responses"),
+    51→    51→  ],
+    52→    52→  ["@opencode/ai/providers/anthropic", () => import("@opencode/ai/providers/anthropic")],
+    53→    53→  ["@opencode/ai/providers/anthropic-compatible", () => import("@opencode/ai/providers/anthropic-compatible")],
+    54→    54→  ["@opencode/ai/providers/azure", () => import("@opencode/ai/providers/azure")],
+    55→    55→  ["@opencode/ai/providers/azure/chat", () => import("@opencode/ai/providers/azure/chat")],
+    56→    56→  ["@opencode/ai/providers/azure/responses", () => import("@opencode/ai/providers/azure/responses")],
+    57→    57→  ["@opencode/ai/providers/azure/images", () => import("@opencode/ai/providers/azure/images")],
+    58→    58→  ["@opencode/ai/providers/azure/embeddings", () => import("@opencode/ai/providers/azure/embeddings")],
+    59→    59→  ["@opencode/ai/providers/azure/messages", () => import("@opencode/ai/providers/azure/messages")],
+    60→    60→  ["@opencode/ai/providers/baseten", () => import("@opencode/ai/providers/baseten")],
+    61→    61→  ["@opencode/ai/providers/baseten/decisions", () => import("@opencode/ai/providers/baseten/decisions")],
+    62→    62→  ["@opencode/ai/providers/byteplus/videos", () => import("@opencode/ai/providers/byteplus/videos")],
+    63→    63→  ["@opencode/ai/providers/cerebras", () => import("@opencode/ai/providers/cerebras")],
+    64→    64→  ["@opencode/ai/providers/cloudflare-ai-gateway", () => import("@opencode/ai/providers/cloudflare-ai-gateway")],
+    65→    65→  [
+    66→    66→    "@opencode/ai/providers/cloudflare-ai-gateway/decisions",
+    67→    67→    () => import("@opencode/ai/providers/cloudflare-ai-gateway/decisions"),
+    68→    68→  ],
+    69→    69→  ["@opencode/ai/providers/cloudflare-workers-ai", () => import("@opencode/ai/providers/cloudflare-workers-ai")],
+    70→    70→  [
+    71→    71→    "@opencode/ai/providers/cloudflare-workers-ai/decisions",
+    72→    72→    () => import("@opencode/ai/providers/cloudflare-workers-ai/decisions"),
+    73→    73→  ],
+    74→    74→  [
+    75→    75→    "@opencode/ai/providers/cloudflare-workers-ai/images",
+    76→    76→    () => import("@opencode/ai/providers/cloudflare-workers-ai/images"),
+    77→    77→  ],
+    78→    78→  ["@opencode/ai/providers/cohere", () => import("@opencode/ai/providers/cohere")],
+    79→    79→  ["@opencode/ai/providers/cohere/chat", () => import("@opencode/ai/providers/cohere/chat")],
+    80→    80→  ["@opencode/ai/providers/cohere/embeddings", () => import("@opencode/ai/providers/cohere/embeddings")],
+    81→    81→  ["@opencode/ai/providers/deepinfra", () => import("@opencode/ai/providers/deepinfra")],
+    82→    82→  ["@opencode/ai/providers/deepinfra/embeddings", () => import("@opencode/ai/providers/deepinfra/embeddings")],
+    83→    83→  ["@opencode/ai/providers/deepseek", () => import("@opencode/ai/providers/deepseek")],
+    84→    84→  ["@opencode/ai/providers/digitalocean", () => import("@opencode/ai/providers/digitalocean")],
+    85→    85→  ["@opencode/ai/providers/digitalocean/decisions", () => import("@opencode/ai/providers/digitalocean/decisions")],
+    86→    86→  ["@opencode/ai/providers/digitalocean/embeddings", () => import("@opencode/ai/providers/digitalocean/embeddings")],
+    87→    87→  ["@opencode/ai/providers/digitalocean/images", () => import("@opencode/ai/providers/digitalocean/images")],
+    88→    88→  ["@opencode/ai/providers/digitalocean/responses", () => import("@opencode/ai/providers/digitalocean/responses")],
+    89→    89→  ["@opencode/ai/providers/fireworks", () => import("@opencode/ai/providers/fireworks")],
+    90→    90→  ["@opencode/ai/providers/fireworks/embeddings", () => import("@opencode/ai/providers/fireworks/embeddings")],
+    91→    91→  ["@opencode/ai/providers/google", () => import("@opencode/ai/providers/google")],
+    92→    92→  ["@opencode/ai/providers/google/decisions", () => import("@opencode/ai/providers/google/decisions")],
+    93→    93→  ["@opencode/ai/providers/google/interactions", () => import("@opencode/ai/providers/google/interactions")],
+    94→    94→  ["@opencode/ai/providers/google/embeddings", () => import("@opencode/ai/providers/google/embeddings")],
+    95→    95→  ["@opencode/ai/providers/google/images", () => import("@opencode/ai/providers/google/images")],
+    96→    96→  ["@opencode/ai/providers/google/videos", () => import("@opencode/ai/providers/google/videos")],
+    97→    97→  ["@opencode/ai/providers/google-vertex", () => import("@opencode/ai/providers/google-vertex")],
+    98→    98→  ["@opencode/ai/providers/google-vertex/chat", () => import("@opencode/ai/providers/google-vertex/chat")],
+    99→    99→  ["@opencode/ai/providers/google-vertex/gemini", () => import("@opencode/ai/providers/google-vertex/gemini")],
+   100→   100→  [
+   101→   101→    "@opencode/ai/providers/google-vertex/interactions",
+   102→   102→    () => import("@opencode/ai/providers/google-vertex/interactions"),
+   103→   103→  ],
+   104→   104→  ["@opencode/ai/providers/google-vertex/messages", () => import("@opencode/ai/providers/google-vertex/messages")],
+   105→   105→  ["@opencode/ai/providers/google-vertex/mistral", () => import("@opencode/ai/providers/google-vertex/mistral")],
+   106→   106→  ["@opencode/ai/providers/google-vertex/responses", () => import("@opencode/ai/providers/google-vertex/responses")],
+   107→   107→  ["@opencode/ai/providers/google-vertex/embeddings", () => import("@opencode/ai/providers/google-vertex/embeddings")],
+   108→   108→  ["@opencode/ai/providers/google-vertex/images", () => import("@opencode/ai/providers/google-vertex/images")],
+   109→   109→  ["@opencode/ai/providers/google-vertex-messages", () => import("@opencode/ai/providers/google-vertex-messages")],
+   110→   110→  ["@opencode/ai/providers/groq", () => import("@opencode/ai/providers/groq")],
+   111→   111→  ["@opencode/ai/providers/meta", () => import("@opencode/ai/providers/meta")],
+   112→   112→  ["@opencode/ai/providers/meta/chat", () => import("@opencode/ai/providers/meta/chat")],
+   113→   113→  ["@opencode/ai/providers/meta/images", () => import("@opencode/ai/providers/meta/images")],
+   114→   114→  ["@opencode/ai/providers/meta/messages", () => import("@opencode/ai/providers/meta/messages")],
+   115→   115→  ["@opencode/ai/providers/meta/responses", () => import("@opencode/ai/providers/meta/responses")],
+   116→   116→  ["@opencode/ai/providers/minimax", () => import("@opencode/ai/providers/minimax")],
+   117→   117→  ["@opencode/ai/providers/minimax/chat", () => import("@opencode/ai/providers/minimax/chat")],
+   118→   118→  ["@opencode/ai/providers/minimax/images", () => import("@opencode/ai/providers/minimax/images")],
+   119→   119→  ["@opencode/ai/providers/minimax/messages", () => import("@opencode/ai/providers/minimax/messages")],
+   120→   120→  ["@opencode/ai/providers/minimax/responses", () => import("@opencode/ai/providers/minimax/responses")],
+   121→   121→  ["@opencode/ai/providers/minimax/videos", () => import("@opencode/ai/providers/minimax/videos")],
+   122→   122→  ["@opencode/ai/providers/mistral", () => import("@opencode/ai/providers/mistral")],
+   123→   123→  ["@opencode/ai/providers/moonshot", () => import("@opencode/ai/providers/moonshot")],
+   124→   124→  ["@opencode/ai/providers/moonshot/chat", () => import("@opencode/ai/providers/moonshot/chat")],
+   125→   125→  ["@opencode/ai/providers/moonshot/messages", () => import("@opencode/ai/providers/moonshot/messages")],
+   126→   126→  ["@opencode/ai/providers/moonshot/responses", () => import("@opencode/ai/providers/moonshot/responses")],
+   127→   127→  ["@opencode/ai/providers/openai", () => import("@opencode/ai/providers/openai")],
+   128→   128→  ["@opencode/ai/providers/openai/chat", () => import("@opencode/ai/providers/openai/chat")],
+   129→   129→  ["@opencode/ai/providers/openai/responses", () => import("@opencode/ai/providers/openai/responses")],
+   130→   130→  ["@opencode/ai/providers/openai/images", () => import("@opencode/ai/providers/openai/images")],
+   131→   131→  ["@opencode/ai/providers/openai/embeddings", () => import("@opencode/ai/providers/openai/embeddings")],
+   132→   132→  ["@opencode/ai/providers/openai-compatible", () => import("@opencode/ai/providers/openai-compatible")],
+   133→   133→  [
+   134→   134→    "@opencode/ai/providers/openai-compatible/responses",
+   135→   135→    () => import("@opencode/ai/providers/openai-compatible/responses"),
+   136→   136→  ],
+   137→   137→  ["@opencode/ai/providers/openai-compatible/images", () => import("@opencode/ai/providers/openai-compatible/images")],
+   138→   138→  [
+   139→   139→    "@opencode/ai/providers/openai-compatible/decisions",
+   140→   140→    () => import("@opencode/ai/providers/openai-compatible/decisions"),
+   141→   141→  ],
+   142→   142→  [
+   143→   143→    "@opencode/ai/providers/openai-compatible/embeddings",
+   144→   144→    () => import("@opencode/ai/providers/openai-compatible/embeddings"),
+   145→   145→  ],
+   146→   146→  [
+   147→   147→    "@opencode/ai/providers/openai-compatible-responses",
+   148→   148→    () => import("@opencode/ai/providers/openai-compatible-responses"),
+   149→   149→  ],
+   150→   150→  ["@opencode/ai/providers/opencode/decisions", () => import("@opencode/ai/providers/opencode/decisions")],
+   151→   151→  ["@opencode/ai/providers/openrouter", () => import("@opencode/ai/providers/openrouter")],
+   152→   152→  ["@opencode/ai/providers/openrouter/decisions", () => import("@opencode/ai/providers/openrouter/decisions")],
+   153→   153→  ["@opencode/ai/providers/openrouter/embeddings", () => import("@opencode/ai/providers/openrouter/embeddings")],
+   154→   154→  ["@opencode/ai/providers/openrouter/images", () => import("@opencode/ai/providers/openrouter/images")],
+   155→   155→  ["@opencode/ai/providers/openrouter/videos", () => import("@opencode/ai/providers/openrouter/videos")],
+   156→   156→  ["@opencode/ai/providers/openrouter/responses", () => import("@opencode/ai/providers/openrouter/responses")],
+   157→   157→  ["@opencode/ai/providers/togetherai", () => import("@opencode/ai/providers/togetherai")],
+   158→   158→  ["@opencode/ai/providers/typesafe-ai/decisions", () => import("@opencode/ai/providers/typesafe-ai/decisions")],
+   159→   159→  ["@opencode/ai/providers/venice", () => import("@opencode/ai/providers/venice")],
+   160→   160→  ["@opencode/ai/providers/venice/responses", () => import("@opencode/ai/providers/venice/responses")],
+   161→   161→  ["@opencode/ai/providers/volcengine/videos", () => import("@opencode/ai/providers/volcengine/videos")],
+   162→   162→  ["@opencode/ai/providers/vercel-ai-gateway", () => import("@opencode/ai/providers/vercel-ai-gateway")],
+   163→   163→  ["@opencode/ai/providers/vercel-ai-gateway/chat", () => import("@opencode/ai/providers/vercel-ai-gateway/chat")],
+   164→   164→  [
+   165→   165→    "@opencode/ai/providers/vercel-ai-gateway/messages",
+   166→   166→    () => import("@opencode/ai/providers/vercel-ai-gateway/messages"),
+   167→   167→  ],
+   168→   168→  [
+   169→   169→    "@opencode/ai/providers/vercel-ai-gateway/responses",
+   170→   170→    () => import("@opencode/ai/providers/vercel-ai-gateway/responses"),
+   171→   171→  ],
+   172→   172→  [
+   173→   173→    "@opencode/ai/providers/vercel-ai-gateway/decisions",
+   174→   174→    () => import("@opencode/ai/providers/vercel-ai-gateway/decisions"),
+   175→   175→  ],
+   176→   176→  ["@opencode/ai/providers/vercel-ai-gateway/images", () => import("@opencode/ai/providers/vercel-ai-gateway/images")],
+   177→   177→  [
+   178→   178→    "@opencode/ai/providers/vercel-ai-gateway/embeddings",
+   179→   179→    () => import("@opencode/ai/providers/vercel-ai-gateway/embeddings"),
+   180→   180→  ],
+   181→   181→  ["@opencode/ai/providers/xai", () => import("@opencode/ai/providers/xai")],
+   182→   182→  ["@opencode/ai/providers/xai/images", () => import("@opencode/ai/providers/xai/images")],
+   183→   183→  ["@opencode/ai/providers/xai/videos", () => import("@opencode/ai/providers/xai/videos")],
+   184→   184→  ["@opencode/ai/providers/zai", () => import("@opencode/ai/providers/zai")],
+   185→   185→  ["@opencode/ai/providers/zai/chat", () => import("@opencode/ai/providers/zai/chat")],
+   186→   186→  ["@opencode/ai/providers/zai/images", () => import("@opencode/ai/providers/zai/images")],
+   187→   187→  ["@opencode/ai/providers/zai-coding-plan", () => import("@opencode/ai/providers/zai-coding-plan")],
+   188→   188→  ["@opencode/ai/providers/zai-coding-plan/chat", () => import("@opencode/ai/providers/zai-coding-plan/chat")],
+   189→   189→  ["@opencode/ai/providers/zai-coding-plan/messages", () => import("@opencode/ai/providers/zai-coding-plan/messages")],
+   190→   190→  [
+   191→   191→    "@opencode/ai/providers/zai-coding-plan/responses",
+   192→   192→    () => import("@opencode/ai/providers/zai-coding-plan/responses"),
+   193→   193→  ],
+   194→   194→])
+   195→   195→
+   196→   196→/** Native `@opencode/ai/providers/*` entrypoints bundled with Core and loadable by name from config. */
+   197→   197→export const builtinPackages: ReadonlySet<string> = new Set(builtins.keys())
+   198→   198→
+   199→   199→export const loadPackage = Effect.fn("Provider.loadPackage")(function* (input: string, npm?: Npm.Interface) {
+   200→   200→  const specifier = AISDKNative.packageName(input)
+   201→   201→  const builtin = builtins.get(specifier)
+   202→   202→  if (builtin) return yield* importPackage(specifier, specifier, builtin)
+   203→   203→  const resolved = yield* Effect.sync(() => {
+   204→   204→    if (specifier.startsWith("file://") || specifier.startsWith("@opencode/ai/")) return specifier
+   205→   205→    try {
+   206→   206→      return import.meta.resolve(specifier)
+   207→   207→    } catch {
+   208→   208→      return undefined
+   209→   209→    }
+   210→   210→  })
+   211→   211→  if (resolved) return yield* importPackage(specifier, resolved)
+   212→   212→  if (!npm) {
+   213→   213→    return yield* new LoadError({
+   214→   214→      package: specifier,
+   215→   215→      cause: new Error(`Provider package ${specifier} is not installed`),
+   216→   216→    })
+   217→   217→  }
+   218→   218→  const parts = specifier.split("/")
+   219→   219→  const root = specifier.startsWith("@") ? parts.slice(0, 2).join("/") : (parts[0] ?? specifier)
+   220→   220→  const installed = yield* npm.add(root).pipe(Effect.mapError((cause) => new LoadError({ package: specifier, cause })))
+   221→   221→  const entrypoint = yield* Effect.try({
+   222→   222→    try: () => resolveModule(specifier, installed.directory),
+   223→   223→    catch: (cause) => new LoadError({ package: specifier, cause }),
+   224→   224→  })
+   225→   225→  return yield* importPackage(specifier, entrypoint)
+   226→   226→})
+   227→   227→
+   228→   228→const settingsKeys = Struct.keys(Provider.Settings.schema.fields)
+   229→   229→const providerOnlyKeys = settingsKeys.filter((key) => !(key in Model.Settings.schema.fields))
+   230→   230→
+   231→   231→/** The provider options: every settings key OpenCode doesn't read itself. */
+   232→   232→export function nativeSettings(settings: Settings) {
+   233→   233→  return Struct.omit(settings, settingsKeys)
+   234→   234→}
+   235→   235→
+   236→   236→/** Settings a model inherits from its provider. */
+   237→   237→export function modelSettings(settings: Settings | undefined) {
+   238→   238→  return settings && Struct.omit(settings, providerOnlyKeys)
+   239→   239→}
+   240→   240→
+   241→   241→const decodeTimeout = Schema.decodeUnknownOption(HttpTimeout)
+   242→   242→
+   243→   243→/** Applied to `headerTimeout` when provider settings leave it unset or invalid. */
+   244→   244→export const DEFAULT_TIMEOUT_MS = 300_000
+   245→   245→
+   246→   246→/**
+   247→   247→ * Applied to `chunkTimeout` when provider settings leave it unset or invalid. Some providers, such as DeepSeek, have
+   248→   248→ * specifically asked clients to allow at least 15 minutes, because their models can stream nothing for minutes while
+   249→   249→ * they reason.
+   250→   250→ */
+   251→   251→export const DEFAULT_CHUNK_TIMEOUT_MS = 900_000
+   252→   252→
+   253→   253→/** One timeout setting without a default; invalid values are dropped. */
+   254→   254→export function timeout(value: unknown) {
+   255→   255→  return Option.getOrUndefined(decodeTimeout(value))
+   256→   256→}
+   257→   257→
+   258→   258→/** Request timeouts from provider settings, resolved for every route. `timeout` has no default. */
+   259→   259→export function timeouts(settings: Readonly<Record<string, unknown>>) {
+   260→   260→  return {
+   261→   261→    timeout: timeout(settings.timeout),
+   262→   262→    headerTimeout: timeout(settings.headerTimeout) ?? DEFAULT_TIMEOUT_MS,
+   263→   263→    chunkTimeout: timeout(settings.chunkTimeout) ?? DEFAULT_CHUNK_TIMEOUT_MS,
+   264→   264→  }
+   265→   265→}
+   266→   266→
+   267→   267→const decodeEncoding = Schema.decodeUnknownOption(Provider.Encoding)
+   268→   268→
+   269→   269→/** Request body encoding from provider or model settings; invalid values are dropped. */
+   270→   270→export function encoding(settings: Readonly<Record<string, unknown>>) {
+   271→   271→  return Option.getOrUndefined(decodeEncoding(settings.encoding))
+   272→   272→}
+   273→   273→
+   274→   274→const decodeTls = Schema.decodeUnknownOption(Provider.Tls)
+   275→   275→
+   276→   276→/** Client certificate from provider settings. An empty `cert` or `key`, such as a missing `{file:}`, leaves it unset. */
+   277→   277→export function tls(settings: Readonly<Record<string, unknown>>) {
+   278→   278→  const value = Option.getOrUndefined(decodeTls(settings.tls))
+   279→   279→  return value?.cert && value.key ? value : undefined
+   280→   280→}
+   281→   281→
+   282→   282→export const Request = Provider.Request
+   283→   283→export type Request = Provider.Request
+   284→   284→
+   285→   285→export const Compaction = Provider.Compaction
+   286→   286→export type Compaction = Provider.Compaction
+   287→   287→
+   288→   288→export const Cache = Provider.Cache
+   289→   289→export type Cache = Provider.Cache
+   290→   290→
+   291→   291→export const Transport = Provider.Transport
+   292→   292→export type Transport = Provider.Transport
+   293→   293→
+   294→   294→export const Settings = Provider.Settings
+   295→   295→export type Settings = Provider.Settings
+   296→   296→
+   297→   297→export const Info = Provider.Info
+   298→   298→export type Info = Provider.Info
+   299→   299→
+   300→   300→export type MutableInfo = DeepMutable<Info>
+   301→   301→
+   302→   302→export { Event } from "@opencode/schema/provider"
+   303→   303→
+   304→   304→/** Provider metadata owns its drafts; model definitions remain immutable inputs. */
+   305→   305→export type Definition = {
+   306→   306→  readonly provider: Info
+   307→   307→  readonly models: ReadonlyMap<Model.ID, Model.Info>
+   308→   308→  readonly sourceConnection?: IntegrationConnection.Info
+   309→   309→}
+   310→   310→
+   311→   311→export interface Editor {
+   312→   312→  readonly list: () => readonly Definition[]
+   313→   313→  readonly get: (providerID: ID) => Definition | undefined
+   314→   314→  readonly add: (definition: {
+   315→   315→    readonly info: Info
+   316→   316→    readonly models: readonly Model.Info[]
+   317→   317→    readonly sourceConnection?: IntegrationConnection.Info
+   318→   318→  }) => void
+   319→   319→  readonly update: (providerID: ID, update: (provider: MutableInfo) => void) => void
+   320→   320→  readonly remove: (providerID: ID) => void
+   321→   321→  readonly models: {
+   322→   322→    readonly set: (providerID: ID, models: readonly Model.Info[]) => void
+   323→   323→    readonly update: (providerID: ID, modelID: Model.ID, update: (model: DeepMutable<Model.Info>) => void) => void
+   324→   324→    readonly remove: (providerID: ID, modelID: Model.ID) => void
+   325→   325→  }
+   326→   326→}
+   327→   327→
+   328→   328→export interface Snapshot {
+   329→   329→  readonly records: ReadonlyMap<ID, Definition>
+   330→   330→  readonly available: readonly Definition[]
+   331→   331→  readonly providers: readonly Info[]
+   332→   332→}
+   333→   333→
+   334→   334→export interface Interface extends State.Transformable<Editor> {
+   335→   335→  readonly get: (providerID: ID) => Effect.Effect<Info | undefined>
+   336→   336→  readonly all: () => Effect.Effect<readonly Info[]>
+   337→   337→  readonly available: () => Effect.Effect<readonly Info[]>
+   338→   338→  /** Internal definition/access snapshot; raw model inventories never cross the HTTP API. */
+   339→   339→  readonly snapshot: () => Effect.Effect<Snapshot>
+   340→   340→}
+   341→   341→
+   342→   342→export class Service extends Context.Service<Service, Interface>()("@opencode/Provider") {}
+   343→   343→
+   344→   344→// Every location references the same index for a shared immutable definition array.
+   345→   345→const definitions = new WeakMap<readonly Model.Info[], Map<ID, ReadonlyMap<Model.ID, Model.Info>>>()
+   346→   346→function index(providerID: ID, models: readonly Model.Info[]) {
+   347→   347→  const indexes = definitions.get(models) ?? new Map<ID, ReadonlyMap<Model.ID, Model.Info>>()
+   348→   348→  const cached = indexes.get(providerID)
+   349→   349→  if (cached) return cached
+   350→   350→  // Model shares these definitions without copying, so a foreign definition takes this provider's identity here.
+   351→   351→  const result = freeze(
+   352→   352→    new Map(models.map((model) => [model.id, model.providerID === providerID ? model : { ...model, providerID }])),
+   353→   353→    true,
+   354→   354→  )
+   355→   355→  indexes.set(providerID, result)
+   356→   356→  definitions.set(models, indexes)
+   357→   357→  return result
+   358→   358→}
+   359→   359→
+   360→   360→const layer = Layer.effect(
+   361→   361→  Service,
+   362→   362→  Effect.gen(function* () {
+   363→   363→    const bus = yield* Bus.Service
+   364→   364→    const integrations = yield* Integration.Service
+   365→   365→    const location = yield* Location.Service
+   366→   366→    const state = State.create<
+   367→   367→      Map<
+   368→   368→        ID,
+   369→   369→        {
+   370→   370→          provider: MutableInfo
+   371→   371→          models: ReadonlyMap<Model.ID, Model.Info>
+   372→   372→          sourceConnection?: IntegrationConnection.Info
+   373→   373→        }
+   374→   374→      >,
+   375→   375→      Editor
+   376→   376→    >({
+   377→   377→      name: "provider",
+   378→   378→      initial: () => new Map(),
+   379→   379→      editor: (records) => {
+   380→   380→        const maps = new WeakSet<ReadonlyMap<Model.ID, Model.Info>>()
+   381→   381→        const models = new WeakSet<Model.Info>()
+   382→   382→        const entry = (id: ID) => {
+   383→   383→          const current = records.get(id)
+   384→   384→          if (current) return current
+   385→   385→          const added = { provider: Info.empty(id) as MutableInfo, models: new Map<Model.ID, Model.Info>() }
+   386→   386→          records.set(id, added)
+   387→   387→          maps.add(added.models)
+   388→   388→          return added
+   389→   389→        }
+   390→   390→        const writable = (id: ID) => {
+   391→   391→          const record = entry(id)
+   392→   392→          if (maps.has(record.models)) return record.models as Map<Model.ID, Model.Info>
+   393→   393→          const owned = new Map(record.models)
+   394→   394→          record.models = owned
+   395→   395→          maps.add(owned)
+   396→   396→          return owned
+   397→   397→        }
+   398→   398→        return {
+   399→   399→          list: () => Array.from(records.values()),
+   400→   400→          get: (id) => records.get(id),
+   401→   401→          add: (definition) => {
+   402→   402→            records.set(definition.info.id, {
+   403→   403→              provider: structuredClone(definition.info) as MutableInfo,
+   404→   404→              models: index(definition.info.id, definition.models),
+   405→   405→              sourceConnection: definition.sourceConnection,
+   406→   406→            })
+   407→   407→          },
+   408→   408→          update: (id, update) => {
+   409→   409→            const record = entry(id)
+   410→   410→            update(record.provider)
+   411→   411→            record.provider.id = id
+   412→   412→            AISDKNative.rewrite(record.provider, {
+   413→   413→              builtins: builtinPackages,
+   414→   414→              specifier: record.provider.package,
+   415→   415→              providerID: id,
+   416→   416→              canonical: record.provider.canonical,
+   417→   417→            })
+   418→   418→          },
+   419→   419→          remove: (id) => {
+   420→   420→            records.delete(id)
+   421→   421→          },
+   422→   422→          models: {
+   423→   423→            set: (id, values) => {
+   424→   424→              entry(id).models = index(id, values)
+   425→   425→            },
+   426→   426→            update: (providerID, modelID, update) => {
+   427→   427→              const record = entry(providerID)
+   428→   428→              const target = writable(providerID)
+   429→   429→              const current = target.get(modelID)
+   430→   430→              const model = // An earlier add/set can publish and freeze an owned model within this fold.
+   431→   431→                (
+   432→   432→                  current && models.has(current) && !Object.isFrozen(current)
+   433→   433→                    ? current
+   434→   434→                    : current
+   435→   435→                      ? structuredClone(current)
+   436→   436→                      : Model.Info.default(providerID, modelID)
+   437→   437→                ) as DeepMutable<Model.Info>
+   438→   438→              update(model)
+   439→   439→              model.id = modelID
+   440→   440→              model.providerID = providerID
+   441→   441→              AISDKNative.rewrite(model, {
+   442→   442→                builtins: builtinPackages,
+   443→   443→                specifier: model.package ?? record.provider.package,
+   444→   444→                providerID,
+   445→   445→                canonical: model.canonical ?? record.provider.canonical,
+   446→   446→                modelID: model.modelID ?? modelID,
+   447→   447→              })
+   448→   448→              models.add(model)
+   449→   449→              target.set(modelID, model)
+   450→   450→            },
+   451→   451→            remove: (providerID, modelID) => {
+   452→   452→              if (!records.has(providerID)) return
+   453→   453→              writable(providerID).delete(modelID)
+   454→   454→            },
+   455→   455→          },
+   456→   456→        }
+   457→   457→      },
+   458→   458→      notify: () => notify,
+   459→   459→    })
+   460→   460→    // Registrations may outlive a borrowed service layer; their later disposal must
+   461→   461→    // not query dependencies that have already closed.
+   462→   462→    yield* Effect.addFinalizer(() => State.shutdown(state.reload()))
+   463→   463→    let cached: { records: Snapshot["records"]; value: Snapshot } | undefined
+   464→   464→    const snapshot = Effect.fn("Provider.snapshot")(function* () {
+   465→   465→      while (true) {
+   466→   466→        const revision = integrations.revision()
+   467→   467→        const records = state.get()
+   468→   468→        // Connection presence decides availability; resolving OAuth tokens belongs to execution.
+   469→   469→        const connections = yield* integrations.list()
+   470→   470→        // Either fold can disable a plugin that also contributed to the other domain.
+   471→   471→        if (revision !== integrations.revision() || records !== state.get()) continue
+   472→   472→        const byID = new Map(connections.map((integration) => [integration.id, integration]))
+   473→   473→        const available = Array.from(records.values()).filter((record) => {
+   474→   474→          if (record.provider.activation === "disabled") return false
+   475→   475→          const integration = byID.get(record.provider.integrationID ?? Integration.ID.make(record.provider.id))
+   476→   476→          // Never combine the previous account's discovered endpoints/models with a new connection.
+   477→   477→          if (
+   478→   478→            record.sourceConnection &&
+   479→   479→            IntegrationConnection.key(record.sourceConnection) !==
+   480→   480→              IntegrationConnection.key(integration?.connections[0])
+   481→   481→          )
+   482→   482→            return false
+   483→   483→          if (record.provider.activation === "enabled") return true
+   484→   484→          if (integration?.connections.length) return true
+   485→   485→          return record.provider.integrationID === undefined && !integration
+   486→   486→        })
+   487→   487→        // A credential change that leaves the same definitions available is not a catalog change.
+   488→   488→        if (
+   489→   489→          cached?.records === records &&
+   490→   490→          cached.value.available.length === available.length &&
+   491→   491→          cached.value.available.every((record, index) => record === available[index])
+   492→   492→        )
+   493→   493→          return cached.value
+   494→   494→        const value = freeze({ records, available, providers: available.map((record) => record.provider) }, true)
+   495→   495→        cached = { records, value }
+   496→   496→        return value
+   497→   497→      }
+   498→   498→    })
+   499→   499→    let published: Snapshot | undefined
+   500→   500→    const notify: Effect.Effect<void> = Effect.gen(function* () {
+   501→   501→      const value = yield* snapshot()
+   502→   502→      if (value === published) return
+   503→   503→      published = value
+   504→   504→      yield* bus.publish(
+   505→   505→        Provider.Event.Updated,
+   506→   506→        {},
+   507→   507→        {
+   508→   508→          location: { directory: location.directory, workspaceID: location.workspaceID },
+   509→   509→        },
+   510→   510→      )
+   511→   511→    })
+   512→   512→    yield* bus.subscribe([Integration.Event.Updated, Credential.Event.Switched]).pipe(
+   513→   513→      Stream.runForEach(() => notify),
+   514→   514→      Effect.forkScoped({ startImmediately: true }),
+   515→   515→    )
+   516→   516→    return Service.of({
+   517→   517→      transform: state.transform,
+   518→   518→      reload: state.reload,
+   519→   519→      get: Effect.fn("Provider.get")((id) => Effect.sync(() => freeze(state.get().get(id)?.provider, true))),
+   520→   520→      all: Effect.fn("Provider.all")(() =>
+   521→   521→        Effect.sync(() => Array.from(state.get().values(), (record) => freeze(record.provider, true))),
+   522→   522→      ),
+   523→   523→      available: Effect.fn("Provider.available")(() => snapshot().pipe(Effect.map((value) => value.providers))),
+   524→   524→      snapshot,
+   525→   525→    })
+   526→   526→  }),
+   527→   527→)
+   528→   528→
+   529→   529→export const node = makeLocationNode({ service: Service, layer, deps: [Bus.node, Integration.node, Location.node] })
+   530→   530→
+   531→   531→const importPackage = Effect.fn("Provider.importPackage")(function* (
+   532→   532→  specifier: string,
+   533→   533→  entrypoint: string,
+   534→   534→  load = () => importModule(entrypoint),
+   535→   535→) {
+   536→   536→  const module = yield* Effect.tryPromise({
+   537→   537→    try: () => {
+   538→   538→      const existing = packages.get(entrypoint)
+   539→   539→      if (existing) return existing
+   540→   540→      const loaded = load()
+   541→   541→      packages.set(entrypoint, loaded)
+   542→   542→      return loaded
+   543→   543→    },
+   544→   544→    catch: (cause) => new LoadError({ package: specifier, cause }),
+   545→   545→  })
+   546→   546→  if (typeof module !== "object" || module === null || typeof (module as { model?: unknown }).model !== "function") {
+   547→   547→    return yield* new LoadError({
+   548→   548→      package: specifier,
+   549→   549→      cause: new Error(`Provider package ${specifier} does not export model(modelID, settings)`),
+   550→   550→    })
+   551→   551→  }
+   552→   552→  return module as ProviderPackage.Definition
+   553→   553→})
+   554→   554→

@@ -1,0 +1,521 @@
+probing 38 regions with a signed IAM call...
+MATCH  ap-singapore-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "E8114DE5BC1C4C64A4306E3FDAFD346D/E4F28FEB295B0880F4E71B6B53494E13/82FD980CC8E2EB277ACDA493B97FF24B",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-singapore-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:24.195964+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-tokyo-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "E36AA688373D499098F06133CA17C7AB/66C782256E4B3784F5E71B6B4E5254F7/0D09860FF8147C8DFB87F78BD6BDB88A",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-tokyo-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:25.465050+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-osaka-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "FB28693CA8E842E1AE17475DCE379023/807510E79E2C3CE0F6E71B6B4B49587C/D3EBD611B64BB5E64B42730A91C5173C",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-osaka-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:26.763921+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-seoul-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "B9717407577B4FEFA1DA09B46CFB5115/1BE2FB15BFD76B31F7E71B6B49434E61/88DE308A25105C7DD91CB8ED13C66F91",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-seoul-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:28.003524+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-chuncheon-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "AED1AEC1C95943EAAD00496F4C67BFE1/3FD50468A10060ADF9E71B6B594E5966/D9E519E4899215C8A9DD05B13F38B7F6",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-chuncheon-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:29.442956+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-chiyoda-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "3E62AC4E67154E79AAC31C555C4BA463/E18B7292C3370F10FBE71B6B4E4A418D/0F70D43E678F9D6E93555DDFDCF954F1",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-chiyoda-1.oci.oraclecloud8.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:31.282821+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-mumbai-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "1223218AEC534E7B88EDBC950BF80ADB/8B866F75634EAF52FEE71B6B424F4D0F/A974B0504D6923843A258E603618F0AF",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-mumbai-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:34.606318+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-hyderabad-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "01FFCB1988334861B2C0FEA8D4E86783/87350BC90208283C00E81B6B48594435/1B177C401D6D177467C05ACD2C697CC1",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-hyderabad-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:36.300546+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-delhi-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "85F2859474B64E9BB8FA698A6563750C/0665E2FB6D1895AA02E81B6B4F4E4D89/000AEAAA91066CC9F80D26DCD60C5761",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-delhi-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:38.336862+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-sydney-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "846839896890416CB4199A46E9A2A324/C74F71B8AAB7D25B04E81B6B53594437/75322AE51784CD1F6A3B3AA3054DE95F",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-sydney-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:40.358201+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ap-melbourne-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "DF2A60DBA11B4FCD8365A3BF31CE4C9F/1C09782F58EDB35E06E81B6B4D454C1E/664DAA0523F8910AABCB984BDFE56ED1",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ap-melbourne-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:42.387385+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  us-ashburn-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "BC4F13A27B954EDFBFCCF7AF47848C25/A6EFD67931AB8DB608E81B6B49414470/6DBE4D5BCA5CBD7ECE14178D88B528F4",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.us-ashburn-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:44.421989+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  us-phoenix-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "4F39D0F5F9EE44DDB23A5E89281832AB/4D4C13EBA35785B60AE81B6B504858D9/013538122765C4A77252058DE68AA4CA",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.us-phoenix-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:46.934723+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  us-chicago-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "DF1A8284E12D4285BAB0CC56062762C9/A6DFCBA32AA706800DE81B6B4F5244F2/0E59EF368BB4C393832BC62F6D247879",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.us-chicago-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:49.202956+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  us-sanjose-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "DD3CAB2F8541410C86576BBA920A8BC2/F650801408DED2A70FE81B6B534A4328/6D81C7F559C9FD9FE98421DB01634BBD",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.us-sanjose-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:51.222156+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ca-toronto-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "CEBD86F4A1C14EC38B0C3F0324FEF844/841A2FD6151C594D11E81B6B59595A4B/B984E78D65AC38F4E6A16A856AEC1314",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ca-toronto-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:53.362330+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  ca-montreal-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "461A051598BC48CB85E5875E02B3FA8F/A14BF1087988138C13E81B6B59554CB3/2122667E9EA73BEC5546C33928C76C79",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.ca-montreal-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:55.693283+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  sa-saopaulo-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "CF5A6156344A4943AFDA8D9CF3275FC3/2CFCC642B76DBF7E16E81B6B4752552D/B22CDD7219FE75F5223FCF4C5C3BD753",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.sa-saopaulo-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:09:58.463467+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  sa-santiago-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "5579689FECDA4A5495839B9FFEAA4377/472CDE14012888DE19E81B6B53434C21/17756414B2A54E15BCB75E39F7AFD7CF",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.sa-santiago-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:01.405458+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  sa-valparaiso-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "4252D00DA6BA421D8F788EC1AA8B27CD/513D66CC08CF47411CE81B6B564150BC/A2E7A12D365924A027EED64855715329",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.sa-valparaiso-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:04.394890+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  sa-vinhedo-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "7DCE82A3E32D4BEFA4921C7BABE5A56B/E132FA2220FE18281FE81B6B564350F0/52FE9F9B1FCEF0E3BA28E74B325A2654",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.sa-vinhedo-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:07.389949+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  eu-frankfurt-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "F61CD4D43A5E45D6829119BFAF788B00/60B241E87484F71F22E81B6B4652410E/11BAD34D451C65DD367EC71AA7FA3914",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.eu-frankfurt-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:10.381474+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  eu-amsterdam-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "E5D2D49257034288A0070C36564D6576/00FCCA7E9F9DC1B724E81B6B414D533E/56998B05EE474BE147B1E69ACFF0963E",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.eu-amsterdam-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:12.691974+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  eu-paris-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "85AF0554FF534610ABB43F65AA73044B/4BABDCE2CB4CD43326E81B6B4344473E/115EABB9A5D96CA15ECBFF63C05034DC",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.eu-paris-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:14.868024+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  eu-marseille-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "BC485CDEC4384036AA2B44CE62A1DF86/16B7CC61D84F450129E81B6B4D525324/AB8FA236A4E373ADDD011511DDC2F0BF",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.eu-marseille-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:17.125792+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  eu-milan-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "19055B23FDE348B4AA7181C85778F57E/7C7D23DB69F76A412BE81B6B4C494E11/F5CF57258F880D400336D523E63590BA",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.eu-milan-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:19.789785+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  eu-stockholm-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "2EEEDEF636DA42B78298088712E74F30/FE067D748232E58F2EE81B6B41524E72/B293746A1915C743BEF0789FEACBCB87",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.eu-stockholm-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:22.224429+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  eu-madrid-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "61AD890AE74743D6A76109D7E96A7017/0226E84F2F7F386830E81B6B4D414472/F27739E4D5655699B895343BBD67280C",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.eu-madrid-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:10:24.605220+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+ERR    eu-cracow-1 -> 
+MATCH  uk-london-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "A0DC569E41F6466A8A90A461D9752959/6BFCBC788DF60A0491E81B6B4C4852A4/7648F4B83D81A2FAFD8A6B1D1513E58F",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.uk-london-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:01.832853+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  uk-cardiff-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "EB54851E1FDC4CC481BEC687AB3FCE4D/D56140D4270AB73E94E81B6B43574C8F/9938108E33C17515B3BDB4FD9FAB653D",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.uk-cardiff-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:04.307894+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  af-johannesburg-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "80E58C28734C42D787A3333E35BDF1DF/3ECE5309EC38D04799E81B6B4A4E420D/3D08498BD0D739D80ED9999742DA6961",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.af-johannesburg-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:09.640923+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  me-jeddah-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "FD861207C465408FB6D2594EE94ECB71/597EF9F934D2B3E69DE81B6B4A45444A/755B4F21D1099C9216AD59E88490BBD2",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.me-jeddah-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:13.377819+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  me-dubai-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "4DA5E07B4A854DF4A9A941E42133854E/56F1D85A7E4A53B99FE81B6B4458420B/1CB5BC42492A5DFD9DD8EB66B62407EC",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.me-dubai-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:16.059652+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  me-abudhabi-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "755E0E246F2F4B9BA7B00042D3E14DD8/65336333338E6BCDA2E81B6B415548E1/0547FF055A8679C586BE25C6A9F92518",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.me-abudhabi-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:18.879415+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  il-jerusalem-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "360C54E6B357478C884570F5B591BC19/DBAA2C2E27674305A5E81B6B4D545AC4/04D0B503260900987A56546D4B48F8E3",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.il-jerusalem-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:21.155904+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  mx-queretaro-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "EC6B7022FD4243E993C620FF8685F205/A4A03623998F2B54A7E81B6B51524F2C/164D477185B76EE9B585076EBA60911A",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.mx-queretaro-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:23.440136+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+MATCH  mx-monterrey-1 -> ServiceError:
+{
+    "client_version": "Oracle-PythonSDK/2.194.0, Oracle-PythonCLI/3.98.0",
+    "code": "NotAuthenticated",
+    "logging_tips": "Please run the OCI CLI command using --debug flag to find more debug information.",
+    "message": "The required information to complete authentication was not provided or was incorrect.",
+    "opc-request-id": "34B25B91531A4E1B95B709A55F0FE10C/BEDB2290FF4D7521A9E81B6B4D545951/1CB598A33FB4C47F321AD083D3F4E92F",
+    "operation_name": "get_user",
+    "request_endpoint": "GET https://identity.mx-monterrey-1.oci.oraclecloud.com/20160918/users/ocid1.user.oc1..aaaaaaaarsxek64slyigfop474lw2ts5rnj5yf5oe7na4znnwtb2iqka",
+    "status": 401,
+    "target_service": "identity",
+    "timestamp": "2026-12-11T12:12:25.800953+00:00",
+    "troubleshooting_tips": "See ttps://docs.oracle.com/iaas/Content/API/References/apierrors.htm] for more information about resolving this error. If you are unable to resolve this issue, run this CLI command with --debug option and contact Oracle support and provide them the full error message."
+}
+probe done

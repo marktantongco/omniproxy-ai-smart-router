@@ -1,0 +1,201 @@
+{
+  "ok": true,
+  "query": "opencode model discovery",
+  "parameters": {
+    "lang": "en",
+    "categories": "general",
+    "time_range": null,
+    "engines": null,
+    "page": 1
+  },
+  "result_count": 20,
+  "results": [
+    {
+      "title": "A universal OpenCode plugin for dynamic model discovery ... - GitHub",
+      "url": "https://github.com/yuhp/opencode-models-discovery",
+      "snippet": "6 days ago ... Features · Dynamic model discovery from /v1/models or a configured endpoint · Provider-level enablement, endpoint overrides, timeouts, and model ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null
+    },
+    {
+      "title": "Announcing opencode-models-discovery v2.0.0 - JavaYu",
+      "url": "https://yuhp.dev/en/posts/opencode-models-discovery-v2-release/",
+      "snippet": "Oct 18, 2026 ... opencode-models-discovery v2.0.0 is officially released! This article serves as both a major release announcement and complete migration ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null
+    },
+    {
+      "title": "OpenClient for OpenCode - App Store - Apple",
+      "url": "https://apps.apple.com/us/app/openclient-for-opencode/id6763641767",
+      "snippet": "It fully supports v2, including plugins on the opencode server (tested with opencode-models-discovery.)I waited to purchase until the issues with v2 were ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null
+    },
+    {
+      "title": "Models | OpenCode",
+      "url": "https://opencode.ai/docs/models/",
+      "snippet": "OpenCode lists models from models.dev, provider integrations, and your configuration. The selector only shows enabled models whose provider is available in ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQt4rlFI0N0-T9hKHMuGcnj7DN9m2f74BJMHUDvJfnGdL53pSP1YLiLN7UC"
+    },
+    {
+      "title": "opencode-models-discovery - Yarn Classic",
+      "url": "https://classic.yarnpkg.com/en/package/opencode-models-discovery",
+      "snippet": "/models-discovery:config. Opens an assistant-guided configuration flow using OpenCode's customize-opencode skill. Use this when setting up the plugin, adding ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcRIKU3TrqTfYSfcaRvpTc_3i7MPxZsC_c0oaBDEy-EThgjCm-uOTkD-DgQb"
+    },
+    {
+      "title": "Providers - OpenCode",
+      "url": "https://opencode.ai/docs/providers/",
+      "snippet": "OpenCode includes a provider and model catalog from models.dev. For most providers, connect an account first, then select a model. Setup. Run /connect , ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQt4rlFI0N0-T9hKHMuGcnj7DN9m2f74BJMHUDvJfnGdL53pSP1YLiLN7UC"
+    },
+    {
+      "title": "[Release Candidate] Plugin opencode-models-discovery v2.0.0-rc.2 ...",
+      "url": "https://www.reddit.com/r/opencode/comments/1x774fy/release_candidate_plugin_opencodemodelsdiscovery/",
+      "snippet": "Oct 16, 2026 ... Today, we're excited to announce opencode-models-discovery v2.0.0-rc.2 — completely rebuilt to bring full, native support for OpenCode v2 while ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcRC-MET6Zp1tUp5U6pUWL8nhI5uRjBJBO430ii5soEYDCRywsLVctPHOqY_"
+    },
+    {
+      "title": "Auto-discover models from OpenAI-compatible provider endpoints",
+      "url": "https://github.com/anomalyco/opencode/issues/6231",
+      "snippet": "Dec 26, 2025 ... Most OpenAI-compatible providers expose a standard /v1/models endpoint that lists all available models. OpenCode should automatically query this ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcSdSplRG3XDtkJZMgGQkiRZiiyDVOgNQRyKF4o3yXsPywXhIGBF0bQgY8Y"
+    },
+    {
+      "title": "Plugins - OpenCode",
+      "url": "https://opencode.ai/docs/plugins/",
+      "snippet": "Global plugins use the same discovery layout under the OpenCode config directory. CopyCopiedFailed. ~/.config/opencode/plugins/. A plugins/ directory beside a ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQt4rlFI0N0-T9hKHMuGcnj7DN9m2f74BJMHUDvJfnGdL53pSP1YLiLN7UC"
+    },
+    {
+      "title": "OpenCode Quickstart | liteLLM",
+      "url": "https://docs.litellm.ai/docs/tutorials/opencode_integration",
+      "snippet": "OpenCode does not discover model capabilities from the /v1/models endpoint. The OpenAI model-listing schema has no field for modalities, so there is nothing ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTQQogvS9CfgSt2z8fdE3L3zATbB4jIn7lJpeqNSFkPHGZiBPg9w9w7qVy4"
+    },
+    {
+      "title": "Tools - OpenCode",
+      "url": "https://opencode.ai/docs/tools/",
+      "snippet": "The tool also passes PNG, JPEG, GIF, WebP, and PDF files to the model, up to 20 MiB of source data. ... See Skills for creation, discovery, and loading rules.",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQt4rlFI0N0-T9hKHMuGcnj7DN9m2f74BJMHUDvJfnGdL53pSP1YLiLN7UC"
+    },
+    {
+      "title": "fix(opencode): runtime model discovery fails on catalogs > 1 MiB ...",
+      "url": "https://github.com/Gentleman-Programming/gentle-ai/issues/4042",
+      "snippet": "Sep 1, 2026 ... Steps to Reproduce · Configure providers in OpenCode ( ~/.config/opencode/opencode.json ) such that opencode models --verbose output exceeds ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQRQDaAx8N_hgf5nVs17PMoS4vBdV3DGNp9jxhI90UzSnbc2Kfg_AAoIFA"
+    },
+    {
+      "title": "Config | OpenCode",
+      "url": "https://opencode.ai/docs/config/",
+      "snippet": "See the models guide for model selection and local models. Agent. Choose the ... See the skills guide for skill structure and automatic discovery under .",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQt4rlFI0N0-T9hKHMuGcnj7DN9m2f74BJMHUDvJfnGdL53pSP1YLiLN7UC"
+    },
+    {
+      "title": "Instructions - OpenCode",
+      "url": "https://opencode.ai/docs/instructions/",
+      "snippet": "... model-visible history. Reading the same area again does not ... Nested AGENTS.md files discovered later are added to session history in discovery order.",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQt4rlFI0N0-T9hKHMuGcnj7DN9m2f74BJMHUDvJfnGdL53pSP1YLiLN7UC"
+    },
+    {
+      "title": "How to use OpenCode with a local model in LM Studio - Flavio Copes",
+      "url": "https://flaviocopes.com/opencode-lm-studio/",
+      "snippet": "Oct 18, 2026 ... Connect OpenCode to LM Studio, test local tool calling, fix model discovery problems, and check what you need for a coding workflow that ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcSOvU3-_JIDr6PmEDLJgUiW8ECXfMOkURnuibM9KprGBbmGw8tfrci4vAY"
+    },
+    {
+      "title": "Auto-discover models from OpenAI-compatible providers ... - GitHub",
+      "url": "https://github.com/anomalyco/opencode/issues/27553",
+      "snippet": "May 14, 2026 ... This PR adds auto-discovery: on startup, OpenCode calls GET /v1/models for each @ai-sdk/openai-compatible provider that has a baseURL and no ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcRTinF1O87xPebHwB9svlX2rmybPudZX5a66E1U19BDaHl91Xy3skk5WdY"
+    },
+    {
+      "title": "Migrate from V1 - OpenCode",
+      "url": "https://opencode.ai/docs/migrate-v1/",
+      "snippet": "OpenCode 1 and OpenCode 2 both use the opencode command and are no longer installed side by side by default. Remove a package-managed V1 installation before ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQt4rlFI0N0-T9hKHMuGcnj7DN9m2f74BJMHUDvJfnGdL53pSP1YLiLN7UC"
+    },
+    {
+      "title": "MCP servers - OpenCode",
+      "url": "https://opencode.ai/docs/mcp-servers/",
+      "snippet": "MCP tools consume model context, so add only the servers you need. Setup. Add a remote server from the project that should use it, then check its connection:.",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQt4rlFI0N0-T9hKHMuGcnj7DN9m2f74BJMHUDvJfnGdL53pSP1YLiLN7UC"
+    },
+    {
+      "title": "oc-free-provider | Hermes Marketplace",
+      "url": "https://hermes-agent.nousresearch.com/marketplace/oc-free-provider",
+      "snippet": "Unofficial OpenCode Zen free-model transport for Hermes. Discovers live zero-cost tool-capable models by intersecting OpenCode Zen and models.dev over HTTPS ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcS5PXuYBRq5ccWPrEKhschgI9giKXHzhH8dyCOOZyCzNOKuNSWl_6lD9DvZ"
+    },
+    {
+      "title": "Duo Agent Platform in Opencode — Part 0 - YouTube",
+      "url": "https://www.youtube.com/watch?v=VImSH2b3Olw",
+      "snippet": "Apr 14, 2026 ... We cover: • Zero-config model discovery from your git remote • Namespace-scoped model defaults via GitLab Group settings • Switching between ...",
+      "engine": "google cse",
+      "category": "general",
+      "publishedDate": null,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQroogYRiRCbNIRqhxCbIlGKKvaYKlMjngftz0Hefm7E0hgB3DOHm0Xk7jk"
+    }
+  ],
+  "unresponsive_engines": [
+    {
+      "engine": "brave",
+      "reason": "too many requests"
+    },
+    {
+      "engine": "duckduckgo",
+      "reason": "CAPTCHA"
+    }
+  ]
+}

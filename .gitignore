@@ -51,4 +51,40 @@ prompt
 
 server.log
 # Skills directory
-/skills/
+/skills/# additional excludes for the GitHub push
+# upstream oc-proxy code (no LICENSE — all rights reserved, do not redistribute)
+oc-proxy/upstream/
+
+# build artifacts
+oc-proxy/dist/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Stack backups
+config/*.bak-*
+
+# Logs and tmp
+*.pid
+*.sha256.tmp
+
+# opencode host-verify harness work areas (regenerable)
+scripts/v15-host-verify/xdg*
+scripts/v15-host-verify/catalog.json
+
+# opencode v2 host install (sandbox-local, regenerable)
+.opencode-host/
+
+# secrets & operational credentials (never publish)
+keys-local/
+scripts/v15-host-verify/logs-live/
+scripts/v15-host-verify/run-live-verify.sh
+scripts/gen_ed25519_sshkey.py
+scripts/gh_publish.py
+.dev.vars
+.wrangler/
+**/opencode-egress-router
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

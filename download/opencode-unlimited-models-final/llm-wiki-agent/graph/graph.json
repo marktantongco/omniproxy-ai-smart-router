@@ -1,0 +1,1136 @@
+{
+  "nodes": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "type": "synthesis",
+      "color": "#00BCD4",
+      "path": "wiki/overview.md",
+      "markdown": "---\ntitle: \"Overview\"\ntype: synthesis\ntags: []\nsources: [\"layer-p-oracle-coolify-runbook\", \"layer-p-render-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Overview\n\n*This page is maintained by the LLM. It is updated on every ingest to reflect the current synthesis across all sources.*\n\n## Architecture Overview\nThe system implements a three-provider rotation strategy for oc-proxy deployment, ensuring resilience against free-tier platform changes:\n\n1. **Primary**: [[Northflank]] — Currently live with full API deployment\n2. **Secondary**: [[Render]] — LIVE since 2026-11-22 with keep-warm requirement\n3. **Off-box**: [[Oracle Cloud]] + [[Coolify]] — Ready for OCI signup and first run\n\nAll providers maintain identical upstream pin (`2a41370e4ee121796bdbf65a2efeae99e80b58d1`) and API contract, ensuring seamless failover.\n\n## Key Components\n- **oc-proxy**: Main API gateway with auth gate, rate limiting, and model routing\n- **Layer W**: SearXNG + Camofox + CloakBrowser for browser-based search and scraping\n- **Deployment platforms**: [[Coolify]] (self-hosted), [[Northflank]], [[Render]]\n- **Infrastructure**: Oracle Always Free ARM VM (2 OCPU + 12 GB) with Docker support\n\n## Deployment Status\n| Provider | Status | Key Requirements |\n|---|---|---|\n| Northflank | LIVE | — |\n| Render | LIVE | 5-min keep-warm cron (critical for 15-min sleep rule) |\n| Oracle+Coolify | READY | OCI signup + ORACLE_SSH_HOST + COOLIFY_API_TOKEN |\n\n## Off-Box Architecture\nThe Oracle+Coolify path enables a complete off-box loop where:\n- oc-proxy queries local SearXNG over localhost (0ms latency)\n- SearXNG scrapes via local Camofox instance\n- Camofox renders via local CloakBrowser\n- All components run on single Oracle VM, reducing operational surface\n\n## Cost Models\n### Render Free Workspace\n| Item | Rate | 24/7 usage | % of 750 h cap | % of 5 GB cap |\n|---|---|---|---|---|\n| oc-proxy free instance | 1 h per hour | 744 h/mo | 99.2% | — |\n| Inbound traffic | free | <10 MB/mo | — | 0.2% |\n| Outbound traffic | metered | ~500 MB/mo | — | 10% |\n| **Headroom** | | | **0.8% slack** | **~90% slack** |\n\n### Oracle Always Free Utilization\n| Resource | Usage | Quota | Percentage |\n|---|---|---|---|\n| Compute | 1,440/1,500 OCPU-h | 96% |\n| Memory | 8,640/9,000 GB-h | 96% |\n| Storage | ~10GB/200GB | 5% |\n| Bandwidth | ~50GB/10TB | 0.5% |\n\n## Next Steps\n1. **Render**: Complete keep-warm cron setup (`bash oc-proxy/keep-warm.sh --install https://oc-proxy.onrender.com 5`)\n2. **Render**: Rotate credentials (RENDER_API_KEY and GATEWAY_API_KEY shared during live run)\n3. **Oracle+Coolify**: Complete first deployment with live VM\n4. **Oracle+Coolify**: Deploy Layer W components on same VM via Coolify\n5. **All providers**: Verify three-provider rotation in config/opencode.json",
+      "preview": "# Overview *This page is maintained by the LLM. It is updated on every ingest to reflect the current synthesis across all sources.* ## Architecture Overview",
+      "group": 1,
+      "value": 10
+    },
+    {
+      "id": "concepts/keep-warm",
+      "label": "Keep-Warm",
+      "type": "concept",
+      "color": "#E91E63",
+      "path": "wiki/concepts/keep-warm.md",
+      "markdown": "---\ntitle: \"Keep-Warm\"\ntype: concept\ntags: [operation, deployment, optimization]\nsources: [\"layer-p-render-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Keep-Warm\n\nOperational practice to prevent sleep penalties on cloud free tiers by periodically pinging services to maintain active state.\n\n## Purpose\nPrevent cold-start latency (~60 seconds on Render) caused by free tier sleep rules after periods of inactivity.\n\n## Implementation\n### Render (15-minute sleep rule)\n- **Method**: 5-minute HTTP pings to `/api/health` endpoint\n- **Tools**: UptimeRobot (recommended) or crontab entries\n- **Script**: `oc-proxy/keep-warm.sh --install <url> 5`\n- **Quota Impact**: <0.1 instance-hours/month (negligible)\n\n### Oracle+Coolify\nNot required (always-on infrastructure)\n\n## Quota Math\n| Provider | Ping Interval | Monthly Pings | Compute Impact | Quota Headroom |\n|---|---|---|---|---|\n| Render | 5 min | 720 | 0.1 h/mo | 99.2% → 99.1% |\n| Oracle | N/A | N/A | N/A | 96% |\n\n## Best Practices\n1. **Health Endpoints**: Use lightweight `/api/health` checks rather than full API calls\n2. **Monitoring**: Log ping attempts to detect failures\n3. **Redundancy**: Combine UptimeRobot with local crontab for reliability\n4. **Timing**: Schedule pings during expected low-traffic periods\n\n## See Also\n- [[Render]] — Primary use case for keep-warm\n- [[Layer P]] — Deployment strategy requiring keep-warm\n- [[off-box loop]] — Alternative architecture avoiding sleep penalties",
+      "preview": "# Keep-Warm Operational practice to prevent sleep penalties on cloud free tiers by periodically pinging services to maintain active state. ## Purpose",
+      "group": 0,
+      "value": 9
+    },
+    {
+      "id": "concepts/off-box-loop",
+      "label": "Off-Box Loop",
+      "type": "concept",
+      "color": "#00BCD4",
+      "path": "wiki/concepts/off-box-loop.md",
+      "markdown": "---\ntitle: \"Off-Box Loop\"\ntype: concept\ntags: [architecture, latency, resilience]\nsources: [\"layer-p-oracle-coolify-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Off-Box Loop\n\nThe off-box loop is an architecture pattern where oc-proxy queries local browser-search components instead of cloud services, eliminating external dependencies and cross-platform latency.\n\n## Benefits\n- **Zero external platform dependency**: All components run on user-controlled infrastructure\n- **Minimal latency**: oc-proxy ↔ SearXNG ↔ Camofox communication over localhost (~0ms vs 50-300ms across providers)\n- **Single ops surface**: One security patching cycle, one backup strategy, one log rotation config\n- **Cost efficiency**: Leverages free tier quotas effectively\n- **Resilience**: Survives upstream platform changes or service disruptions\n\n## Implementation\nOn Oracle Cloud + Coolify:\n1. Deploy oc-proxy as Coolify Application\n2. Deploy Layer W (SearXNG + Camofox + CloakBrowser) as separate Coolify Applications on same VM\n3. Configure oc-proxy to use localhost endpoints:\n   - `SEARXNG_BASE_URL=http://localhost:8080`\n   - `CAMOFOX_BASE_URL=http://localhost:9377`\n4. All communication happens within single VM network boundary\n\n## Requirements\n- Sufficient resources: 2 OCPU + 12GB minimum for oc-proxy + Layer W\n- Docker support for containerized deployment\n- Network access for initial model queries (fallback to cloud if local search fails)\n- Proper environment variable configuration for localhost endpoints",
+      "preview": "# Off-Box Loop The off-box loop is an architecture pattern where oc-proxy queries local browser-search components instead of cloud services, eliminating external dependencies and cross-platform latency. ## Benefits",
+      "group": 1,
+      "value": 11
+    },
+    {
+      "id": "concepts/PluginArchitecture",
+      "label": "Plugin Architecture",
+      "type": "concept",
+      "color": "#E91E63",
+      "path": "wiki/concepts/PluginArchitecture.md",
+      "markdown": "---\ntitle: \"Plugin Architecture\"\ntype: concept\ntags: [architecture, opencode, plugins]\nsources: [\"opencode-v1-v2-migration-analysis\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Plugin Architecture\n\nOpenCode's plugin architecture provides extensible functionality through a defined API system. The architecture evolved significantly in v2.0 with breaking changes to plugin loading, transform lifecycle, and configuration.\n\n## v1 vs v2 Changes\n\n### Plugin Loading\n- **v1**: Supported both file and directory paths\n- **v2**: **Directories only** - file configs are skipped with warnings\n- **Migration**: Move `plugins/reconcile.ts` → `plugins/reconcile/index.ts`\n\n### Transform Lifecycle\n- **v1**: Transform registration could be called repeatedly (per interval)\n- **v2**: **Persistent registration** - transforms are replayable state edits\n- **Migration**: One transform + captured state + `ctx.model.reload()` on change\n\n### Context APIs\n- `ctx.model.transform()` - Persistent transform registration\n- `ctx.provider.list()` - Provider enumeration (async loading requires per-pass re-capture)\n- `ctx.model.reload()` - Model catalog refresh\n\n## Plugin Discovery\n- Root-level `plugins/` directories are auto-discovered\n- Configured paths must reference directories\n- Project-local plugins are not visible in `opencode plugin list` but load correctly\n- Structured evidence available in `log/opencode.log`\n\n## Best Practices\n- Keep setup idempotent (cleanup clears timers, transforms)\n- Use file-based persistence for debugging (console.log invisible in serve mode)\n- Capture provider list per-pass due to async loading\n- Handle unknown custom config keys (they're stripped from runtime API)\n\n## Verification\n- Plugin loading confirmed via structured log entries\n- Transform persistence verified through probe plugins\n- Provider list shape confirmed as `{location, data:[...]}`\n",
+      "preview": "# Plugin Architecture OpenCode's plugin architecture provides extensible functionality through a defined API system. The architecture evolved significantly in v2.0 with breaking changes to plugin loading, transform lifec",
+      "group": 0,
+      "value": 11
+    },
+    {
+      "id": "concepts/AISDKIntegration",
+      "label": "AI SDK Integration",
+      "type": "concept",
+      "color": "#E91E63",
+      "path": "wiki/concepts/AISDKIntegration.md",
+      "markdown": "---\ntitle: \"AI SDK Integration\"\ntype: concept\ntags: [integration, opencode, ai-sdk]\nsources: [\"opencode-v1-v2-migration-analysis\"]\nlast_updated: \"2026-11-30\"\n---\n\n# AI SDK Integration\n\nOpenCode v2.0 integrates with the Vercel AI SDK using a standardized package format that requires `aisdk:` prefix for provider configuration.\n\n## Package Format Changes\n\n### v1 Format\n```json\n\"package\": \"@opencode/ai/providers/openai-compatible\"\n```\n\n### v2 Format\n```json\n\"package\": \"aisdk:@ai-sdk/openai-compatible\"\n```\n\n## Migration Requirements\n- **5 providers** in `config/opencode.json` require normalization\n- **13 emitter instances** across deployment scripts, documentation, and examples\n- **Contract script** (`verify-a-contract.sh`) must normalize emitted package format\n- **Existing `oc` provider** already uses correct format\n\n## Provider Configuration\n```json\n{\n  \"id\": \"provider-name\",\n  \"package\": \"aisdk:@ai-sdk/openai-compatible\",\n  \"settings\": {\n    \"baseURL\": \"https://gateway.example.com\",\n    \"apiKey\": \"key\"\n  }\n}\n```\n\n## Verification\n- Package normalization confirmed through model listing\n- No package warnings in structured logs\n- Live gateway compatibility verified\n- Contract tests pass with normalized format\n\n## Key Rulings\n- `aisdk:` prefix is required for all AI SDK providers\n- Unknown provider packages are rejected with warnings\n- Package format affects model resolution and authentication\n",
+      "preview": "# AI SDK Integration OpenCode v2.0 integrates with the Vercel AI SDK using a standardized package format that requires `aisdk:` prefix for provider configuration. ## Package Format Changes",
+      "group": 0,
+      "value": 8
+    },
+    {
+      "id": "concepts/three-provider-rotation",
+      "label": "Three-Provider Rotation",
+      "type": "concept",
+      "color": "#E91E63",
+      "path": "wiki/concepts/three-provider-rotation.md",
+      "markdown": "---\ntitle: \"Three-Provider Rotation\"\ntype: concept\ntags: [resilience, deployment, strategy]\nsources: [\"layer-p-oracle-coolify-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Three-Provider Rotation\n\nThe three-provider rotation is a resilience strategy that deploys oc-proxy across three different cloud providers to ensure service continuity if any single provider changes their free tier terms.\n\n## Providers\n1. **Primary**: [[Northflank]] — Currently live with full API support\n2. **Secondary**: [[Render]] — Ready with API key and first execution\n3. **Off-box**: [[Oracle Cloud]] + [[Coolify]] — Manual signup required\n\n## Rotation Logic\n- All providers maintain identical upstream pin and API contract\n- Configuration in `config/opencode.json` tracks live status\n- Automatic failover occurs when primary provider becomes unavailable\n- Upstream pin guarantees identical behavior across all providers\n\n## Benefits\n- **Platform resilience**: Survives individual free tier changes\n- **Geographic diversity**: Different regions reduce single-point failures\n- **Operational learning**: Experience with multiple deployment platforms\n- **Cost optimization**: Leverages best free tier offerings from each provider\n\n## Implementation\n- Each provider has its own deployment script and configuration\n- Status tracked in central configuration file\n- Health checks verify provider availability\n- Failover logic routes requests to next available provider",
+      "preview": "# Three-Provider Rotation The three-provider rotation is a resilience strategy that deploys oc-proxy across three different cloud providers to ensure service continuity if any single provider changes their free tier term",
+      "group": 0,
+      "value": 11
+    },
+    {
+      "id": "concepts/api-deployment",
+      "label": "API Deployment",
+      "type": "concept",
+      "color": "#E91E63",
+      "path": "wiki/concepts/api-deployment.md",
+      "markdown": "---\ntitle: \"API Deployment\"\ntype: concept\ntags: [automation, deployment, coolify]\nsources: [\"layer-p-oracle-coolify-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# API Deployment\n\nAPI deployment is a scripted deployment approach using Coolify's REST API to automate the deployment of applications without manual UI interaction.\n\n## Key Features\n- **Programmatic**: Full deployment lifecycle via HTTP calls\n- **Docker-first**: Uses docker_compose_raw for self-contained deployments\n- **Idempotent**: Can be re-run safely for updates or recovery\n- **Status polling**: Monitors deployment progress until completion\n- **Validation**: Post-deployment health checks and contract verification\n\n## API Flow\n1. **Authentication**: Use Coolify API token for Bearer auth\n2. **Server discovery**: `GET /api/v1/servers` to locate target server\n3. **Project management**: `GET /api/v1/projects` or create if missing\n4. **Application creation**: `POST /api/v1/applications` with docker_compose_raw\n5. **Deploy trigger**: `POST /api/v1/applications/{uuid}/deploy`\n6. **Status monitoring**: Poll `GET /api/v1/applications/{uuid}/deployments`\n7. **Validation**: Check health endpoints and API contract\n\n## Use Case in oc-proxy\n- Deploys oc-proxy on Oracle Cloud VMs via Coolify\n- Handles Docker image transfer via SCP/rsync\n- Manages environment variables and secrets\n- Automates the entire deployment from script execution to live service\n- Enables automated recovery and redeployment strategies",
+      "preview": "# API Deployment API deployment is a scripted deployment approach using Coolify's REST API to automate the deployment of applications without manual UI interaction. ## Key Features",
+      "group": 0,
+      "value": 16
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook",
+      "label": "Layer P Runbook — oc-proxy on Oracle Cloud Always Free + Coolify",
+      "type": "source",
+      "color": "#00BCD4",
+      "path": "wiki/sources/layer-p-oracle-coolify-runbook.md",
+      "markdown": "---\ntitle: \"Layer P Runbook — oc-proxy on Oracle Cloud Always Free + Coolify\"\ntype: source\ntags: [runbook, deployment, oracle, coolify]\ndate: 2026-11-18\nsource_file: raw/layer-p-oracle-coolify-runbook.md\n---\n\n## Summary\nThis runbook documents the deployment of oc-proxy on Oracle Cloud Always Free ARM VM using Coolify as a deployment layer, completing a three-provider off-box loop with Northflank and Render. It covers manual VM provisioning, scripted Docker/Coolify installation, API-based deployment, and Layer W component integration on the same VM.\n\n## Key Claims\n- Oracle Cloud Always Free provides 2 OCPU + 12 GB ARM VM with 24/7 uptime, making it suitable for hosting oc-proxy plus full Layer W (SearXNG + Camofox + CloakBrowser)\n- Coolify enables git-push-like deployment experience over raw VM with Docker-first primitives and automatic Traefik + Let's Encrypt TLS\n- The deployment script handles Stage B (Docker + Coolify install) and Stage C (API-based oc-proxy deployment) while Stage A (VM provisioning) requires manual OCI console setup\n- Oracle VCN requires explicit port opening for SSH (22), HTTP (80), HTTPS (443), oc-proxy (7860), Coolify dashboard (8000), SearXNG (8080), and Camofox (9377)\n- The off-box loop enables oc-proxy to query SearXNG over localhost, eliminating cross-platform latency and reducing operational surface\n- Compute utilization is 96% of free quota (1,440/1,500 OCPU-h and 8,640/9,000 GB-h monthly), requiring careful monitoring to avoid overage\n\n## Key Quotes\n> \"Oracle is the only free tier in the entire top-5 that gives you a real always-on VM with no sleep, no per-request cap, and full Docker control.\" — Why Oracle+Coolify wins\n> \"2 OCPU + 12 GB is enough to host oc-proxy AND Layer W (SearXNG + Camofox + CloakBrowser) on the same box — a one-shot off-box loop for the whole stack.\" — Capacity justification\n> \"Coolify tokens are full-access only (read/write everything) — treat the token as a cloud credential; rotate by deleting and recreating in Coolify UI.\" — OR5 ruling\n\n## Connections\n- [[oc-proxy]] — main service being deployed via Coolify API\n- [[Layer W]] — SearXNG + Camofox + CloakBrowser components deployed on same Oracle VM\n- [[Coolify]] — Apache-2.0 self-hosted deployment platform used for oc-proxy and Layer W\n- [[Oracle Cloud]] — Infrastructure provider offering Always Free ARM VM with Docker support\n- [[Northflank]] — Primary provider; Oracle+Coolify serves as priority 3 off-box fallback\n- [[Render]] — Secondary provider; completes the three-provider rotation strategy\n- [[off-box loop]] — Architecture pattern where oc-proxy queries local SearXNG/Camofox instead of cloud services\n- [[api-deployment]] — Scripted deployment using Coolify's REST API with docker_compose_raw payloads\n\n## Contradictions\n- None detected in current wiki content",
+      "preview": "## Summary This runbook documents the deployment of oc-proxy on Oracle Cloud Always Free ARM VM using Coolify as a deployment layer, completing a three-provider off-box loop with Northflank and Render. It covers manual V",
+      "group": 1,
+      "value": 12
+    },
+    {
+      "id": "sources/layer-p-render-runbook",
+      "label": "Layer P Runbook — oc-proxy on Render (FALLBACK, LIVE)",
+      "type": "source",
+      "color": "#E91E63",
+      "path": "wiki/sources/layer-p-render-runbook.md",
+      "markdown": "---\ntitle: \"Layer P Runbook — oc-proxy on Render (FALLBACK, LIVE)\"\ntype: source\ntags: [runbook, deployment, render]\ndate: 2026-11-22\nsource_file: raw/layer-p-render-runbook.md\n---\n\n## Summary\nThis runbook documents the deployment of oc-proxy on Render Free Web Service as a priority 2 fallback in the three-provider rotation strategy. It covers live deployment validation, API rulings discovery, operational procedures including keep-warm configuration, and integration into the failover architecture.\n\n## Key Claims\n- Render Free Web Service is deployed as the secondary fallback provider with public URL https://oc-proxy.onrender.com and API base https://oc-proxy.onrender.com/v1/v1\n- The deployment discovered 7 additional API rulings (RR11-RR17) during live execution, now patched into the deployment script\n- Render's 15-minute sleep rule requires active keep-warm configuration to avoid ~60s cold-start penalties on first requests after idle periods\n- Free tier quota is workspace-wide (750 hours/month and 5 GB bandwidth/month), making it binding constraint for multiple services\n- The deployment passed contract testing with upstream returning 429 FreeUsageLimitError (fingerprint accepted) rather than 403 FreeTierError (fingerprint rejected)\n- Two deployment paths are supported: Path A (external Docker image) for reproducibility and Path B (git-backed) for iteration\n\n## Key Quotes\n> \"Render is the **fallback, not primary**: an unwarmed gateway pays a ~60-s cold-start penalty on the first request. The 5-min keep-warm cron eliminates this cost and stays inside the 750 h/month quota.\" — Why Render is secondary provider\n> \"The 15-min sleep is the reason Render is **fallback, not primary**: an unwarmed gateway pays a ~60-s cold-start penalty on the first request.\" — Sleep rule impact\n> \"Free tier quota is **workspace-wide** — 750 h/month and 5 GB/month shared across ALL free services in the workspace\" — Quota scope\n\n## Connections\n- [[oc-proxy]] — main service deployed via Render API with live validation\n- [[Layer B]] — consumer of this deployment via provider rotation configuration\n- [[Northflank]] — Primary provider; Render serves as priority 2 fallback\n- [[Oracle Cloud]] — Off-box provider; Render completes the three-provider rotation strategy\n- [[Coolify]] — Alternative deployment platform for Oracle VM path\n- [[off-box loop]] — Architecture pattern not used by Render (cloud-based)\n- [[api-deployment]] — Scripted deployment using Render's REST API with service creation and environment variable management\n- [[keep-warm]] — Critical operational requirement due to Render's 15-minute sleep rule\n\n## Contradictions\n- None detected in current wiki content",
+      "preview": "## Summary This runbook documents the deployment of oc-proxy on Render Free Web Service as a priority 2 fallback in the three-provider rotation strategy. It covers live deployment validation, API rulings discovery, opera",
+      "group": 0,
+      "value": 9
+    },
+    {
+      "id": "sources/opencode-v1-v2-migration-analysis",
+      "label": "opencode v1 → v2 Migration Analysis — opencode-unlimited-models v14.1.0 → v15.0.0",
+      "type": "source",
+      "color": "#E91E63",
+      "path": "wiki/sources/opencode-v1-v2-migration-analysis.md",
+      "markdown": "---\ntitle: \"opencode v1 → v2 Migration Analysis — opencode-unlimited-models v14.1.0 → v15.0.0\"\ntype: source\ntags: [migration, opencode, analysis]\ndate: 2026-11-25\nsource_file: raw/opencode-v2-migration-analysis.md\n---\n\n## Summary\nThis analysis documents the migration of opencode-unlimited-models stack from v1.19.5 to v2.3.2, identifying only three required changes: plugin directory layout (file→directory), transform lifecycle fix (persistent registration), and AI SDK package normalization. The analysis includes comprehensive verification on both mock and live gateways.\n\n## Key Claims\n- The stack is **unusually V2-ready** with only three real migration items required\n- **M-1 (required)**: Plugin must move from `plugins/reconcile.ts` file to `plugins/reconcile/index.ts` directory\n- **M-2 (required)**: Plugin transform registration must be persistent (one registration + captured state + `ctx.model.reload()`) instead of per-interval leak\n- **M-3 (config)**: 5 providers + 13 emitter instances must normalize from `@opencode/ai/providers/openai-compatible` to `aisdk:@ai-sdk/openai-compatible`\n- All other official breaking changes (permissions, agents, MCP, compaction, etc.) are **N/A** for this stack\n- Host verification on `@opencode/cli@2.3.2` confirmed all 8 checks PASS\n- Live gateway verification against [[Northflank]] and [[Render]] deployments confirmed all 18 checks PASS\n\n## Key Quotes\n> \"The stack is **unusually V2-ready** — it was authored V2-forward (plugin already uses `Plugin.define` from `@opencode/plugin`, config already uses plural `plugins`/`providers` + `package` + `settings` + `capabilities.tools`). Only **three real migration items** exist, all small.\"\n> \"Oracle is the only free tier in the entire top-5 that gives you a real always-on VM with no sleep, no per-request cap, and full Docker control.\" — Why Oracle+Coolify wins\n> \"Runtime does NOT override plugin-set User-Agent — plugin fetch reached the mock gateway as `UA=\"opencode/2.3.2\"` verbatim; the round-1 `UA=\"opencode/1.19.5\"` attribution resolved to the ambient auto-discovered v14 plugin whose default was 1.19.5\"\n\n## Connections\n- [[op-proxy]] — main service being migrated; runtime behavior unchanged\n- [[Northflank]] — Primary provider; verified live gateway compatibility\n- [[Render]] — Secondary provider; verified live gateway compatibility\n- [[Oracle Cloud]] — Off-box provider; part of three-provider rotation strategy\n- [[Coolify]] — Deployment platform for Oracle VM path\n- [[off-box loop]] — Architecture pattern unaffected by migration\n- [[api-deployment]] — Deployment scripts updated for v2 provider package format\n- [[Layer B]] — Consumer of this deployment via provider rotation configuration\n- [[Layer W]] — SearXNG + Camofox + CloakBrowser components unaffected by migration\n\n## Contradictions\n- None detected in current wiki content",
+      "preview": "## Summary This analysis documents the migration of opencode-unlimited-models stack from v1.19.5 to v2.3.2, identifying only three required changes: plugin directory layout (file→directory), transform lifecycle fix (pers",
+      "group": 0,
+      "value": 7
+    },
+    {
+      "id": "entities/off-box_loop",
+      "label": "off-box loop",
+      "type": "entity",
+      "color": "#00BCD4",
+      "path": "wiki/entities/off-box_loop.md",
+      "markdown": "---\ntitle: \"off-box loop\"\ntype: entity\ntags: [architecture, deployment, strategy, reliability]\nsources: ['overview.md', 'layer-p-oracle-coolify-runbook.md', 'layer-p-render-runbook.md', 'opencode-v1-v2-migration-analysis.md']\n---\n\n# off-box loop\n\nThe `off-box loop` is a core architectural strategy for ensuring high availability and resilience in the deployment of the `oc-proxy` service, implemented as a three-provider rotation system. This \"loop\" consists of three distinct deployment environments: a primary provider ([[Northflank]]), a secondary fallback provider ([[Render]]), and an \"off-box\" third provider that operates outside the primary ecosystem. The \"off-box\" component, currently implemented using [[Oracle Cloud]]'s Always Free ARM VM in conjunction with [[Coolify]], serves as a critical fail-safe, designed to be completely decoupled from the platforms used by the primary and secondary providers. This strategic decoupling ensures that the entire system remains operational even if a major platform change or outage affects the other two providers. The loop is maintained by ensuring all providers run an identical upstream pin and API contract, with the off-box provider requiring manual provisioning and setup to establish its place in the rotation. The significance of this loop lies in its ability to provide a robust, multi-layered defense against service disruption, making the oc-proxy infrastructure unusually resilient to platform-specific failures.",
+      "preview": "# off-box loop The `off-box loop` is a core architectural strategy for ensuring high availability and resilience in the deployment of the `oc-proxy` service, implemented as a three-provider rotation system. This \"loop\" c",
+      "group": 1,
+      "value": 4
+    },
+    {
+      "id": "entities/LayerW",
+      "label": "Layer W",
+      "type": "entity",
+      "color": "#00BCD4",
+      "path": "wiki/entities/LayerW.md",
+      "markdown": "---\ntitle: \"Layer W\"\ntype: entity\ntags: [search, browser, scraping]\nsources: [\"layer-p-oracle-coolify-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Layer W\n\nLayer W is the browser-search component of the oc-proxy stack, providing SearXNG for search and Camofox + CloakBrowser for scraping.\n\n## Components\n- **SearXNG**: Privacy-respecting metasearch engine (port 8080)\n- **Camofox**: Browser automation proxy for scraping (port 9377)\n- **CloakBrowser**: Browser instance for rendering (pinned version 0.6.3)\n\n## Off-Box Integration\nWhen deployed on the same VM as oc-proxy:\n- SearXNG queries run over localhost (0ms latency)\n- Camofox scrapes content for oc-proxy\n- CloakBrowser renders pages for JavaScript-heavy sites\n- Eliminates cross-platform latency and external dependencies\n\n## Deployment\n- Deployed as separate Coolify Applications on Oracle VM\n- Custom Docker images required for Camofox and CloakBrowser\n- Configured to communicate over localhost endpoints\n- Resource usage: ~4GB total (SearXNG ~256MB, Camofox ~1GB, CloakBrowser ~2GB)\n\n## Configuration\n```yaml\n# oc-proxy environment variables for local Layer W\nSEARXNG_BASE_URL=http://localhost:8080\nCAMOFOX_BASE_URL=http://localhost:9377\n```",
+      "preview": "# Layer W Layer W is the browser-search component of the oc-proxy stack, providing SearXNG for search and Camofox + CloakBrowser for scraping. ## Components",
+      "group": 1,
+      "value": 12
+    },
+    {
+      "id": "entities/Oracle_Cloud",
+      "label": "Oracle Cloud",
+      "type": "entity",
+      "color": "#00BCD4",
+      "path": "wiki/entities/Oracle_Cloud.md",
+      "markdown": "---\ntitle: \"Oracle Cloud\"\ntype: entity\ntags: []\nsources: ['overview.md', 'layer-p-oracle-coolify-runbook.md', 'layer-p-render-runbook.md', 'opendcode-v1-v2-migration-analysis.md']\n---\n\n# Oracle Cloud\n\nIn the context of this wiki, Oracle Cloud is a cloud computing platform that serves as a critical component in a multi-provider, high-availability architecture for the oc-proxy project. Its primary significance lies in its role as the \"Off-box\" provider in a three-provider rotation strategy, designed to ensure resilience against free-tier policy changes from other platforms. Specifically, it is utilized through its Always Free tier, which provides a 2 OCPU + 12 GB ARM virtual machine (VM) with 24/7 uptime, making it suitable for hosting the oc-proxy service alongside full Layer W components (SearXNG, Camofox, and CloakBrowser). The deployment on Oracle Cloud is managed via Coolify, which enables a streamlined, git-push-like deployment experience, and it represents a fallback option that is ready for provisioning upon OCI signup and initial execution. This strategic use of Oracle Cloud ensures operational continuity and redundancy within the project's infrastructure.",
+      "preview": "# Oracle Cloud In the context of this wiki, Oracle Cloud is a cloud computing platform that serves as a critical component in a multi-provider, high-availability architecture for the oc-proxy project. Its primary signifi",
+      "group": 1,
+      "value": 13
+    },
+    {
+      "id": "entities/Northflank",
+      "label": "Northflank",
+      "type": "entity",
+      "color": "#00BCD4",
+      "path": "wiki/entities/Northflank.md",
+      "markdown": "---\ntitle: \"Northflank\"\ntype: entity\ntags: []\nsources: ['overview.md', 'layer-p-oracle-coolify-runbook.md']\n---\n\n# Northflank\n\nIn the context of this wiki, Northflank is a primary cloud service provider and deployment platform used in a three-provider rotation strategy for hosting the `oc-proxy` project. It is currently the live, active deployment for the project, maintaining a full API implementation with a specific upstream code pin. Its primary significance lies in its role as the first line of defense in a resilient architecture designed to ensure continuous uptime and mitigate risks associated with changes in free-tier offerings from other platforms. As part of this strategy, Northflank works alongside Render (as a secondary provider) and an Oracle Cloud + Coolify combination (as an off-box provider), all of which maintain identical upstream code and API contracts to enable seamless failover.",
+      "preview": "# Northflank In the context of this wiki, Northflank is a primary cloud service provider and deployment platform used in a three-provider rotation strategy for hosting the `oc-proxy` project. It is currently the live, ac",
+      "group": 1,
+      "value": 15
+    },
+    {
+      "id": "entities/Render",
+      "label": "Render",
+      "type": "entity",
+      "color": "#00BCD4",
+      "path": "wiki/entities/Render.md",
+      "markdown": "---\ntitle: \"Render\"\ntype: entity\ntags: [cloud, deployment, provider]\nsources: [\"layer-p-render-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Render\n\nCloud deployment platform providing free web services with Docker support. Used as the secondary fallback provider in the three-provider rotation strategy for oc-proxy.\n\n## Key Properties\n- **Free Tier**: 750 hours/month, 5 GB bandwidth/month, 512 MB RAM/0.1 CPU\n- **Sleep Rule**: 15 minutes inactivity (requires keep-warm configuration)\n- **Docker Support**: First-class via images or git repositories\n- **WebSockets/SSE**: Yes (survives spin-down/spin-up cycles)\n- **Custom Domains**: Paid only (free gets `<name>.onrender.com` subdomain)\n- **Regions**: oregon, ohio, frankfurt, singapore\n\n## oc-proxy Integration\n- **Status**: LIVE since 2026-11-22\n- **URL**: https://oc-proxy.onrender.com\n- **API Base**: https://oc-proxy.onrender.com/v1\n- **Service ID**: srv-dc189mjl550s73doem3g\n- **Deploy ID**: dep-dc18bhrl550s73dolg50\n- **Upstream Pin**: 2a41370e4ee121796bdbf65a2efeae99e80b58d1\n\n## Operational Requirements\n- **Keep-Warm**: 5-minute ping via cron or UptimeRobot to prevent sleep penalties\n- **Quota Management**: Workspace-wide 750h/5GB cap limits concurrent free services\n- **API Rulings**: 7 additional rulings (RR11-RR17) discovered during deployment\n\n## Deployment Paths\n1. **Path A**: External Docker image (reproducible builds)\n2. **Path B**: Git-backed repository (iterative development)\n\n## See Also\n- [[Layer P]] — Deployment strategy context\n- [[oc-proxy]] — Service deployed on Render\n- [[Northflank]] — Primary provider\n- [[Oracle Cloud]] — Off-box provider",
+      "preview": "# Render Cloud deployment platform providing free web services with Docker support. Used as the secondary fallback provider in the three-provider rotation strategy for oc-proxy. ## Key Properties",
+      "group": 1,
+      "value": 15
+    },
+    {
+      "id": "entities/Coolify",
+      "label": "Coolify",
+      "type": "entity",
+      "color": "#00BCD4",
+      "path": "wiki/entities/Coolify.md",
+      "markdown": "---\ntitle: \"Coolify\"\ntype: entity\ntags: [deployment, platform, docker]\nsources: [\"layer-p-oracle-coolify-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Coolify\n\nCoolify is an open-source (Apache-2.0) self-hosted deployment platform that provides Vercel-like git-push deployment experience over raw infrastructure.\n\n## Key Properties\n- **License**: Apache 2.0 (no vendor lock-in)\n- **Deployment primitive**: Docker-first with docker_compose_raw support\n- **TLS**: Automatic Let's Encrypt certificate management\n- **API**: Full REST API for programmatic deployment\n- **Web dashboard**: Admin interface for management\n- **Self-hosted**: Runs on your own infrastructure\n\n## Usage in oc-proxy Stack\n- Used for deploying oc-proxy on Oracle Cloud VMs\n- Enables scripted deployment via [[Coolify API]]\n- Manages Docker containers and Traefik reverse proxy\n- Provides automatic domain generation via sslip.io or custom DNS\n- API tokens provide full access (no fine-grained scopes yet)\n\n## API Integration\n- Deploy applications via `POST /api/v1/applications` with docker_compose_raw\n- Trigger deployments with `POST /api/v1/applications/{uuid}/deploy`\n- Monitor deployment status via `GET /api/v1/applications/{uuid}/deployments`\n- Environment variables managed via `PUT /api/v1/applications/{uuid}/envs`\n\n## Security Considerations\n- API tokens have full read/write access (treat as cloud credentials)\n- Dashboard should have restricted IP access in production\n- First-time setup requires interactive browser-based admin creation",
+      "preview": "# Coolify Coolify is an open-source (Apache-2.0) self-hosted deployment platform that provides Vercel-like git-push deployment experience over raw infrastructure. ## Key Properties",
+      "group": 1,
+      "value": 15
+    },
+    {
+      "id": "entities/OpenCode",
+      "label": "OpenCode",
+      "type": "entity",
+      "color": "#E91E63",
+      "path": "wiki/entities/OpenCode.md",
+      "markdown": "---\ntitle: \"OpenCode\"\ntype: entity\ntags: [platform, cli, ai]\nsources: [\"opencode-v1-v2-migration-analysis\"]\nlast_updated: \"2026-11-30\"\n---\n\n# OpenCode\n\nOpenCode is an AI platform and CLI tool that provides plugin architecture and model routing capabilities. The platform underwent significant changes in v2.0, including plugin API updates, server API changes, and terminal client configuration updates.\n\n## Key Versions\n- **v1.19.5**: Previous version used by the opencode-unlimited-models stack\n- **v2.3.2**: Target migration version with breaking changes in plugin API, server API, and terminal config\n\n## Migration Impact\nThe opencode-unlimited-models stack required only three changes for v2.3.2 compatibility:\n1. Plugin directory layout (file→directory)\n2. Transform lifecycle persistence\n3. AI SDK package normalization\n\n## Platform Features\n- Plugin architecture with `Plugin.define()` and context APIs\n- Model routing and provider management\n- Session management and completion handling\n- Configuration system with plural `plugins`/`providers`\n- Transform system for model reconciliation\n\n## Verification\n- Host verification on `@opencode/cli@2.3.2` confirmed all 8 checks PASS\n- Live gateway verification against [[Northflank]] and [[Render]] deployments confirmed all 18 checks PASS\n\n## Key APIs\n- `ctx.model.transform()` - Persistent transform registration\n- `ctx.provider.list()` - Provider enumeration with async loading\n- `ctx.model.reload()` - Model catalog refresh\n- Session API with envelope responses\n",
+      "preview": "# OpenCode OpenCode is an AI platform and CLI tool that provides plugin architecture and model routing capabilities. The platform underwent significant changes in v2.0, including plugin API updates, server API changes, a",
+      "group": 0,
+      "value": 5
+    },
+    {
+      "id": "entities/oc-proxy",
+      "label": "oc-proxy",
+      "type": "entity",
+      "color": "#E91E63",
+      "path": "wiki/entities/oc-proxy.md",
+      "markdown": "---\ntitle: \"oc-proxy\"\ntype: entity\ntags: []\nsources: ['overview.md', 'layer-p-oracle-coolify-runbook.md', 'layer-p-render-runbook.md']\n---\n\n# oc-proxy\n\n`oc-proxy` is a resilient, multi-provider proxy service implemented as a core component of a three-provider rotation strategy to ensure high availability and mitigate risks associated with free-tier platform changes. Its primary significance lies in its ability to provide a consistent and reliable API endpoint, with deployments currently active on [[Northflank]] as the primary provider and [[Render]] as a secondary fallback. A third, off-box deployment on [[Oracle Cloud]] paired with [[Coolify]] serves as a contingency, ready for activation. The service is maintained with a strict upstream pin and a unified API contract across all providers, ensuring operational consistency. Deployments are managed through runbooks that cover everything from initial provisioning and live validation to specific operational procedures like keep-warm configurations on Render, and it is designed to integrate with other system components, such as Layer W, on the same infrastructure.",
+      "preview": "# oc-proxy `oc-proxy` is a resilient, multi-provider proxy service implemented as a core component of a three-provider rotation strategy to ensure high availability and mitigate risks associated with free-tier platform c",
+      "group": 0,
+      "value": 9
+    },
+    {
+      "id": "entities/OracleCloud",
+      "label": "Oracle Cloud",
+      "type": "entity",
+      "color": "#00BCD4",
+      "path": "wiki/entities/OracleCloud.md",
+      "markdown": "---\ntitle: \"Oracle Cloud\"\ntype: entity\ntags: [cloud, infrastructure, provider]\nsources: [\"layer-p-oracle-coolify-runbook\"]\nlast_updated: \"2026-11-30\"\n---\n\n# Oracle Cloud\n\nOracle Cloud Infrastructure (OCI) provides Always Free tier ARM VMs suitable for hosting oc-proxy and Layer W components.\n\n## Key Properties\n- **Always-on**: 24/7 uptime with no sleep rules\n- **Free tier**: 1,500 OCPU-h + 9,000 GB-h/month (~2 OCPU + 12 GB running 24/7)\n- **Docker support**: First-class via Ubuntu images\n- **Bandwidth**: 10 TB/month outbound\n- **Regions**: Many available, but ARM capacity varies by region\n- **Persistence**: 200 GB block storage free\n- **Vendor lock-in**: None — you own the VM\n\n## Usage in oc-proxy Stack\n- Hosts oc-proxy as priority 3 off-box provider in three-provider rotation\n- Used with [[Coolify]] for git-push-like deployment experience\n- Can run oc-proxy + full Layer W (SearXNG + Camofox + CloakBrowser) on single VM\n- Requires manual VM provisioning via OCI console\n- SSH key authentication required for access\n\n## Limitations\n- Credit card required for signup (verification only, no charges)\n- Regional capacity issues common for ARM shapes\n- Requires manual VCN security list configuration for inbound ports",
+      "preview": "# Oracle Cloud Oracle Cloud Infrastructure (OCI) provides Always Free tier ARM VMs suitable for hosting oc-proxy and Layer W components. ## Key Properties",
+      "group": 1,
+      "value": 11
+    }
+  ],
+  "edges": [
+    {
+      "id": "overview->entities/Coolify:EXTRACTED",
+      "from": "overview",
+      "to": "entities/Coolify",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "overview->entities/Northflank:EXTRACTED",
+      "from": "overview",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "overview->entities/Render:EXTRACTED",
+      "from": "overview",
+      "to": "entities/Render",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "concepts/keep-warm->entities/Render:EXTRACTED",
+      "from": "concepts/keep-warm",
+      "to": "entities/Render",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "concepts/three-provider-rotation->entities/Coolify:EXTRACTED",
+      "from": "concepts/three-provider-rotation",
+      "to": "entities/Coolify",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "concepts/three-provider-rotation->entities/Northflank:EXTRACTED",
+      "from": "concepts/three-provider-rotation",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "concepts/three-provider-rotation->entities/Render:EXTRACTED",
+      "from": "concepts/three-provider-rotation",
+      "to": "entities/Render",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->entities/Northflank:EXTRACTED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->concepts/api-deployment:EXTRACTED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "concepts/api-deployment",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->entities/Coolify:EXTRACTED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "entities/Coolify",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->entities/Render:EXTRACTED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "entities/Render",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->entities/oc-proxy:EXTRACTED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "entities/oc-proxy",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-render-runbook->concepts/keep-warm:EXTRACTED",
+      "from": "sources/layer-p-render-runbook",
+      "to": "concepts/keep-warm",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-render-runbook->entities/Northflank:EXTRACTED",
+      "from": "sources/layer-p-render-runbook",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-render-runbook->concepts/api-deployment:EXTRACTED",
+      "from": "sources/layer-p-render-runbook",
+      "to": "concepts/api-deployment",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-render-runbook->entities/Coolify:EXTRACTED",
+      "from": "sources/layer-p-render-runbook",
+      "to": "entities/Coolify",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/layer-p-render-runbook->entities/oc-proxy:EXTRACTED",
+      "from": "sources/layer-p-render-runbook",
+      "to": "entities/oc-proxy",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/opencode-v1-v2-migration-analysis->entities/Northflank:EXTRACTED",
+      "from": "sources/opencode-v1-v2-migration-analysis",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/opencode-v1-v2-migration-analysis->concepts/api-deployment:EXTRACTED",
+      "from": "sources/opencode-v1-v2-migration-analysis",
+      "to": "concepts/api-deployment",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/opencode-v1-v2-migration-analysis->entities/Coolify:EXTRACTED",
+      "from": "sources/opencode-v1-v2-migration-analysis",
+      "to": "entities/Coolify",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "sources/opencode-v1-v2-migration-analysis->entities/Render:EXTRACTED",
+      "from": "sources/opencode-v1-v2-migration-analysis",
+      "to": "entities/Render",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/off-box_loop->entities/Coolify:EXTRACTED",
+      "from": "entities/off-box_loop",
+      "to": "entities/Coolify",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/off-box_loop->entities/Northflank:EXTRACTED",
+      "from": "entities/off-box_loop",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/off-box_loop->entities/Render:EXTRACTED",
+      "from": "entities/off-box_loop",
+      "to": "entities/Render",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/Render->entities/oc-proxy:EXTRACTED",
+      "from": "entities/Render",
+      "to": "entities/oc-proxy",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/Render->entities/Northflank:EXTRACTED",
+      "from": "entities/Render",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/OpenCode->entities/Northflank:EXTRACTED",
+      "from": "entities/OpenCode",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/OpenCode->entities/Render:EXTRACTED",
+      "from": "entities/OpenCode",
+      "to": "entities/Render",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/oc-proxy->entities/Coolify:EXTRACTED",
+      "from": "entities/oc-proxy",
+      "to": "entities/Coolify",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/oc-proxy->entities/Northflank:EXTRACTED",
+      "from": "entities/oc-proxy",
+      "to": "entities/Northflank",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "entities/OracleCloud->entities/Coolify:EXTRACTED",
+      "from": "entities/OracleCloud",
+      "to": "entities/Coolify",
+      "type": "EXTRACTED",
+      "color": "#555555",
+      "confidence": 1.0,
+      "title": "",
+      "label": ""
+    },
+    {
+      "id": "overview->entities/LayerW:INFERRED",
+      "from": "overview",
+      "to": "entities/LayerW",
+      "type": "INFERRED",
+      "title": "implements the Layer W components for search and scraping",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "overview->entities/Oracle_Cloud:INFERRED",
+      "from": "overview",
+      "to": "entities/Oracle_Cloud",
+      "type": "INFERRED",
+      "title": "provides the infrastructure for the off-box deployment",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "overview->concepts/off-box-loop:INFERRED",
+      "from": "overview",
+      "to": "concepts/off-box-loop",
+      "type": "INFERRED",
+      "title": "describes the implementation of the off-box architecture",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "overview->concepts/api-deployment:INFERRED",
+      "from": "overview",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "details the API contract and deployment strategy",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "overview->sources/layer-p-oracle-coolify-runbook:INFERRED",
+      "from": "overview",
+      "to": "sources/layer-p-oracle-coolify-runbook",
+      "type": "INFERRED",
+      "title": "is the primary source synthesizing information from the runbook",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "overview->entities/OracleCloud:INFERRED",
+      "from": "overview",
+      "to": "entities/OracleCloud",
+      "type": "INFERRED",
+      "title": "utilizes Oracle Cloud Always Free tier infrastructure",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/off-box-loop->entities/LayerW:INFERRED",
+      "from": "concepts/off-box-loop",
+      "to": "entities/LayerW",
+      "type": "INFERRED",
+      "title": "depends on for search and browser functionality",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/off-box-loop->entities/Oracle_Cloud:INFERRED",
+      "from": "concepts/off-box-loop",
+      "to": "entities/Oracle_Cloud",
+      "type": "INFERRED",
+      "title": "is implemented on",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/off-box-loop->entities/Coolify:INFERRED",
+      "from": "concepts/off-box-loop",
+      "to": "entities/Coolify",
+      "type": "INFERRED",
+      "title": "is deployed using",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/off-box-loop->concepts/api-deployment:INFERRED",
+      "from": "concepts/off-box-loop",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "is a specific implementation of",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/three-provider-rotation->concepts/off-box-loop:INFERRED",
+      "from": "concepts/three-provider-rotation",
+      "to": "concepts/off-box-loop",
+      "type": "INFERRED",
+      "title": "complements the three-provider rotation with an off-box backup mechanism",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/three-provider-rotation->concepts/api-deployment:INFERRED",
+      "from": "concepts/three-provider-rotation",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "implements the deployment strategy for three-provider rotation",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/three-provider-rotation->entities/Oracle_Cloud:INFERRED",
+      "from": "concepts/three-provider-rotation",
+      "to": "entities/Oracle_Cloud",
+      "type": "INFERRED",
+      "title": "is one of the three cloud providers in the rotation strategy",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "concepts/three-provider-rotation->entities/LayerW:INFERRED",
+      "from": "concepts/three-provider-rotation",
+      "to": "entities/LayerW",
+      "type": "INFERRED",
+      "title": "is the service being deployed across multiple providers",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/api-deployment->entities/Oracle_Cloud:INFERRED",
+      "from": "concepts/api-deployment",
+      "to": "entities/Oracle_Cloud",
+      "type": "INFERRED",
+      "title": "API deployment is used to deploy oc-proxy on Oracle Cloud VMs",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/api-deployment->entities/Coolify:INFERRED",
+      "from": "concepts/api-deployment",
+      "to": "entities/Coolify",
+      "type": "INFERRED",
+      "title": "API deployment is a feature of Coolify that enables programmatic control",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "entities/LayerW->concepts/api-deployment:INFERRED",
+      "from": "entities/LayerW",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "Layer W's deployment on Coolify is an example of an API deployment strategy using custom Docker images.",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->entities/LayerW:INFERRED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "entities/LayerW",
+      "type": "INFERRED",
+      "title": "hosts LayerW components (SearXNG, Camofox, CloakBrowser) on the same VM",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->entities/Oracle_Cloud:INFERRED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "entities/Oracle_Cloud",
+      "type": "INFERRED",
+      "title": "utilizes Oracle Cloud Always Free tier for VM provisioning",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->concepts/off-box-loop:INFERRED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "concepts/off-box-loop",
+      "type": "INFERRED",
+      "title": "implements a three-provider off-box loop with Northflank and Render",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.95
+    },
+    {
+      "id": "sources/layer-p-oracle-coolify-runbook->entities/OracleCloud:INFERRED",
+      "from": "sources/layer-p-oracle-coolify-runbook",
+      "to": "entities/OracleCloud",
+      "type": "INFERRED",
+      "title": "requires manual VM provisioning via OCI console",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.85
+    },
+    {
+      "id": "entities/Oracle_Cloud->entities/LayerW:INFERRED",
+      "from": "entities/Oracle_Cloud",
+      "to": "entities/LayerW",
+      "type": "INFERRED",
+      "title": "is hosted on Oracle Cloud infrastructure",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "entities/LayerW->entities/OracleCloud:INFERRED",
+      "from": "entities/LayerW",
+      "to": "entities/OracleCloud",
+      "type": "INFERRED",
+      "title": "Layer W's deployment on Oracle Cloud makes it a dependent service in the overall Oracle Cloud ecosystem.",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "entities/Oracle_Cloud->entities/OracleCloud:INFERRED",
+      "from": "entities/Oracle_Cloud",
+      "to": "entities/OracleCloud",
+      "type": "INFERRED",
+      "title": "is part of a three-provider rotation strategy with Northflank and Render",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "entities/Oracle_Cloud->entities/Northflank:INFERRED",
+      "from": "entities/Oracle_Cloud",
+      "to": "entities/Northflank",
+      "type": "INFERRED",
+      "title": "is part of a three-provider rotation strategy with Oracle Cloud and Render",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "entities/Oracle_Cloud->entities/Render:INFERRED",
+      "from": "entities/Oracle_Cloud",
+      "to": "entities/Render",
+      "type": "INFERRED",
+      "title": "is part of a three-provider rotation strategy with Oracle Cloud and Northflank",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "entities/Northflank->entities/Coolify:INFERRED",
+      "from": "entities/Northflank",
+      "to": "entities/Coolify",
+      "type": "INFERRED",
+      "title": "is part of an off-box provider combination with Oracle Cloud to form a third deployment provider in the rotation strategy",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "entities/Northflank->concepts/api-deployment:INFERRED",
+      "from": "entities/Northflank",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "is an instance of a cloud service platform used for API deployment",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "entities/Northflank->entities/LayerW:AMBIGUOUS",
+      "from": "entities/Northflank",
+      "to": "entities/LayerW",
+      "type": "AMBIGUOUS",
+      "title": "is part of a resilient architecture designed to mitigate risks associated with changes in other platforms' free-tier offerings",
+      "label": "",
+      "color": "#BDBDBD",
+      "confidence": 0.7
+    },
+    {
+      "id": "entities/Render->entities/Coolify:INFERRED",
+      "from": "entities/Render",
+      "to": "entities/Coolify",
+      "type": "INFERRED",
+      "title": "Render is part of the same three-provider rotation strategy that includes Coolify as part of the Oracle Cloud off-box deployment.",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "entities/Render->entities/LayerW:INFERRED",
+      "from": "entities/Render",
+      "to": "entities/LayerW",
+      "type": "INFERRED",
+      "title": "Render is configured with an identical upstream code pin and API contract as the other providers, which is managed by LayerW.",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "entities/Render->concepts/api-deployment:INFERRED",
+      "from": "entities/Render",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "Render's deployment as a cloud service provider is an implementation of the api-deployment concept for the oc-proxy project.",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.85
+    },
+    {
+      "id": "entities/Coolify->entities/LayerW:INFERRED",
+      "from": "entities/Coolify",
+      "to": "entities/LayerW",
+      "type": "INFERRED",
+      "title": "Coolify is used for deploying oc-proxy, which is a core component of the LayerW entity",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "entities/Coolify->entities/Oracle_Cloud:INFERRED",
+      "from": "entities/Coolify",
+      "to": "entities/Oracle_Cloud",
+      "type": "INFERRED",
+      "title": "Coolify is specifically used as a deployment platform on Oracle Cloud infrastructure",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "entities/OracleCloud->concepts/off-box-loop:INFERRED",
+      "from": "entities/OracleCloud",
+      "to": "concepts/off-box-loop",
+      "type": "INFERRED",
+      "title": "Oracle Cloud is used as an off-box provider in the oc-proxy stack",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "entities/OracleCloud->concepts/api-deployment:INFERRED",
+      "from": "entities/OracleCloud",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "Oracle Cloud is used with Coolify for API-style deployment",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.7
+    },
+    {
+      "id": "entities/OracleCloud->entities/Northflank:AMBIGUOUS",
+      "from": "entities/OracleCloud",
+      "to": "entities/Northflank",
+      "type": "AMBIGUOUS",
+      "title": "Oracle Cloud is an alternative infrastructure provider similar to Northflank",
+      "label": "",
+      "color": "#BDBDBD",
+      "confidence": 0.6
+    },
+    {
+      "id": "entities/OracleCloud->entities/Render:AMBIGUOUS",
+      "from": "entities/OracleCloud",
+      "to": "entities/Render",
+      "type": "AMBIGUOUS",
+      "title": "Oracle Cloud is an alternative infrastructure provider similar to Render",
+      "label": "",
+      "color": "#BDBDBD",
+      "confidence": 0.6
+    },
+    {
+      "id": "concepts/keep-warm->concepts/off-box-loop:INFERRED",
+      "from": "concepts/keep-warm",
+      "to": "concepts/off-box-loop",
+      "type": "INFERRED",
+      "title": "Alternative solution to prevent sleep penalties on cloud free tiers",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/keep-warm->concepts/api-deployment:INFERRED",
+      "from": "concepts/keep-warm",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "Operational practice supporting the deployment strategy",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.75
+    },
+    {
+      "id": "concepts/keep-warm->entities/oc-proxy:INFERRED",
+      "from": "concepts/keep-warm",
+      "to": "entities/oc-proxy",
+      "type": "INFERRED",
+      "title": "Provides the implementation script for the keep-warm practice",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/keep-warm->entities/Oracle_Cloud:INFERRED",
+      "from": "concepts/keep-warm",
+      "to": "entities/Oracle_Cloud",
+      "type": "INFERRED",
+      "title": "Provider where keep-warm is not required due to always-on infrastructure",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/keep-warm->concepts/three-provider-rotation:INFERRED",
+      "from": "concepts/keep-warm",
+      "to": "concepts/three-provider-rotation",
+      "type": "INFERRED",
+      "title": "A deployment strategy that would benefit from this operational practice",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.7
+    },
+    {
+      "id": "concepts/PluginArchitecture->concepts/AISDKIntegration:INFERRED",
+      "from": "concepts/PluginArchitecture",
+      "to": "concepts/AISDKIntegration",
+      "type": "INFERRED",
+      "title": "Plugin architecture likely integrates with AI SDKs for extensible AI functionality",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/PluginArchitecture->concepts/off-box-loop:INFERRED",
+      "from": "concepts/PluginArchitecture",
+      "to": "concepts/off-box-loop",
+      "type": "INFERRED",
+      "title": "Plugin architecture may support or integrate with off-box loop mechanisms",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.75
+    },
+    {
+      "id": "concepts/PluginArchitecture->concepts/api-deployment:INFERRED",
+      "from": "concepts/PluginArchitecture",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "Plugin architecture is fundamental to the deployment and management of APIs",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/PluginArchitecture->entities/OpenCode:INFERRED",
+      "from": "concepts/PluginArchitecture",
+      "to": "entities/OpenCode",
+      "type": "INFERRED",
+      "title": "Plugin architecture is a core component of the OpenCode system",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "concepts/PluginArchitecture->entities/oc-proxy:AMBIGUOUS",
+      "from": "concepts/PluginArchitecture",
+      "to": "entities/oc-proxy",
+      "type": "AMBIGUOUS",
+      "title": "Plugin architecture may be used to extend or configure the oc-proxy component",
+      "label": "",
+      "color": "#BDBDBD",
+      "confidence": 0.7
+    },
+    {
+      "id": "concepts/PluginArchitecture->entities/OracleCloud:INFERRED",
+      "from": "concepts/PluginArchitecture",
+      "to": "entities/OracleCloud",
+      "type": "INFERRED",
+      "title": "Plugin architecture likely supports integration with Oracle Cloud services",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/PluginArchitecture->entities/LayerW:AMBIGUOUS",
+      "from": "concepts/PluginArchitecture",
+      "to": "entities/LayerW",
+      "type": "AMBIGUOUS",
+      "title": "Plugin architecture may be involved in the LayerW entity's functionality",
+      "label": "",
+      "color": "#BDBDBD",
+      "confidence": 0.7
+    },
+    {
+      "id": "concepts/PluginArchitecture->sources/layer-p-oracle-coolify-runbook:INFERRED",
+      "from": "concepts/PluginArchitecture",
+      "to": "sources/layer-p-oracle-coolify-runbook",
+      "type": "INFERRED",
+      "title": "Plugin architecture is a key concept referenced in the Oracle-Coolify runbook",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/PluginArchitecture->sources/layer-p-render-runbook:INFERRED",
+      "from": "concepts/PluginArchitecture",
+      "to": "sources/layer-p-render-runbook",
+      "type": "INFERRED",
+      "title": "Plugin architecture is a key concept referenced in the Render runbook",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "concepts/PluginArchitecture->sources/opencode-v1-v2-migration-analysis:INFERRED",
+      "from": "concepts/PluginArchitecture",
+      "to": "sources/opencode-v1-v2-migration-analysis",
+      "type": "INFERRED",
+      "title": "Plugin architecture is the primary subject of the migration analysis source",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "concepts/AISDKIntegration->concepts/api-deployment:INFERRED",
+      "from": "concepts/AISDKIntegration",
+      "to": "concepts/api-deployment",
+      "type": "INFERRED",
+      "title": "relates to the deployment of AI SDK providers and their configuration",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    },
+    {
+      "id": "concepts/AISDKIntegration->sources/opencode-v1-v2-migration-analysis:INFERRED",
+      "from": "concepts/AISDKIntegration",
+      "to": "sources/opencode-v1-v2-migration-analysis",
+      "type": "INFERRED",
+      "title": "is a source document detailing the migration analysis for AI SDK integration",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "concepts/AISDKIntegration->entities/OpenCode:INFERRED",
+      "from": "concepts/AISDKIntegration",
+      "to": "entities/OpenCode",
+      "type": "INFERRED",
+      "title": "describes integration with the OpenCode platform's AI SDK",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 1.0
+    },
+    {
+      "id": "concepts/AISDKIntegration->entities/oc-proxy:INFERRED",
+      "from": "concepts/AISDKIntegration",
+      "to": "entities/oc-proxy",
+      "type": "INFERRED",
+      "title": "involves the oc-proxy entity for AI SDK provider configurations",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.7
+    },
+    {
+      "id": "concepts/AISDKIntegration->concepts/keep-warm:AMBIGUOUS",
+      "from": "concepts/AISDKIntegration",
+      "to": "concepts/keep-warm",
+      "type": "AMBIGUOUS",
+      "title": "may involve keep-warm mechanisms for AI SDK provider instances",
+      "label": "",
+      "color": "#BDBDBD",
+      "confidence": 0.6
+    },
+    {
+      "id": "concepts/AISDKIntegration->concepts/three-provider-rotation:AMBIGUOUS",
+      "from": "concepts/AISDKIntegration",
+      "to": "concepts/three-provider-rotation",
+      "type": "AMBIGUOUS",
+      "title": "may be related to rotating AI SDK providers in a multi-provider setup",
+      "label": "",
+      "color": "#BDBDBD",
+      "confidence": 0.6
+    },
+    {
+      "id": "sources/layer-p-render-runbook->concepts/three-provider-rotation:INFERRED",
+      "from": "sources/layer-p-render-runbook",
+      "to": "concepts/three-provider-rotation",
+      "type": "INFERRED",
+      "title": "describes the deployment of a secondary fallback provider within the three-provider rotation strategy",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.9
+    },
+    {
+      "id": "sources/layer-p-render-runbook->entities/Oracle_Cloud:INFERRED",
+      "from": "sources/layer-p-render-runbook",
+      "to": "entities/Oracle_Cloud",
+      "type": "INFERRED",
+      "title": "implicitly references as the primary provider in the three-provider rotation strategy",
+      "label": "",
+      "color": "#FF5722",
+      "confidence": 0.8
+    }
+  ],
+  "built": "2026-11-30"
+}

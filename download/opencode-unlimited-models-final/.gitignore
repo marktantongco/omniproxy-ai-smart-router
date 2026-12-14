@@ -1,0 +1,15 @@
+# never commit private material
+keys/*.pem
+keys/oracle_free_id_ed25519
+keys/*_rsa
+keys/*.p12
+*.pem
+!keys/oracle_free_id_ed25519.pub
+# local runtime artifacts
+node_modules/
+__pycache__/
+opencode-proxy/opencode-egress-router
+.git/
+*.log
+config/opencode.json.bak-*
+wiki/graph/.cache.json

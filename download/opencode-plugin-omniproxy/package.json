@@ -1,0 +1,34 @@
+{
+  "name": "opencode-plugin-omniproxy",
+  "version": "0.1.0",
+  "description": "OpenCode v2 plugin: routes Zen traffic through OmniProxy smart router with auto-discovery, relay-plugin coexistence, and priority-queue rate limiting.",
+  "type": "module",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "README.md"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "omniproxy",
+    "proxy",
+    "router",
+    "litellm"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "^2.2.7"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.2.7",
+    "@types/node": "^22",
+    "typescript": "^5"
+  }
+}

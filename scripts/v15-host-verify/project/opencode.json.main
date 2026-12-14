@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "./plugins/reconcile",
+      "options": {
+        "intervalMs": 3000,
+        "disableMissing": true
+      }
+    },
+    {
+      "package": "./plugins/probe",
+      "options": {}
+    }
+  ],
+  "providers": {
+    "mock-gw": {
+      "name": "Mock Gateway (host verification)",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:9515",
+        "apiKey": "mock-key"
+      },
+      "models": {
+        "m1": {
+          "name": "Model One",
+          "capabilities": { "tools": true },
+          "limit": { "context": 128000 }
+        },
+        "m2": {
+          "name": "Model Two",
+          "capabilities": { "tools": true }
+        },
+        "m3": {
+          "name": "Ghost Target",
+          "capabilities": { "tools": true }
+        }
+      }
+    },
+    "no-key-gw": {
+      "name": "No-Key Gateway (T7 on-host check)",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:9599"
+      },
+      "models": {
+        "nk1": {
+          "name": "No-Key Model",
+          "capabilities": { "tools": true }
+        }
+      }
+    }
+  },
+  "providerRotation": {
+    "_note": "custom stack key — H6 accepted-but-unknown behavior check",
+    "strategy": "priority"
+  },
+  "_layerP": {
+    "mock-gw": { "live": true, "priority": 1 }
+  }
+}

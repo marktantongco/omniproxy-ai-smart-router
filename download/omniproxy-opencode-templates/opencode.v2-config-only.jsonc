@@ -1,0 +1,250 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // ══════════════════════════════════════════════════════════════════
+  // OmniProxy v2.0 — opencode v2 CONFIG-ONLY variant
+  //
+  // This file expresses OmniProxy's provider topology using only
+  // opencode v2's native configuration. No Go server, no plugin code.
+  //
+  // What this covers (config-expressible):
+  //   ✅ Multi-provider registration (Zen, Go, OpenRouter)
+  //   ✅ Model listing with aliases
+  //   ✅ Per-provider headers and request body fields
+  //   ✅ Per-agent provider routing (fast/review/bulk agents)
+  //   ✅ Timeout tuning
+  //   ✅ Model variants (reasoning effort tiers)
+  //
+  // What this CANNOT do (requires the Go server or plugin):
+  //   ❌ 429/5xx-triggered fallback chain (Zen→Go→OpenRouter on error)
+  //   ❌ Key pool rotation (round-robin across multiple API keys)
+  //   ❌ Per-key cooldown (60s sit-out on failure)
+  //   ❌ Priority queue + sliding-window rate limiting (P1/P3/P5, 40 RPM)
+  //   ❌ SSE stream translation (Anthropic↔OpenAI format conversion)
+  //   ❌ Quota/metrics sidebar (needs a server to poll)
+  //
+  // If you need those features, install the full OmniProxy:
+  //   tar xzf omniproxy-v2-final-installer.tar.gz && cd omniproxy-v2 && bash install.sh
+  // ══════════════════════════════════════════════════════════════════
+
+  // Default model: Zen (highest priority provider in OmniProxy's chain)
+  "model": "omniproxy-zen/claude-sonnet-5.5",
+
+  "providers": {
+
+    // ─── Provider 1: OpenCode Zen (Anthropic format, direct) ────────
+    "omniproxy-zen": {
+      "name": "OmniProxy · Zen (Anthropic)",
+      "env": ["OPENCODE_API_KEY", "ZEN_API_KEY"],
+      "package": "@opencode/ai/providers/anthropic-compatible",
+      "settings": {
+        "baseURL": "https://opencode.ai/zen/v1",
+        "headerTimeout": 300000,
+        "chunkTimeout": 900000
+      },
+      "models": {
+        "claude-sonnet-5.5": {
+          "modelID": "claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5 (Zen)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 200000,
+            "output": 128000
+          },
+          "variants": [
+            {
+              "id": "fast",
+              "settings": { "reasoningEffort": "low" }
+            },
+            {
+              "id": "deep",
+              "settings": { "reasoningEffort": "high" }
+            }
+          ]
+        }
+      }
+    },
+
+    // ─── Provider 2: OpenCode Go (OpenAI format, translated) ───────
+    "omniproxy-go": {
+      "name": "OmniProxy · Go (OpenAI)",
+      "env": ["OPENCODE_GO_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://opencode.ai/go/v1",
+        "headerTimeout": 300000,
+        "chunkTimeout": 900000
+      },
+      "models": {
+        "glm-5.2": {
+          "modelID": "glm-5.2",
+          "name": "GLM 5.2 (Go)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 128000
+          }
+        },
+        "kimi-k3": {
+          "modelID": "kimi-k3",
+          "name": "Kimi K3 (Go)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 128000
+          }
+        }
+      }
+    },
+
+    // ─── Provider 3: OpenRouter (free models, unlimited fallback) ──
+    "openrouter-free": {
+      "name": "OmniProxy · OpenRouter (free fallback)",
+      "env": ["OPENROUTER_API_KEY"],
+      "package": "@opencode/ai/providers/openrouter",
+      "settings": {
+        "baseURL": "https://openrouter.ai/api/v1"
+      },
+      "models": {
+        "mistral-7b:free": {
+          "modelID": "mistralai/mistral-7b:free",
+          "name": "Mistral 7B (free)",
+          "capabilities": {
+            "tools": false,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "llama-3.1-8b:free": {
+          "modelID": "meta-llama/llama-3.1-8b-instruct:free",
+          "name": "Llama 3.1 8B (free)",
+          "capabilities": {
+            "tools": false,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "gemma-2-9b:free": {
+          "modelID": "google/gemma-2-9b-it:free",
+          "name": "Gemma 2 9B (free)",
+          "capabilities": {
+            "tools": false,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 8192,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+
+  // ══════════════════════════════════════════════════════════════════
+  // Agents: per-provider routing (the config-only substitute for
+  // OmniProxy's smart router)
+  //
+  // Instead of automatic 429-triggered fallback, each agent pins to a
+  // specific provider. Users switch agents (Tab) to switch providers.
+  // ══════════════════════════════════════════════════════════════════
+
+  "agents": {
+
+    // Default: Zen (fastest, Anthropic format, direct)
+    "build": {
+      "description": "Builds features and fixes bugs (Zen)",
+      "mode": "primary",
+      "model": "omniproxy-zen/claude-sonnet-5.5"
+    },
+
+    // Review agent: also Zen, but deep reasoning variant
+    "review": {
+      "description": "Reviews current changes (Zen, deep reasoning)",
+      "mode": "primary",
+      "model": "omniproxy-zen/claude-sonnet-5.5#deep",
+      "system": "Review only. Do not modify files. Report findings in severity order."
+    },
+
+    // Bulk agent: Go provider (OpenAI format, translated)
+    "bulk": {
+      "description": "Bulk work: refactors, migrations, doc generation (Go)",
+      "mode": "primary",
+      "model": "omniproxy-go/glm-5.2",
+      "system": "You are optimized for bulk, high-volume tasks. Be concise."
+    },
+
+    // Free-fallback agent: OpenRouter free models
+    // Use this when Zen and Go hit their daily limits
+    "free": {
+      "description": "Free fallback (OpenRouter free models)",
+      "mode": "primary",
+      "model": "openrouter-free/llama-3.1-8b:free",
+      "system": "You are a free-tier fallback model. Be concise and efficient."
+    },
+
+    // Subagent: explore with free models (save paid quota)
+    "explore": {
+      "description": "Explores codebase, answers questions",
+      "mode": "subagent",
+      "model": "openrouter-free/mistral-7b:free",
+      "system": "Read-only exploration. Answer questions about the codebase. Do not edit files."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════════════════
+  // Commands: manual provider switching (the config-only substitute
+  // for OmniProxy's automatic fallback)
+  // ══════════════════════════════════════════════════════════════════
+
+  "commands": {
+    "zen": {
+      "description": "Switch session to Zen (Anthropic, fastest)",
+      "template": "Switch the session model to omniproxy-zen/claude-sonnet-5.5"
+    },
+    "go": {
+      "description": "Switch session to Go (OpenAI, translated)",
+      "template": "Switch the session model to omniproxy-go/glm-5.2"
+    },
+    "free": {
+      "description": "Switch session to OpenRouter free fallback",
+      "template": "Switch the session model to openrouter-free/llama-3.1-8b:free"
+    }
+  }
+}
