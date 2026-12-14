@@ -1,0 +1,24 @@
+name = "oc-proxy-worker"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+# node:crypto (randomBytes, createHash) requires nodejs_compat.
+compatibility_flags = ["nodejs_compat"]
+
+# Public vars (safe to commit). GATEWAY_API_KEY is NOT here — it is a secret:
+#   npx wrangler secret put GATEWAY_API_KEY
+# (comma-separated keys; leave unset for open access, but never expose
+#  publicly without it — same rule as the Node deployment.)
+[vars]
+# UPSTREAM_BASE_URL = "https://opencode.ai"
+# SOFT_DEADLINE_MS = "240000"
+# ABSOLUTE_DEADLINE_MS = "270000"
+
+# Deploy:
+#   1. npx wrangler login    (browser auth to the Cloudflare account)
+#   2. npx wrangler secret put GATEWAY_API_KEY   (optional but recommended)
+#   3. npx wrangler deploy
+#   4. URL: https://oc-proxy-worker.<your-subdomain>.workers.dev
+#
+# Free-plan ceilings (verified 2026-12-13):
+#   100,000 requests/day (reset 00:00 UTC), 10 ms CPU per request.
+#   Wall-clock streaming time is not CPU-metered, so SSE relay is fine.

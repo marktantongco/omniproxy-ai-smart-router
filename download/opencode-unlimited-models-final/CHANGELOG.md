@@ -3,6 +3,63 @@
 All notable changes to this bundle are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [15.2.1] — 2026-12-14
+
+### Layer-3 activation kit + ops automation + security scrub
+
+**Layer-3 activation kit** (`layer3-activation-kit/`) — three pre-flighted
+free hedges behind Layer P, all speaking the identical oc-proxy contract
+(`2a41370e4ee1…` pin; health / keyless `*-free` models / no-key 401 / keyed
+200-429-never-403):
+
+- **ClawCloud Run SG** — full console preflight (`clawcloud/PREFLIGHT.md`):
+  dist repo byte-identical, PORT injection verified (PE10 closed), env
+  contract + PE1–PE10 procedure + expected failure modes; $5/mo credit,
+  no card, Singapore region.
+- **Cloudflare Workers** — complete oc-proxy port
+  (`cf-oc-proxy-worker/`, `nodejs_compat`): 729-line
+  fingerprint/session/translator lib verbatim, dashboard byte-embedded.
+  **43/43 harness checks** plus a live boot under real workerd
+  (`wrangler dev`): health 200 in 12 ms, 20 keyless `*-free` models relayed,
+  no-key 401, wrong-key 401, real upstream round-trip → contract 429.
+  Documented upstream behavior: per-model region flags (403 `RegionError` on
+  one model from one egress IP while others return 429 from the same IP).
+- **GCP e2-micro** (`gcp-e2micro/`) — the only durable free VM: idempotent
+  `create-vm.sh` + self-bootstrapping `startup.sh` (systemd, dedicated user,
+  IAP-only SSH, outbound-only cloudflared tunnel), $1 budget alarm. Cost
+  truth corrected: external IPv4 ≈ **$3.65/mo**; Cloud NAT saves nothing
+  (same $0.005/h + $0.045/GiB, and an IP-less VM has no outbound at all).
+
+**Ops tooling** (`scripts/layer3-kit/`):
+
+- `run-gates.sh` — one command fires the full 4-gate contract against any
+  layer URL; auto-resolves the layer key from disk (never printed),
+  auto-picks a live `*-free` model id. Validated live on P1 + P2 (4/4 each).
+- `snapshot-catalog.py` — upstream catalog snapshot + drift diff; caught the
+  2026-12-14 rotation (`muse-spark-1.3-contributor-free` retired).
+- `test-worker.mjs` (43 checks) and `make-dashboard.py` moved into the kit.
+
+**Ops automation**: daily layer-stack watchdog (09:20 +08) re-runs the gates
+on P1/P2 and diffs the catalog; OCI Stage A retry continues at
+02:00/10:00/22:00; `stage-a-payg-relaunch.sh` DRY_RUN-verified live —
+auto-sizes 4 OCPU / 24 GB the moment PAYG service limits appear (fits the
+$0 free-hours math: 2,920 ≤ 3,000 OCPU-h, 17,520 ≤ 18,000 GB-h).
+
+**New guides** (`docs/`): `ops-status-board.md` (cold-start recovery:
+live layers, cron jobs, one-command health checks),
+`payg-upgrade-walkthrough.md` (S1–S6 console steps + relaunch recipe),
+`escape-hatch-runbooks.md` (PE-series + layer-decision order),
+`top5-free-alternatives-research.md` (2026-12-13 verified: HF Spaces
+Docker PRO-gated for new accounts, AWS new-account credits model,
+Koyeb card-gated; GCP cost truth).
+
+**Security scrub**: full-key regex (`oc_sk_<40-hex>`) + PEM/private-key
+pattern scan over the entire tracked tree — **zero hits**. Private keys,
+credential logs, and PAT tooling are gitignored upstream; only public key
+halves (`keys/*.pub`, `keys/admin_key.pub`) are published, by design.
+
+**Assets**: `assets/banner.svg` + `assets/icon.svg` (README hero).
+
 ## [15.2.0] — 2026-12-01
 
 ### llm-wiki-agent integrated + OCI Stage A scripted

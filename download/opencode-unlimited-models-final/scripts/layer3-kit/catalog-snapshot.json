@@ -1,0 +1,55 @@
+{
+ "updated": "2026-12-14",
+ "layers": {
+  "northflank": {
+   "date": "2026-12-14",
+   "ids": [
+    "deepseek-v4.1-flash-free",
+    "flint-v1.1-free",
+    "hy4-flash-free",
+    "iceman-free",
+    "jev-1.13-free",
+    "mimo-v2.6-flash-free",
+    "muse-ember-1.1-free",
+    "nemotron-3.5-lightning-free",
+    "nemotron-3.5-super-vl-free",
+    "oc/deepseek-v4.1-flash-free",
+    "oc/flint-v1.1-free",
+    "oc/hy4-flash-free",
+    "oc/iceman-free",
+    "oc/jev-1.13-free",
+    "oc/mimo-v2.6-flash-free",
+    "oc/muse-ember-1.1-free",
+    "oc/nemotron-3.5-lightning-free",
+    "oc/nemotron-3.5-super-vl-free",
+    "oc/subq-savant-1.4-free",
+    "subq-savant-1.4-free"
+   ]
+  },
+  "render": {
+   "date": "2026-12-14",
+   "ids": [
+    "deepseek-v4.1-flash-free",
+    "flint-v1.1-free",
+    "hy4-flash-free",
+    "iceman-free",
+    "jev-1.13-free",
+    "mimo-v2.6-flash-free",
+    "muse-ember-1.1-free",
+    "nemotron-3.5-lightning-free",
+    "nemotron-3.5-super-vl-free",
+    "oc/deepseek-v4.1-flash-free",
+    "oc/flint-v1.1-free",
+    "oc/hy4-flash-free",
+    "oc/iceman-free",
+    "oc/jev-1.13-free",
+    "oc/mimo-v2.6-flash-free",
+    "oc/muse-ember-1.1-free",
+    "oc/nemotron-3.5-lightning-free",
+    "oc/nemotron-3.5-super-vl-free",
+    "oc/subq-savant-1.4-free",
+    "subq-savant-1.4-free"
+   ]
+  }
+ }
+}

@@ -1,15 +1,36 @@
+<p align="center">
+  <img src="assets/icon.svg" width="84" alt="opencode-unlimited-models icon" />
+</p>
+
 # opencode-unlimited-models
 
-[![Release](https://img.shields.io/badge/release-v15.2.0-blue)](https://github.com/marktantongco/opencode-unlimited-models/releases/latest)
+<p align="center">
+  <img src="assets/banner.svg" alt="opencode-unlimited-models — 52+ models, 10-layer stack, $0" width="100%" />
+</p>
+
+[![Release](https://img.shields.io/badge/release-v15.2.1-blue)](https://github.com/marktantongco/opencode-unlimited-models/releases/latest)
 [![Layer W](https://img.shields.io/badge/Layer%20W-browser--search%20v3.2.1-blue)](./browser-search/README-STACK.md)
 [![Layer P](https://img.shields.io/badge/Layer%20P-oc--proxy%20%C3%97%20three--provider-orange)](./oc-proxy/README-STACK.md)
-[![Layers](https://img.shields.io/badge/Layers-10%20(A%20%E2%86%92%20P)-success)](#architecture--layers)
+[![Layer 3 kit](https://img.shields.io/badge/layer--3%20kit-ClawCloud%20%C2%B7%20Workers%20%C2%B7%20GCP-9cf)](./layer3-activation-kit/README.md)
+[![Layers](https://img.shields.io/badge/Layers-10%20(A%20%E2%86%92%20P)%20%2B%20hedges-success)](#architecture--layers)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
 > **Source:** https://github.com/marktantongco/opencode-unlimited-models
-> **Latest version:** v15.2.0 (2026-12-01 — knowledge wiki integration, OCI Stage A automation, OR11-OR14 rulings, copy-ready beginner guide + AI installer; published with prepackaged tar.gz/zip release archives). v15.1.0 proved the v2 runtime against the LIVE gateways (18/18 PASS); v14.x shipped the Render fallback (live 2026-11-22); v15.0.0 migrates to the opencode V2 contract — see [`CHANGELOG.md`](./CHANGELOG.md).
+> **Latest version:** **v15.2.1** (2026-12-14 — layer-3 activation kit: ClawCloud SG preflight, Cloudflare Workers port validated under real workerd, GCP e2-micro durable-VM kit; one-command gates runner; catalog-drift watchdog; four new guides). v15.2.0 shipped the knowledge wiki + OCI Stage A automation (OR11–OR14); v15.1.0 proved the v2 runtime against the LIVE gateways (18/18 PASS); v14.x shipped the Render fallback (live 2026-11-22) — see [`CHANGELOG.md`](./CHANGELOG.md).
 
 ---
+
+## What's new in v15.2.1 (2026-12-14)
+
+| Upgrade | What it gives you |
+|---|---|
+| **Layer-3 activation kit** ([`layer3-activation-kit/`](./layer3-activation-kit/README.md)) | Three pre-flighted free hedges behind Layer P: **ClawCloud Run SG** ($5/mo credit, no card, Singapore — full console preflight, PE1–PE10), **Cloudflare Workers** (100k req/day, 10 ms CPU — full oc-proxy port), **GCP e2-micro** (the only durable free VM; honest ~$3.65/mo IPv4 cost, $1 leak alarm, IAP-only SSH) |
+| **Workers port runtime-validated** | 43/43 harness checks **plus** a live boot under real Cloudflare workerd: health 200 in 12 ms, 20 keyless `*-free` models relayed, no-key 401, wrong-key 401, real upstream round-trip returning contract 429. Deploy is 5 minutes ([`DEPLOY.md`](./layer3-activation-kit/cf-oc-proxy-worker/DEPLOY.md)) |
+| **One-command gates runner** ([`scripts/layer3-kit/run-gates.sh`](./scripts/layer3-kit/run-gates.sh)) | Fire the full 4-gate contract (health / keyless `*-free` models / no-key 401 / keyed 200-429-never-403) against **any** layer URL — keys auto-resolved from disk, never printed |
+| **Catalog-drift watchdog** ([`scripts/layer3-kit/snapshot-catalog.py`](./scripts/layer3-kit/snapshot-catalog.py)) | Snapshot + diff of the upstream model catalog; caught the 2026-12-14 rotation (`muse-spark-1.3` retired) and per-model region flags before they bit |
+| **Four new guides** | [`docs/ops-status-board.md`](./docs/ops-status-board.md) (cold-start recovery in one page), [`docs/top5-free-alternatives-research.md`](./docs/top5-free-alternatives-research.md) (2026-12-13 verified — HF/AWS/Koyeb exclusions, GCP cost truth), [`docs/payg-upgrade-walkthrough.md`](./docs/payg-upgrade-walkthrough.md) (the only path back to a real OCI A1), [`docs/escape-hatch-runbooks.md`](./docs/escape-hatch-runbooks.md) (PE-series + decision order) |
+| **Ops automation** | Daily watchdog re-runs the gates on both live layers at 09:20 +08; OCI Stage A retry on 02:00/10:00/22:00; relaunch script auto-sizes 4 OCPU / 24 GB the moment PAYG lands |
+| **Security scrub** | Full-key regex + PEM scan over the entire tracked tree: zero hits. Private keys, credential logs, PAT tooling gitignored; only public key halves are committed |
 
 ## What this is
 
@@ -20,7 +41,7 @@ The stack spans four planes:
 1. **Discovery & gateway** — opencode Console's 52-model catalog (Layer A) + the free-tier Zen bypass that opens up 22 additional `*-free` models (Layer D / Layer P).
 2. **Local routing** — opencode-egress-router on `:8318` (Layer D) for CLI use; zen-unlimited on `:20128` (Layer G) for higher throughput; proxy-hunter + vps-proxy (Layer F) for outbound IP rotation.
 3. **Web research (anti-hallucination)** — browser-search v3.2.1 (Layer W): SearXNG :8080 → Camofox :9377 → CloakBrowser ^0.6.3 (Chromium 146) — fetches real web content so the model grounds answers in live data instead of guessing.
-4. **Hosted off-box loop** — oc-proxy (Layer P): packages the Zen bypass as a portable HTTP service, deployed to one of three free providers (Northflank primary / Render fallback / Oracle+Coolify off-box) so a hosted agent + Layer W can run end-to-end without any local daemon.
+4. **Hosted off-box loop** — oc-proxy (Layer P): packages the Zen bypass as a portable HTTP service, deployed to free providers (Northflank primary / Render fallback / Oracle+Coolify off-box, plus the layer-3 hedges: ClawCloud SG · Cloudflare Workers · GCP e2-micro) so a hosted agent + Layer W can run end-to-end without any local daemon.
 
 ---
 
@@ -53,6 +74,8 @@ The stack spans four planes:
 
 **Validated 2026-11-17:** 9/9 model contract + 6/6 Layer W contract + 8/8 oc-proxy contract PASS, plus live SearXNG → CloakBrowser → glm-5.3-flash-free answered *"opencode v2.3.0 released Nov 13, 2026"* at $0 total cost.
 
+**Live layers re-verified 2026-12-14** (watchdog, daily): P1 Northflank 4/4 gates, P2 Render 4/4 gates, catalog 20 keyless `*-free` ids and stable across layers.
+
 ---
 
 ## Quick start (60 seconds)
@@ -68,6 +91,18 @@ bun run example:layer-w                # live: search → render → answer at $
 
 Required: `bun` ≥ 1.0, `node` ≥ 18, `python3` ≥ 3.10, `go` ≥ 1.21 (only if rebuilding `opencode-egress-router`).
 
+### Activate a layer-3 hedge (optional, ~5–20 min)
+
+```bash
+# Cloudflare Workers (5 min, no card) — the biggest free quota hedge
+cd layer3-activation-kit/cf-oc-proxy-worker
+npm install && npx wrangler login && npx wrangler secret put GATEWAY_API_KEY && npx wrangler deploy
+bash scripts/layer3-kit/run-gates.sh https://oc-proxy-worker.<your-subdomain>.workers.dev worker
+
+# ClawCloud Run SG (~15 min, no card) — console preflight in clawcloud/PREFLIGHT.md
+# GCP e2-micro (~20 min, card) — the durable VM; kit in gcp-e2micro/README.md
+```
+
 For the full reference (architecture, troubleshooting, staged rollout) see [INSTALL.md](./INSTALL.md). For version-by-version changes see [CHANGELOG.md](./CHANGELOG.md).
 
 ### Downloads — prepackaged archives
@@ -77,21 +112,28 @@ the beginner guide and the AI installer guide) with all private keys excluded:
 
 | Asset | Link |
 |---|---|
-| tar.gz | https://github.com/marktantongco/opencode-unlimited-models/releases/latest/download/opencode-unlimited-models-v15.2.0.tar.gz |
-| zip | https://github.com/marktantongco/opencode-unlimited-models/releases/latest/download/opencode-unlimited-models-v15.2.0.zip |
+| tar.gz | https://github.com/marktantongco/opencode-unlimited-models/releases/latest/download/opencode-unlimited-models-v15.2.1.tar.gz |
+| zip | https://github.com/marktantongco/opencode-unlimited-models/releases/latest/download/opencode-unlimited-models-v15.2.1.zip |
 
 ```bash
 # verify and unpack
-sha256sum -c opencode-unlimited-models-v15.2.0.tar.gz.sha256   # if included in the release
-tar xzf opencode-unlimited-models-v15.2.0.tar.gz
+sha256sum -c opencode-unlimited-models-v15.2.1.tar.gz.sha256   # if included in the release
+tar xzf opencode-unlimited-models-v15.2.1.tar.gz
 ```
 
-### Two install guides, two audiences
+### Guides & walkthroughs — every path, one table
 
-| Guide | Audience | Path |
+| Guide | Covers | Path |
 |---|---|---|
-| [docs/beginners-guide-end-to-end.md](./docs/beginners-guide-end-to-end.md) | **Humans, first time** — every OCI console click, the API-key/PEM step, copy-ready commands, gateway-source URLs, the 401/429 rule | zero → three-provider rotation |
-| [INSTALL-AI.md](./INSTALL-AI.md) | **AI coding agents** — assertion-based runbook with preflight gates, expected outputs, abort conditions, mandatory report format, human-only delegation list | same pipeline, machine-actionable |
+| Beginner guide (humans) | every console click, zero → three-provider rotation | [`docs/beginners-guide-end-to-end.md`](./docs/beginners-guide-end-to-end.md) |
+| AI-agent installer | assertion-based runbook with preflight gates + abort conditions | [`INSTALL-AI.md`](./INSTALL-AI.md) |
+| Layer P deploy guides | PRIMARY step-by-step + post-execution runbooks R/RR/OR-series | [`docs/northflank-deploy-guide.md`](./docs/northflank-deploy-guide.md) · [`docs/layer-p-*-runbook.md`](./docs/) |
+| **Layer-3 kit** | ClawCloud PE1–PE10 preflight · Workers DEPLOY (5 min) · GCP create-vm + $1 alarm | [`layer3-activation-kit/README.md`](./layer3-activation-kit/README.md) |
+| **PAYG upgrade walkthrough** | S1–S6 console steps → auto-relaunch at 4 OCPU / 24 GB ($0 free-hours math) | [`docs/payg-upgrade-walkthrough.md`](./docs/payg-upgrade-walkthrough.md) |
+| **Escape-hatch runbooks** | decision order when a layer dies; keep-alive + failure modes | [`docs/escape-hatch-runbooks.md`](./docs/escape-hatch-runbooks.md) |
+| **Ops status board** | cold-start recovery: live layers, cron jobs, one-command health checks | [`docs/ops-status-board.md`](./docs/ops-status-board.md) |
+| **Top-5 free alternatives research** | 2026-12-13 verified market scan incl. exclusions (HF/AWS/Koyeb) | [`docs/top5-free-alternatives-research.md`](./docs/top5-free-alternatives-research.md) |
+| Full reference | layer-by-layer install, config reference, troubleshooting, staged rollout | [`INSTALL.md`](./INSTALL.md) |
 
 ### Knowledge wiki (built in)
 
@@ -112,13 +154,18 @@ https://github.com/SamurAIGPT/llm-wiki-agent
 
 ---
 
-## Layer P rotation status (2026-12-01)
+## Layer P rotation status (2026-12-14)
 
 | Slot | Provider | URL | Status |
 |---|---|---|---|
-| P1 PRIMARY | Northflank | `https://web--oc-proxy--kn9sfsrmdk4x.code.run` | LIVE |
-| P2 FALLBACK | Render | `https://oc-proxy.onrender.com` | LIVE (4/4 verification PASS) |
-| P3 OFF-BOX | Oracle + Coolify | `https://<VM_PUBLIC_IP>.sslip.io` | Stage A scripted (`oc-proxy/deploy-oc-proxy-oci-stage-a.sh`, `--check` 7/8); blocked only on the OCI private API key (`keys/admin_key.pem`, ruling OR12) |
+| P1 PRIMARY | Northflank | `https://web--oc-proxy--kn9sfsrmdk4x.code.run` | **LIVE — 4/4 gates** (watchdog daily 09:20 +08) |
+| P2 FALLBACK | Render | `https://oc-proxy.onrender.com` | **LIVE — 4/4 gates** (watchdog daily 09:20 +08) |
+| P3 OFF-BOX | OCI A1 + Coolify | `https://<VM_PUBLIC_IP>.sslip.io` | Stage A retry cron (02:00/10:00/22:00); relaunch auto-sizes 4/24 post-PAYG — [`docs/payg-upgrade-walkthrough.md`](./docs/payg-upgrade-walkthrough.md) |
+| L3-a HEDGE | ClawCloud Run SG | pending activation | kit + console preflight ready → [`layer3-activation-kit/clawcloud/PREFLIGHT.md`](./layer3-activation-kit/clawcloud/PREFLIGHT.md) |
+| L3-b HEDGE | Cloudflare Workers | pending activation | port + **real-workerd runtime validation** done → [`layer3-activation-kit/cf-oc-proxy-worker/DEPLOY.md`](./layer3-activation-kit/cf-oc-proxy-worker/DEPLOY.md) |
+| L3-c HEDGE | GCP e2-micro | pending activation | idempotent kit + $1 leak alarm ready → [`layer3-activation-kit/gcp-e2micro/README.md`](./layer3-activation-kit/gcp-e2micro/README.md) |
+
+Upstream note (2026-12-14): the upstream catalog **rotates** — `muse-spark-1.3-contributor-free` is retired; gates now auto-pick any live `*-free` id. Per-model region flags exist upstream (an IP may see 403 `RegionError` on one model while others return 429). The catalog snapshot tool tracks drift automatically.
 
 Pin across all slots (byte-exact): `2a41370e4ee121796bdbf65a2efeae99e80b58d1`.
 Contract rule: with key, `200`/`429 FreeUsageLimitError` = PASS · `401` = key
@@ -140,6 +187,56 @@ rejected · `403 FreeTierError` = fingerprint drift (FAIL).
 | **CF** | Edge proxy | Cloudflare Workers | (edge) | ✅ optional |
 | **W** | Web research | browser-search v3.2.1 | `:8080` `:9377` | ✅ SearXNG → Camofox → CloakBrowser ^0.6.3 |
 | **P** | Hosted gateway | oc-proxy (Zen bypass as a service) | (hosted URL) | ✅ three-provider rotation |
+| **P+** | Layer-3 hedges | layer3-activation-kit (ClawCloud SG · CF Workers · GCP e2-micro) | (hosted/edge) | 🧰 kit ready — v15.2.1 |
+
+### Stack structure (how requests and layers fit together)
+
+```mermaid
+flowchart TD
+    C["opencode CLI / hosted agent"] --> B["Layer B · config/opencode.json"]
+    B --> D["Layer D · egress router :8318"]
+    B --> G["Layer G · zen-unlimited :20128"]
+    B --> P["Layer P · oc-proxy hosted"]
+    B --> W["Layer W · browser-search"]
+    D --> U["opencode.ai free tier"]
+    G --> U
+    P --> P1["P1 Northflank · PRIMARY · 4/4 gates"]
+    P --> P2["P2 Render · FALLBACK · 4/4 gates"]
+    P --> P3["P3 OCI A1 + Coolify · Stage A armed"]
+    P --> L3["Layer-3 hedges · kit ready"]
+    L3 --> L3a["ClawCloud Run SG"]
+    L3 --> L3b["Cloudflare Workers · 100k req/day"]
+    L3 --> L3c["GCP e2-micro · durable VM"]
+    P1 --> U
+    P2 --> U
+    L3a --> U
+    L3b --> U
+    L3c --> U
+    W --> S["SearXNG → Camofox → CloakBrowser"]
+    S --> R["live web content · anti-hallucination grounding"]
+    U --> M["20+ *-free models · keyless catalog"]
+    M --> O["answer at $0"]
+    R --> O
+```
+
+### Layer P expansion — the layer-3 activation kit (v15.2.1)
+
+Every hedge uses the **same dist repo and the same 4-gate contract** as Layer P
+(`2a41370e4ee1…` pin; health / keyless `*-free` models / no-key 401 / keyed
+200-429-never-403), so any of them can be promoted into a Layer B rotation
+slot without touching client code:
+
+| Hedge | Free claim | Effort | Why it exists | Kit |
+|---|---|---|---|---|
+| ClawCloud Run **SG** | $5/mo credit (GitHub ≥180 d), no card | ~15 min | Singapore latency; fastest to activate | [`clawcloud/PREFLIGHT.md`](./layer3-activation-kit/clawcloud/PREFLIGHT.md) |
+| Cloudflare **Workers** | 100k req/day, 10 ms CPU, no card | ~5 min | biggest free quota; edge egress; SSE relay unaffected by CPU metering | [`cf-oc-proxy-worker/DEPLOY.md`](./layer3-activation-kit/cf-oc-proxy-worker/DEPLOY.md) |
+| GCP **e2-micro** | always-free VM (1 instance, US regions); honest ~$3.65/mo IPv4 | ~20 min | the only durable free VM — no clock, no sleep, no request quota | [`gcp-e2micro/README.md`](./layer3-activation-kit/gcp-e2micro/README.md) |
+
+One command gates any of them after activation:
+
+```bash
+bash scripts/layer3-kit/run-gates.sh <BASE_URL> [northflank|render|worker|clawcloud|gcp]
+```
 
 ### Layer B (config) — the central registry
 
@@ -285,6 +382,8 @@ The script auto-applies the live URL to Layer B at the HEALTHY gate — no manua
 | **v14.2.0** | 2026-11-22 | "Render fallback LIVE" | oc-proxy deployed live on Render free tier (`oc-proxy.onrender.com`); RR11-RR17 live API rulings patched into the deploy script; V8-V11 validation PASS (22 ids, 429 contract PASS) |
 | **v15.0.0** | 2026-11-25 | "opencode V1→V2 migration" | Plugin directory layout (`plugins/reconcile/`) per V2 path rule; transform-leak fix (single persistent transform + `ctx.model.reload()`); 18 `aisdk:` package normalizations; core/test split (tests import real logic); 9/9 plugin tests PASS; migration analysis in `docs/` |
 | **v15.1.0** | 2026-11-25 | "LIVE-gateway verification + keep-warm" | v2 runtime verified against the REAL P1/P2 gateways (18/18 PASS: fingerprint 429 PASS, LIVE ghost-disable, session-flow completions, stats receipts); rulings F11-F15 + RR18; `oc-proxy/keep-warm.sh` shipped; `docs/opencode-v2-migration-analysis.md` §10 |
+| **v15.2.0** | 2026-12-01 | "knowledge wiki + OCI Stage A" | llm-wiki-agent ingested (19 nodes / 92 edges); OCI Stage A automation (OR11–OR14); copy-ready beginners guide + INSTALL-AI; prepackaged tar.gz/zip release archives |
+| **v15.2.1** | 2026-12-14 | "layer-3 activation kit" | ClawCloud SG preflight + Cloudflare Workers port (43/43 harness + real-workerd runtime validation) + GCP e2-micro durable-VM kit; `run-gates.sh` one-command contract gates for any layer; catalog-drift watchdog (caught the muse-spark retirement); PAYG walkthrough + escape-hatch runbooks + ops status board + top-5 research refresh; security scrub — zero full-key/PEM hits in the tracked tree |
 
 ### Recurring patterns across versions
 
@@ -428,6 +527,7 @@ opencode-unlimited-models/
 ├── Dockerfile                         ← stack-wide image (Layer W included)
 ├── docker-compose.yml                 ← `search` profile (searxng + camofox)
 ├── .env.local.example                 ← key template (never commit .env.local)
+├── assets/                            ← README banner + icon (SVG)
 │
 ├── config/
 │   └── opencode.json                  ← Layer B (6 providers + providerRotation block)
@@ -457,7 +557,11 @@ opencode-unlimited-models/
 │   ├── layer-p-oracle-coolify-runbook.md ← OFF-BOX pre-execution (OR1-OR14)
 │   ├── northflank-deploy-guide.md     ← PRIMARY step-by-step
 │   ├── opencode-v2-migration-analysis.md
-│   └── free-hf-vercel-alternatives-top5.md
+│   ├── free-hf-vercel-alternatives-top5.md
+│   ├── payg-upgrade-walkthrough.md    ← PAYG S1–S6 + 4/24 auto-relaunch recipe
+│   ├── escape-hatch-runbooks.md       ← PE-series + layer-decision order
+│   ├── ops-status-board.md            ← cold-start recovery (one page)
+│   └── top5-free-alternatives-research.md ← 2026-12-13 verified market scan
 │
 ├── llm-wiki-agent/                    ← knowledge wiki (v15.2.0, integrated)
 │   ├── run-wiki.sh                    ← backend auto-resolution wrapper
@@ -467,6 +571,14 @@ opencode-unlimited-models/
 │
 ├── mini-services/
 │   └── oc-llm-bridge/oc-llm-bridge.js ← local LLM fallback bridge (:8756)
+│
+├── layer3-activation-kit/             ← v15.2.1: free hedges behind Layer P
+│   ├── clawcloud/PREFLIGHT.md         ← PE1–PE10 console preflight, all checks done
+│   ├── cf-oc-proxy-worker/            ← Workers port + DEPLOY.md (workerd-validated)
+│   └── gcp-e2micro/                   ← idempotent create-vm.sh + startup.sh + $1 alarm
+│
+├── scripts/
+│   └── layer3-kit/                    ← run-gates.sh · snapshot-catalog.py · test-worker.mjs · make-dashboard.py
 │
 ├── browser-search/                    ← Layer W (vendored v3.2.1)
 │   ├── README-STACK.md
@@ -548,6 +660,6 @@ This stack integrates work from many upstream projects. See [NOTICE](./NOTICE) f
 If you use this stack in a project, please cite:
 
 ```
-opencode-unlimited-models v15.2.0 (2026-12-01).
+opencode-unlimited-models v15.2.1 (2026-12-14).
 https://github.com/marktantongco/opencode-unlimited-models
 ```

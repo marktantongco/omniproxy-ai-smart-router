@@ -26,6 +26,8 @@
   <a href="#deployment">Deployment</a>
 </p>
 
+> **Also in this repository** — the full [opencode-unlimited-models stack](download/opencode-unlimited-models-final/README.md) (v15.2.1): a 10-layer, $0, single-key gateway to 52+ models with hosted Layer P rotation (Northflank PRIMARY + Render FALLBACK live, 4/4 gates re-verified daily by watchdog), the **layer-3 activation kit** (ClawCloud Run SG · Cloudflare Workers · GCP e2-micro), an anti-hallucination web-research layer, a mermaid structure diagram, and a one-page ops status board for cold-start recovery. Start at [its README](download/opencode-unlimited-models-final/README.md).
+
 ---
 
 ## Overview

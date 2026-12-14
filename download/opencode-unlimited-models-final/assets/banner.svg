@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="opencode-unlimited-models — 52+ models, 10-layer stack, $0">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a1a"/>
+      <stop offset="0.55" stop-color="#12102a"/>
+      <stop offset="1" stop-color="#1a0a2a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ff88"/>
+      <stop offset="0.5" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#ff6b35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="#00ff88" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#00ff88" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#glow)"/>
+
+  <!-- faint constellation dots -->
+  <g fill="#ffffff" opacity="0.10">
+    <circle cx="705" cy="52" r="1.6"/><circle cx="838" cy="97" r="1.2"/><circle cx="912" cy="40" r="1.5"/>
+    <circle cx="1005" cy="120" r="1.3"/><circle cx="1090" cy="64" r="1.6"/><circle cx="1150" cy="150" r="1.1"/>
+    <circle cx="760" cy="205" r="1.2"/><circle cx="880" cy="240" r="1.5"/><circle cx="990" cy="185" r="1.2"/>
+    <circle cx="1105" cy="235" r="1.4"/><circle cx="660" cy="130" r="1.1"/><circle cx="940" cy="150" r="1.0"/>
+  </g>
+  <g stroke="#a855f7" stroke-opacity="0.16" fill="none">
+    <path d="M705 52 L838 97 L912 40 L1005 120 L1090 64"/>
+    <path d="M760 205 L880 240 L990 185 L1105 235"/>
+    <path d="M838 97 L940 150 L990 185"/>
+  </g>
+
+  <!-- layered-stack glyph -->
+  <g transform="translate(84 150)">
+    <g>
+      <rect x="-52" y="-64" width="128" height="34" rx="10" fill="#00ff88" fill-opacity="0.22" stroke="#00ff88" stroke-width="2"/>
+      <rect x="-40" y="-24" width="128" height="34" rx="10" fill="#a855f7" fill-opacity="0.22" stroke="#a855f7" stroke-width="2"/>
+      <rect x="-28" y="16" width="128" height="34" rx="10" fill="#ff6b35" fill-opacity="0.22" stroke="#ff6b35" stroke-width="2"/>
+      <circle cx="46" cy="-78" r="5" fill="#ffd700"/>
+    </g>
+  </g>
+
+  <!-- title block -->
+  <g font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <text x="230" y="118" fill="#ffffff" font-size="47" font-weight="700" letter-spacing="0.5">opencode<tspan fill="#00ff88">-unlimited</tspan>-models</text>
+    <text x="232" y="160" fill="#c9c9e0" font-size="21">Single-key access to 52+ models · 10-layer stack · live web-research grounding</text>
+    <text x="232" y="196" fill="#8f8fb0" font-size="17">Layer P hosted rotation · layer-3 hedges (ClawCloud SG · Cloudflare Workers · GCP e2-micro)</text>
+
+    <!-- stat chips -->
+    <g font-size="15" font-weight="600">
+      <rect x="232" y="216" width="150" height="34" rx="17" fill="#00ff88" fill-opacity="0.12" stroke="#00ff88" stroke-opacity="0.55"/>
+      <text x="307" y="238" fill="#00ff88" text-anchor="middle">v15.2.1</text>
+
+      <rect x="396" y="216" width="128" height="34" rx="17" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.55"/>
+      <text x="460" y="238" fill="#d0a8ff" text-anchor="middle">layers A→P</text>
+
+      <rect x="538" y="216" width="96" height="34" rx="17" fill="#ffd700" fill-opacity="0.10" stroke="#ffd700" stroke-opacity="0.5"/>
+      <text x="586" y="238" fill="#ffd700" text-anchor="middle">$0 cost</text>
+
+      <rect x="648" y="216" width="132" height="34" rx="17" fill="#ff6b35" fill-opacity="0.10" stroke="#ff6b35" stroke-opacity="0.5"/>
+      <text x="714" y="238" fill="#ffab8f" text-anchor="middle">MIT license</text>
+    </g>
+  </g>
+
+  <!-- bottom accent bar -->
+  <rect x="0" y="292" width="1200" height="8" fill="url(#accent)"/>
+</svg>
